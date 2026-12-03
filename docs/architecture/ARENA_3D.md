@@ -25,13 +25,12 @@ Entry: `src/components/scene/ArenaCanvas.tsx`.
 
 ## Camera
 
-Implemented in `CameraController` + `src/lib/camera/presets.ts`, driven by `viewerStore`:
+See [`../3d/CAMERA_SYSTEM.md`](../3d/CAMERA_SYSTEM.md). Summary:
 
-1. **Overview** — damped orbit around ice center (mouse + touch).
-2. **Fly-to seat** — exponential lerp to `seat.eyePosition` / `seat.lookAt`; OrbitControls disabled until arrival.
-3. **Seat look** — after arrival, orbit remains enabled with distance clamps near the seat for 360 look.
-4. **Return to seat** — re-flies to the canonical eye pose.
-5. Panel selection does **not** auto-fly; 3D click does (`selectSeat(..., { fly: true })`).
+1. **Overview** — damped orbit; FOV 42°; mobile-tuned speeds when coarse pointer.
+2. **Fly-to seat / overview** — ease-in-out cubic path + FOV blend; OrbitControls off until arrival.
+3. **Seat 360 look** — orbit enabled after settle (FOV 56°); return-to-seat resets pose.
+4. Panel selection does **not** auto-fly; 3D click does (`selectSeat(..., { fly: true })`).
 
 ## Quality
 
