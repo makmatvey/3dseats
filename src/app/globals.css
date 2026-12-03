@@ -3,17 +3,28 @@
 :root {
   --background: #040b18;
   --foreground: #f4f7fb;
+  --dinamo-blue: #0033a0;
   --dinamo-navy: #0a1f44;
   --dinamo-deep: #071428;
+  --dinamo-mid: #0c2748;
   --accent-red: #c8102e;
+  --accent-red-soft: color-mix(in srgb, var(--accent-red) 22%, transparent);
   --ice: #dce9f5;
+  --ice-muted: color-mix(in srgb, var(--ice) 55%, transparent);
+  --panel: color-mix(in srgb, var(--dinamo-deep) 92%, #000);
+  --field: #0a1a33;
+  --line: color-mix(in srgb, white 14%, transparent);
+  --line-strong: color-mix(in srgb, white 28%, transparent);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-dinamo-blue: var(--dinamo-blue);
   --color-dinamo-navy: var(--dinamo-navy);
   --color-dinamo-deep: var(--dinamo-deep);
+  --color-dinamo-mid: var(--dinamo-mid);
   --color-accent-red: var(--accent-red);
   --color-ice: var(--ice);
   --font-sans: var(--font-manrope), "Segoe UI", sans-serif;
@@ -21,7 +32,10 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--dinamo-blue) 28%, transparent), transparent 60%),
+    radial-gradient(900px 480px at -10% 110%, color-mix(in srgb, var(--accent-red) 12%, transparent), transparent 55%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
@@ -33,4 +47,67 @@ body {
 button,
 select {
   cursor: pointer;
+}
+
+@keyframes dinamo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dinamo-stripe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dinamo-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.dinamo-fade-up {
+  animation: dinamo-fade-up 420ms var(--ease-out) both;
+}
+
+.dinamo-fade-up-delay-1 {
+  animation-delay: 60ms;
+}
+
+.dinamo-fade-up-delay-2 {
+  animation-delay: 120ms;
+}
+
+.dinamo-fade-up-delay-3 {
+  animation-delay: 180ms;
+}
+
+.dinamo-stripe {
+  transform-origin: left center;
+  animation: dinamo-stripe 520ms var(--ease-out) both;
+}
+
+.dinamo-pulse-soft {
+  animation: dinamo-pulse-soft 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinamo-fade-up,
+  .dinamo-stripe,
+  .dinamo-pulse-soft {
+    animation: none;
+  }
 }

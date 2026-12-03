@@ -17,7 +17,7 @@ export function SelectionSummary() {
   if (!seat) {
     return (
       <section className="border-t border-white/10 pt-4">
-        <h2 className="text-[11px] uppercase tracking-[0.14em] text-white/50">
+        <h2 className="text-[11px] uppercase tracking-[0.16em] text-white/50">
           {t("title")}
         </h2>
         <p className="mt-2 text-sm text-white/50">{t("idle")}</p>
@@ -27,11 +27,16 @@ export function SelectionSummary() {
 
   return (
     <section className="border-t border-white/10 pt-4">
-      <h2 className="text-[11px] uppercase tracking-[0.14em] text-white/50">
-        {t("title")}
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-[11px] uppercase tracking-[0.16em] text-white/50">
+          {t("title")}
+        </h2>
+        <span className="border border-[var(--accent-red)]/50 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--accent-red)]">
+          {t("demoBadge")}
+        </span>
+      </div>
 
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-2 border border-[var(--line)] bg-[var(--field)]/60 px-3 py-3">
         <p className="text-sm text-white">
           {t("seatLine", {
             section: seat.section,
@@ -52,7 +57,8 @@ export function SelectionSummary() {
       <button
         type="button"
         disabled
-        className="mt-4 w-full border border-white/15 bg-white/5 px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-white/45"
+        aria-disabled="true"
+        className="mt-4 w-full cursor-not-allowed border border-white/15 bg-white/[0.04] px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-white/45"
         title={t("disabledHint")}
       >
         {t("ctaDisabled")}

@@ -10,10 +10,10 @@ import {
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 const fieldClass =
-  "w-full border border-white/15 bg-[#0a1a33] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[var(--accent-red)] disabled:cursor-not-allowed disabled:opacity-45";
+  "w-full border border-[var(--line)] bg-[var(--field)] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[var(--accent-red)] disabled:cursor-not-allowed disabled:opacity-45";
 
 const buttonClass =
-  "border border-white/20 px-3 py-2 text-xs uppercase tracking-wide text-white/80 transition hover:border-white/40 hover:text-white disabled:opacity-35";
+  "border border-[var(--line-strong)] bg-white/[0.02] px-3 py-2 text-xs uppercase tracking-wide text-white/80 transition hover:border-white/45 hover:bg-white/[0.05] hover:text-white disabled:opacity-35";
 
 export function SeatPanel() {
   const t = useTranslations("seat");
@@ -52,11 +52,11 @@ export function SeatPanel() {
   return (
     <section className="flex flex-col gap-3 border-t border-white/10 pt-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-[11px] uppercase tracking-[0.14em] text-white/50">
+        <h2 className="text-[11px] uppercase tracking-[0.16em] text-white/50">
           {t("title")}
         </h2>
         {mapReady && filterSection && filterRow ? (
-          <p className="text-[11px] text-white/40">
+          <p className="text-[11px] tabular-nums text-[var(--ice-muted)]">
             {t("availableCount", { count: availableInRow })}
           </p>
         ) : null}
@@ -184,9 +184,9 @@ export function SeatPanel() {
                     disabled={!available}
                     className={
                       selected
-                        ? "border border-[var(--accent-red)] bg-[var(--accent-red)]/20 py-1.5 text-xs font-semibold text-white"
+                        ? "border border-[var(--accent-red)] bg-[var(--accent-red-soft)] py-1.5 text-xs font-semibold text-white transition duration-200"
                         : available
-                          ? "border border-white/20 bg-[#0a1a33] py-1.5 text-xs text-white/85 transition hover:border-white/45"
+                          ? "border border-[var(--line)] bg-[var(--field)] py-1.5 text-xs text-white/85 transition duration-200 hover:border-white/45 hover:bg-white/[0.04]"
                           : "border border-white/10 bg-white/[0.03] py-1.5 text-xs text-white/25"
                     }
                     onClick={() => selectSeat(item.id, { fly: false })}
@@ -201,7 +201,7 @@ export function SeatPanel() {
       ) : null}
 
       {seat ? (
-        <div className="space-y-1 rounded-sm border border-white/10 bg-white/[0.03] px-3 py-2.5">
+        <div className="space-y-1 border border-[var(--line)] border-l-[3px] border-l-[var(--accent-red)] bg-white/[0.03] px-3 py-2.5">
           <p className="text-sm leading-relaxed text-white">
             {t("selected", {
               section: seat.section,

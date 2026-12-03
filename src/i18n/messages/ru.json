@@ -5,15 +5,17 @@
   },
   "brand": {
     "name": "ХК Динамо Минск",
-    "product": "3D места"
+    "product": "3D места",
+    "markHint": "Условный знак демо — не официальный логотип клуба"
   },
   "shell": {
     "estimateBanner": "Геометрия арены — оценочный плейсхолдер, не официальная модель.",
     "mockBanner": "Билеты: mock Ticketpro. Реальных бронирований и оплат нет.",
-    "showPanel": "Панель",
+    "showPanel": "Выбор",
     "hidePanel": "Свернуть",
     "canvasHint": "Жест — обзор арены",
-    "canvasLoading": "Загрузка арены…"
+    "canvasLoading": "Загрузка арены…",
+    "heroCaption": "Минск-Арена · вид с места"
   },
   "match": {
     "label": "Матч",
@@ -25,7 +27,8 @@
     "errorDetail": "Не удалось загрузить данные: {message}",
     "errorUnknown": "неизвестная ошибка",
     "seatsLoading": "Загрузка схемы мест…",
-    "seatsEmpty": "Для этого матча схема мест пуста."
+    "seatsEmpty": "Для этого матча схема мест пуста.",
+    "demoBadge": "Демо-расписание"
   },
   "seat": {
     "title": "Место",
@@ -54,7 +57,8 @@
     "matchRef": "Матч {id}",
     "ctaDisabled": "Покупка недоступна",
     "disabledHint": "Реальная оплата не подключена",
-    "demoNotice": "Демо: бронирование и оплата не выполняются. Ticketpro API закрыт."
+    "demoNotice": "Демо: бронирование и оплата не выполняются. Ticketpro API закрыт.",
+    "demoBadge": "Без оплаты"
   },
   "camera": {
     "overview": "Обзор",

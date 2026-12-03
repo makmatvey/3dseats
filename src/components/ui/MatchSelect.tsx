@@ -9,7 +9,7 @@ import { useViewerStore } from "@/lib/store/viewerStore";
 type LoadState = "idle" | "loading" | "ready" | "empty" | "error";
 
 const fieldClass =
-  "w-full truncate border border-white/15 bg-[#0a1a33] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[var(--accent-red)] disabled:cursor-wait disabled:opacity-60";
+  "w-full truncate border border-[var(--line)] bg-[var(--field)] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[var(--accent-red)] disabled:cursor-wait disabled:opacity-60";
 
 function formatMatchWhen(startsAt: string, locale: string): string {
   const date = new Date(startsAt);
@@ -122,9 +122,9 @@ export function MatchSelect() {
   const busy = listState === "loading" || seatsState === "loading";
 
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2.5">
       <label className="flex min-w-0 flex-col gap-1.5">
-        <span className="text-[11px] uppercase tracking-[0.14em] text-white/50">
+        <span className="text-[11px] uppercase tracking-[0.16em] text-white/50">
           {t("label")}
         </span>
         <select
@@ -175,9 +175,14 @@ export function MatchSelect() {
       ) : null}
 
       {selected && listState === "ready" ? (
-        <div className="space-y-0.5 border-l-2 border-[var(--accent-red)]/80 pl-3 text-xs leading-relaxed text-white/60">
-          <p>{formatMatchWhen(selected.startsAt, locale)}</p>
+        <div className="space-y-1 border-l-2 border-[var(--accent-red)] bg-white/[0.03] py-2 pl-3 pr-2 text-xs leading-relaxed text-white/65">
+          <p className="font-medium text-white/85">
+            {formatMatchWhen(selected.startsAt, locale)}
+          </p>
           <p>{selected.venue}</p>
+          <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--ice-muted)]">
+            {t("demoBadge")}
+          </p>
         </div>
       ) : null}
     </div>

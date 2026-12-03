@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { SelectionSummary } from "@/components/booking/SelectionSummary";
 import { ArenaCanvasLoading } from "./ArenaCanvasLoading";
+import { BrandMark } from "./BrandMark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MatchSelect } from "./MatchSelect";
 import { SeatPanel } from "./SeatPanel";
@@ -20,27 +21,36 @@ const ArenaCanvas = dynamic(
 
 export function ViewerShell() {
   const t = useTranslations();
-  const [panelOpen, setPanelOpen] = useState(true);
+  /** Mobile starts collapsed so the 3D arena reads as the hero. */
+  const [panelOpen, setPanelOpen] = useState(false);
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <aside
         className={[
-          "z-10 flex w-full flex-col border-b border-white/10 bg-[#071428]/95 backdrop-blur-sm lg:w-[340px] lg:border-b-0 lg:border-r",
-          panelOpen ? "max-h-[48dvh] lg:max-h-none" : "max-h-14",
+          "z-20 flex w-full flex-col border-b border-white/10 bg-[var(--panel)]/95 backdrop-blur-md lg:w-[360px] lg:border-b-0 lg:border-r lg:border-white/10",
+          panelOpen ? "max-h-[46dvh] lg:max-h-none" : "max-h-[4.75rem] lg:max-h-none",
+          "transition-[max-height] duration-300 ease-out",
         ].join(" ")}
       >
-        <div className="flex items-start justify-between gap-3 px-5 pt-5">
-          <header className="min-w-0 space-y-1">
-            <p className="font-display text-2xl tracking-wide text-white sm:text-3xl">
-              {t("brand.name")}
-            </p>
-            <p className="text-sm text-white/55">{t("brand.product")}</p>
+        <div className="h-0.5 w-full bg-gradient-to-r from-[var(--dinamo-blue)] via-white/80 to-[var(--accent-red)] dinamo-stripe" />
+
+        <div className="flex items-start justify-between gap-3 px-5 pt-4">
+          <header className="dinamo-fade-up flex min-w-0 items-center gap-3">
+            <BrandMark />
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-display text-xl tracking-[0.04em] text-white sm:text-2xl">
+                {t("brand.name")}
+              </p>
+              <p className="text-xs uppercase tracking-[0.16em] text-[var(--ice-muted)] sm:text-sm sm:normal-case sm:tracking-normal">
+                {t("brand.product")}
+              </p>
+            </div>
           </header>
 
           <button
             type="button"
-            className="shrink-0 border border-white/15 px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-white/70 transition hover:border-white/35 hover:text-white lg:hidden"
+            className="shrink-0 border border-white/15 bg-white/[0.03] px-2.5 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition hover:border-white/35 hover:text-white lg:hidden"
             aria-expanded={panelOpen}
             onClick={() => setPanelOpen((open) => !open)}
           >
@@ -50,27 +60,40 @@ export function ViewerShell() {
 
         <div
           className={[
-            "flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pb-5 pt-4",
+            "min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pb-5 pt-4",
             panelOpen ? "flex" : "hidden lg:flex",
           ].join(" ")}
         >
-          <LocaleSwitcher />
-          <MatchSelect />
-          <SeatPanel />
-          <SelectionSummary />
+          <div className="dinamo-fade-up dinamo-fade-up-delay-1">
+            <LocaleSwitcher />
+          </div>
+          <div className="dinamo-fade-up dinamo-fade-up-delay-1">
+            <MatchSelect />
+          </div>
+          <div className="dinamo-fade-up dinamo-fade-up-delay-2">
+            <SeatPanel />
+          </div>
+          <div className="dinamo-fade-up dinamo-fade-up-delay-3">
+            <SelectionSummary />
+          </div>
 
-          <div className="mt-auto space-y-2 pt-2 text-[11px] leading-relaxed text-white/45">
+          <div className="mt-auto space-y-2 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/45">
             <p>{t("shell.estimateBanner")}</p>
             <p>{t("shell.mockBanner")}</p>
           </div>
         </div>
       </aside>
 
-      <main className="relative min-h-[52dvh] flex-1 lg:min-h-dvh">
+      <main className="relative min-h-[70dvh] flex-1 lg:min-h-dvh">
         <ArenaCanvas />
-        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-[#040b18]/55 to-transparent px-4 py-3 lg:hidden">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-white/55">
+        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-[#040b18]/70 via-[#040b18]/25 to-transparent px-4 py-3 lg:hidden">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-white/60">
             {t("shell.canvasHint")}
+          </p>
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-[#040b18]/45 to-transparent px-5 py-4 lg:block">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-white/40">
+            {t("shell.heroCaption")}
           </p>
         </div>
       </main>

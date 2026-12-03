@@ -17,7 +17,11 @@ export function LocaleSwitcher() {
   const router = useRouter();
 
   return (
-    <div className="flex items-center gap-2" aria-label={t("label")}>
+    <div
+      className="inline-flex items-center gap-1 border border-white/10 bg-[var(--field)]/80 p-1"
+      aria-label={t("label")}
+      role="group"
+    >
       {routing.locales.map((code) => {
         const active = code === locale;
         return (
@@ -26,9 +30,10 @@ export function LocaleSwitcher() {
             type="button"
             className={
               active
-                ? "border-b-2 border-[var(--accent-red)] px-1 text-sm font-semibold text-white"
-                : "px-1 text-sm text-white/55 transition hover:text-white"
+                ? "bg-[var(--accent-red)] px-2.5 py-1 text-xs font-semibold tracking-wide text-white transition"
+                : "px-2.5 py-1 text-xs tracking-wide text-white/55 transition hover:text-white"
             }
+            aria-pressed={active}
             onClick={() => router.replace(pathname, { locale: code })}
           >
             {LABELS[code]}
