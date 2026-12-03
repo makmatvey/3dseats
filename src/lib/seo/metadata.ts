@@ -18,11 +18,11 @@ function asAppLocale(locale: string): AppLocale {
 
 export type BuildAppMetadataOptions = {
   locale: string;
-  /** Path after locale, e.g. `` or `/embed`. */
-  path?: "" | "/embed";
+  /** Path after locale, e.g. ``, `/embed`, or `/seats`. */
+  path?: "" | "/embed" | "/seats";
   /** Message keys under `meta` for title/description. */
-  titleKey?: "title" | "embedTitle";
-  descriptionKey?: "description" | "embedDescription";
+  titleKey?: "title" | "embedTitle" | "seatsTitle";
+  descriptionKey?: "description" | "embedDescription" | "seatsDescription";
   robots?: Metadata["robots"];
 };
 

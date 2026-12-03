@@ -4,7 +4,9 @@
     "description": "Просмотр арены и выбор мест (каркас). Официальная модель и Ticketpro — в работе.",
     "siteName": "3D места — ХК Динамо Минск",
     "embedTitle": "3D места (embed) — ХК Динамо Минск",
-    "embedDescription": "Урезанный iframe-просмотр для сайта клуба. Только DEMO-билеты и оценочная арена."
+    "embedDescription": "Урезанный iframe-просмотр для сайта клуба. Только DEMO-билеты и оценочная арена.",
+    "seatsTitle": "Выбор места — ХК Динамо Минск",
+    "seatsDescription": "Отдельный DEMO-поток: матч → сектор → ряд → место. Без реальной оплаты Ticketpro."
   },
   "brand": {
     "name": "ХК Динамо Минск",
@@ -21,7 +23,28 @@
     "heroCaption": "Минск-Арена · вид с места",
     "skipToArena": "К виду арены",
     "panelLabel": "Панель выбора места",
-    "canvasLabel": "3D-вид арены"
+    "canvasLabel": "3D-вид арены",
+    "embedDemoBadge": "DEMO embed · без оплаты"
+  },
+  "nav": {
+    "label": "Разделы",
+    "overview": "Обзор арены",
+    "seats": "Выбор места",
+    "seatsHero": "Выберите место",
+    "seatsLead": "Матч, сектор, ряд и место — без обязательного 3D. Вид с места открывается из обзора арены.",
+    "toOverview": "К обзору арены",
+    "skipToSeats": "К выбору места"
+  },
+  "hud": {
+    "estimateGeometry": "Оценочная геометрия · лёд 60×26 м · трибуны A–D",
+    "officialModel": "Официальная модель",
+    "reducedMotion": "Без анимации"
+  },
+  "quality": {
+    "label": "Качество",
+    "low": "Низк.",
+    "medium": "Средн.",
+    "high": "Высок."
   },
   "match": {
     "label": "Календарь матчей",
@@ -87,7 +110,8 @@
   "camera": {
     "overview": "Обзор",
     "returnToSeat": "К месту",
-    "transition": "Переход камеры"
+    "transition": "Переход камеры",
+    "seatMode": "Вид с места"
   },
   "locale": {
     "label": "Язык"

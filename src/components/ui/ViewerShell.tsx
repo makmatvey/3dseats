@@ -9,6 +9,7 @@ import { BrandMark } from "./BrandMark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MatchSelect } from "./MatchSelect";
 import { SeatPanel } from "./SeatPanel";
+import { ShellNav } from "./ShellNav";
 
 const ArenaCanvas = dynamic(
   () =>
@@ -59,15 +60,24 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
         aria-label={t("shell.canvasLabel")}
       >
         <ArenaCanvas />
-        {embed ? null : (
+        {embed ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-3 py-2.5 sm:px-4">
+            <span className="inline-flex border border-[var(--accent-red)]/55 bg-black/55 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--accent-red)] backdrop-blur-sm">
+              {t("shell.embedDemoBadge")}
+            </span>
+          </div>
+        ) : (
           <>
-            <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-[#040b18]/70 via-[#040b18]/20 to-transparent px-3 py-2.5 sm:px-4 sm:py-3 lg:hidden">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] bg-gradient-to-b from-[#030914]/75 via-[#030914]/25 to-transparent px-3 py-2.5 sm:px-4 sm:py-3 lg:hidden">
               <p className="text-[10px] uppercase tracking-[0.16em] text-white/60 sm:text-[11px]">
                 {t("shell.canvasHint")}
               </p>
             </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-[#040b18]/45 to-transparent px-5 py-4 lg:block">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-white/40">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] hidden bg-gradient-to-t from-[#030914]/55 to-transparent px-5 pb-16 pt-10 lg:block">
+              <p className="font-display text-xl tracking-[0.06em] text-white/90">
+                {t("brand.name")}
+              </p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-white/45">
                 {t("shell.heroCaption")}
               </p>
             </div>
@@ -125,8 +135,13 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
             panelOpen ? "flex" : "hidden lg:flex",
           ].join(" ")}
         >
-          {embed ? null : (
-            <div className="dinamo-fade-up dinamo-fade-up-delay-1">
+          {embed ? (
+            <p className="dinamo-fade-up text-[11px] uppercase tracking-[0.14em] text-[var(--accent-red)]">
+              {t("shell.embedDemoBadge")}
+            </p>
+          ) : (
+            <div className="dinamo-fade-up dinamo-fade-up-delay-1 flex flex-wrap items-center gap-2">
+              <ShellNav />
               <LocaleSwitcher />
             </div>
           )}

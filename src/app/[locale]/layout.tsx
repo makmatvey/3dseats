@@ -56,7 +56,7 @@ export default async function LocaleLayout({
       className={`${manrope.variable} ${oswald.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-[#040b18] font-sans text-white antialiased">
+      <body className="min-h-dvh bg-[var(--background)] font-sans text-white antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

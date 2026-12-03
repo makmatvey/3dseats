@@ -4,7 +4,9 @@
     "description": "Arena view and seat selection scaffold. Official model and Ticketpro still pending.",
     "siteName": "3D Seats — HC Dinamo Minsk",
     "embedTitle": "3D Seats embed — HC Dinamo Minsk",
-    "embedDescription": "Chrome-stripped iframe viewer for the club site. DEMO ticketing and estimate arena only."
+    "embedDescription": "Chrome-stripped iframe viewer for the club site. DEMO ticketing and estimate arena only.",
+    "seatsTitle": "Seat selection — HC Dinamo Minsk",
+    "seatsDescription": "Dedicated DEMO flow: match → section → row → seat. No live Ticketpro checkout."
   },
   "brand": {
     "name": "HC Dinamo Minsk",
@@ -21,7 +23,28 @@
     "heroCaption": "Minsk Arena · view from seat",
     "skipToArena": "Skip to arena view",
     "panelLabel": "Seat selection panel",
-    "canvasLabel": "3D arena view"
+    "canvasLabel": "3D arena view",
+    "embedDemoBadge": "DEMO embed · no checkout"
+  },
+  "nav": {
+    "label": "Sections",
+    "overview": "Arena overview",
+    "seats": "Seat pick",
+    "seatsHero": "Pick your seat",
+    "seatsLead": "Match, section, row, and seat without forcing 3D. Open view-from-seat from the arena overview.",
+    "toOverview": "Arena overview",
+    "skipToSeats": "Skip to seat selection"
+  },
+  "hud": {
+    "estimateGeometry": "Estimate geometry · 60×26 m ice · stands A–D",
+    "officialModel": "Official model",
+    "reducedMotion": "Reduced motion"
+  },
+  "quality": {
+    "label": "Quality",
+    "low": "Low",
+    "medium": "Med",
+    "high": "High"
   },
   "match": {
     "label": "Match calendar",
@@ -87,7 +110,8 @@
   "camera": {
     "overview": "Overview",
     "returnToSeat": "Return to seat",
-    "transition": "Camera transition"
+    "transition": "Camera transition",
+    "seatMode": "Seat view"
   },
   "locale": {
     "label": "Language"

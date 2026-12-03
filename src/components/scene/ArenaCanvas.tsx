@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -10,14 +10,19 @@ import { ArenaGeometry } from "./ArenaGeometry";
 import { CameraController } from "./CameraController";
 import { HockeyPlayStub } from "./HockeyPlayStub";
 import { SeatInstances } from "./SeatInstances";
+import { CanvasHud } from "@/components/ui/CanvasHud";
 import { usePrefersReducedMotion } from "@/lib/a11y";
 import { CAMERA_FOV, detectCoarsePointer, orbitTune } from "@/lib/camera/easing";
 import { OVERVIEW_CAMERA, distanceBetween } from "@/lib/camera/presets";
 import {
-  detectQuality,
   qualitySettings,
+  type QualityLevel,
   type QualitySettings,
 } from "@/lib/graphics/quality";
+import {
+  resolveInitialQuality,
+  writeStoredQuality,
+} from "@/lib/graphics/qualityPreference";
 import {
   probeOfficialAssets,
   type ArenaAssetSource,
@@ -42,8 +47,13 @@ export function ArenaCanvas() {
   const [coarsePointer, setCoarsePointer] = useState(false);
 
   useEffect(() => {
-    setQuality(qualitySettings(detectQuality()));
+    setQuality(qualitySettings(resolveInitialQuality()));
     setCoarsePointer(detectCoarsePointer());
+  }, []);
+
+  const handleQualityChange = useCallback((level: QualityLevel) => {
+    writeStoredQuality(level);
+    setQuality(qualitySettings(level));
   }, []);
 
   const orbit = useMemo(() => orbitTune(coarsePointer), [coarsePointer]);
@@ -219,16 +229,13 @@ export function ArenaCanvas() {
         />
       </Canvas>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-1">
-        <p className="bg-black/45 px-2 py-1 text-[11px] tracking-wide text-white/80">
-          {assetSource === "official"
-            ? "OFFICIAL MODEL"
-            : "ESTIMATE GEOMETRY · 60×26 m ice · stands A–D"}
-        </p>
-        <p className="bg-black/35 px-2 py-1 text-[10px] uppercase tracking-wide text-white/55">
-          Quality {quality.level}
-        </p>
-      </div>
+      <CanvasHud
+        assetSource={assetSource}
+        quality={quality.level}
+        onQualityChange={handleQualityChange}
+        reduceMotion={reduceMotion}
+        cameraMode={cameraMode}
+      />
     </div>
   );
 }

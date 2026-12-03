@@ -31,12 +31,12 @@ export function SelectionSummary() {
         <h2 className="text-[11px] uppercase tracking-[0.16em] text-white/50">
           {t("title")}
         </h2>
-        <span className="border border-[var(--accent-red)]/50 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--accent-red)]">
+        <span className="border border-[var(--accent-red)]/55 bg-[var(--accent-red-soft)] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--accent-red)]">
           {t("demoBadge")}
         </span>
       </div>
 
-      <div className="mt-3 space-y-2 border border-[var(--line)] bg-[var(--field)]/60 px-3 py-3">
+      <div className="mt-3 space-y-2 border border-[var(--line)] bg-[var(--field)]/70 px-3 py-3">
         <p className="text-sm text-white">
           {t("seatLine", {
             section: seat.section,

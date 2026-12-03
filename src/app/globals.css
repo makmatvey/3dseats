@@ -1,21 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #040b18;
-  --foreground: #f4f7fb;
+  --background: #030914;
+  --foreground: #f2f6fb;
   --dinamo-blue: #0033a0;
+  --dinamo-blue-bright: #1b5bd9;
   --dinamo-navy: #0a1f44;
-  --dinamo-deep: #071428;
+  --dinamo-deep: #06101f;
   --dinamo-mid: #0c2748;
   --accent-red: #c8102e;
+  --accent-red-hot: #e4233f;
   --accent-red-soft: color-mix(in srgb, var(--accent-red) 22%, transparent);
   --ice: #dce9f5;
   --ice-muted: color-mix(in srgb, var(--ice) 55%, transparent);
-  --panel: color-mix(in srgb, var(--dinamo-deep) 92%, #000);
-  --field: #0a1a33;
+  --ice-glow: color-mix(in srgb, var(--ice) 16%, transparent);
+  --panel: color-mix(in srgb, var(--dinamo-deep) 90%, #000);
+  --field: #0a1528;
   --line: color-mix(in srgb, white 14%, transparent);
   --line-strong: color-mix(in srgb, white 28%, transparent);
+  --focus-ring: var(--accent-red);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --surface-glass: color-mix(in srgb, var(--dinamo-deep) 72%, transparent);
 }
 
 @theme inline {
@@ -33,15 +39,22 @@
 
 body {
   background:
-    radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--dinamo-blue) 28%, transparent), transparent 60%),
-    radial-gradient(900px 480px at -10% 110%, color-mix(in srgb, var(--accent-red) 12%, transparent), transparent 55%),
-    var(--background);
+    radial-gradient(980px 520px at 78% -8%, color-mix(in srgb, var(--dinamo-blue) 34%, transparent), transparent 58%),
+    radial-gradient(720px 420px at 8% 108%, color-mix(in srgb, var(--accent-red) 14%, transparent), transparent 52%),
+    radial-gradient(540px 280px at 52% 42%, var(--ice-glow), transparent 70%),
+    linear-gradient(165deg, #04101f 0%, var(--background) 48%, #02060f 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
 }
 
 * {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 button,
@@ -52,7 +65,7 @@ select {
 @keyframes dinamo-fade-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -72,36 +85,72 @@ select {
 @keyframes dinamo-pulse-soft {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.9;
+  }
+}
+
+@keyframes dinamo-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(0.2px);
+  }
+}
+
+@keyframes dinamo-ice-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
   }
 }
 
 .dinamo-fade-up {
-  animation: dinamo-fade-up 420ms var(--ease-out) both;
+  animation: dinamo-fade-up 480ms var(--ease-out) both;
 }
 
 .dinamo-fade-up-delay-1 {
-  animation-delay: 60ms;
+  animation-delay: 70ms;
 }
 
 .dinamo-fade-up-delay-2 {
-  animation-delay: 120ms;
+  animation-delay: 140ms;
 }
 
 .dinamo-fade-up-delay-3 {
-  animation-delay: 180ms;
+  animation-delay: 210ms;
 }
 
 .dinamo-stripe {
   transform-origin: left center;
-  animation: dinamo-stripe 520ms var(--ease-out) both;
+  animation: dinamo-stripe 560ms var(--ease-out) both;
 }
 
 .dinamo-pulse-soft {
   animation: dinamo-pulse-soft 1.8s ease-in-out infinite;
+}
+
+.dinamo-glow-breathe {
+  animation: dinamo-glow-breathe 3.2s var(--ease-soft) infinite;
+}
+
+.dinamo-ice-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    color-mix(in srgb, var(--ice) 22%, transparent) 48%,
+    transparent 72%
+  );
+  background-size: 220% 100%;
+  animation: dinamo-ice-drift 7s linear infinite alternate;
 }
 
 .sr-only {
@@ -144,7 +193,9 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .dinamo-fade-up,
   .dinamo-stripe,
-  .dinamo-pulse-soft {
+  .dinamo-pulse-soft,
+  .dinamo-glow-breathe,
+  .dinamo-ice-sheen {
     animation: none !important;
   }
 
