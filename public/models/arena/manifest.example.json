@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "label": "Minsk Arena hockey bowl (club provided)",
+  "license": "REPLACE_WITH_CLUB_LICENSE_REF",
+  "source": "HC Dinamo Minsk / Minsk-Arena — pending delivery",
+  "units": "meters",
+  "upAxis": "Y",
+  "icePreset": "canadian",
+  "glb": "/models/arena/minsk-arena.glb",
+  "seats": "/models/arena/seats.json",
+  "notes": "Copy this file to manifest.json after placing the licensed GLB."
+}

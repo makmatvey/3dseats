@@ -5,9 +5,10 @@ export type CameraPose = {
   target: [number, number, number];
 };
 
+/** Overview framing for ~60×26 m ice + bowl (meters). */
 export const OVERVIEW_CAMERA: CameraPose = {
-  position: [0, 24, 30],
-  target: [0, 0.4, 0],
+  position: [0, 48, 62],
+  target: [0, 0.5, 0],
 };
 
 export const ICE_LOOK_TARGET: [number, number, number] = [0, 0.4, 0];

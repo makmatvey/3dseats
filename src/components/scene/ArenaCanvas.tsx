@@ -5,7 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { TOUCH } from "three";
-import { ArenaPlaceholder } from "./ArenaPlaceholder";
+import { ArenaGeometry } from "./ArenaGeometry";
 import { CameraController } from "./CameraController";
 import { HockeyPlayStub } from "./HockeyPlayStub";
 import { SeatInstances } from "./SeatInstances";
@@ -15,6 +15,10 @@ import {
   qualitySettings,
   type QualitySettings,
 } from "@/lib/graphics/quality";
+import {
+  probeOfficialAssets,
+  type ArenaAssetSource,
+} from "@/lib/arena/probeOfficialAssets";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 export function ArenaCanvas() {
@@ -27,9 +31,25 @@ export function ArenaCanvas() {
   const [quality, setQuality] = useState<QualitySettings>(() =>
     qualitySettings("medium"),
   );
+  const [assetSource, setAssetSource] = useState<ArenaAssetSource>("estimate");
+  const [glbUrl, setGlbUrl] = useState<string | null>(null);
 
   useEffect(() => {
     setQuality(qualitySettings(detectQuality()));
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void probeOfficialAssets().then((probe) => {
+      if (cancelled) {
+        return;
+      }
+      setAssetSource(probe.source);
+      setGlbUrl(probe.glbUrl);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const selectedSeat = useMemo(
@@ -39,7 +59,7 @@ export function ArenaCanvas() {
 
   const seatOrbitDistance = selectedSeat
     ? distanceBetween(selectedSeat.eyePosition, selectedSeat.lookAt)
-    : 18;
+    : 36;
 
   return (
     <div className="relative h-full w-full touch-none overflow-hidden bg-[radial-gradient(ellipse_at_center,#14305f_0%,#071428_55%,#040b18_100%)]">
@@ -50,7 +70,7 @@ export function ArenaCanvas() {
           position: OVERVIEW_CAMERA.position,
           fov: 42,
           near: 0.1,
-          far: 220,
+          far: 400,
         }}
         gl={{
           antialias: quality.antialias,
@@ -66,7 +86,7 @@ export function ArenaCanvas() {
         <directionalLight
           castShadow={quality.shadows}
           intensity={1.15}
-          position={[12, 22, 10]}
+          position={[18, 36, 16]}
           shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
           shadow-camera-far={80}
           shadow-camera-left={-35}
@@ -78,25 +98,29 @@ export function ArenaCanvas() {
           <hemisphereLight args={["#9eb6d8", "#0a1528", 0.35]} />
         ) : null}
 
-        <ArenaPlaceholder
+        <ArenaGeometry
+          source={assetSource}
+          glbUrl={glbUrl}
           curveSegments={quality.curveSegments}
           castShadow={quality.shadows}
           receiveShadow={quality.shadows}
         />
-        <HockeyPlayStub
-          playerCount={quality.playerCount}
-          castShadow={quality.stubCastShadow}
-        />
+        {assetSource === "estimate" ? (
+          <HockeyPlayStub
+            playerCount={quality.playerCount}
+            castShadow={quality.stubCastShadow}
+          />
+        ) : null}
         {seats.length > 0 ? (
           <SeatInstances seats={seats} castShadow={quality.seatCastShadow} />
         ) : null}
 
         {quality.contactShadows ? (
           <ContactShadows
-            opacity={0.32}
-            scale={54}
+            opacity={0.28}
+            scale={110}
             blur={2.2}
-            far={22}
+            far={40}
             resolution={256}
             color="#02060f"
           />
@@ -126,17 +150,19 @@ export function ArenaCanvas() {
           }
           minPolarAngle={cameraMode === "seat" ? 0.15 : 0.08}
           minDistance={
-            cameraMode === "seat" ? Math.max(4, seatOrbitDistance * 0.72) : 10
+            cameraMode === "seat" ? Math.max(6, seatOrbitDistance * 0.72) : 18
           }
           maxDistance={
-            cameraMode === "seat" ? Math.max(10, seatOrbitDistance * 1.45) : 52
+            cameraMode === "seat" ? Math.max(16, seatOrbitDistance * 1.45) : 110
           }
         />
       </Canvas>
 
       <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-1">
         <p className="bg-black/45 px-2 py-1 text-[11px] tracking-wide text-white/80">
-          ESTIMATE GEOMETRY
+          {assetSource === "official"
+            ? "OFFICIAL MODEL"
+            : "ESTIMATE GEOMETRY · 60×26 m ice · stands A–D"}
         </p>
         <p className="bg-black/35 px-2 py-1 text-[10px] uppercase tracking-wide text-white/55">
           Quality {quality.level}

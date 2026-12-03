@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -67,8 +67,8 @@ export function HockeyPlayStub({
         return;
       }
       const angle = t * skater.speed + skater.phase;
-      const rx = 9.5;
-      const rz = 4.2 + skater.lane * 1.1;
+      const rx = 22;
+      const rz = 8.5 + skater.lane * 1.4;
       const x = Math.cos(angle) * rx;
       const z = Math.sin(angle) * rz;
       child.position.set(x, 0.55, z);
@@ -76,8 +76,8 @@ export function HockeyPlayStub({
     });
 
     if (puckRef.current) {
-      const px = Math.cos(t * 1.15) * 7.5;
-      const pz = Math.sin(t * 1.55) * 3.4;
+      const px = Math.cos(t * 1.15) * 18;
+      const pz = Math.sin(t * 1.55) * 7;
       puckRef.current.position.set(px, 0.12, pz);
     }
   });
@@ -101,3 +101,4 @@ export function HockeyPlayStub({
     </group>
   );
 }
+

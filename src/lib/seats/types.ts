@@ -4,10 +4,18 @@ export type SeatId = string;
 
 export type Seat = {
   id: SeatId;
+  /**
+   * UI / filter key. For estimate maps this matches the stand letter (A–D).
+   * Official Ticketpro nested sector codes stay TBD until club data arrives.
+   */
   section: string;
+  /** Stand letter A–D (Official naming for the four tribunes). */
+  stand: string;
   row: string;
   number: number;
-  /** World-space seat pad position (estimate). */
+  /** Bowl tier 1=lower … 3=upper when known (Estimate unless official JSON). */
+  tier?: 1 | 2 | 3;
+  /** World-space seat pad position (meters). */
   position: [number, number, number];
   /** Eye-height camera position for view-from-seat. */
   eyePosition: [number, number, number];

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { MatchSummary } from "@/lib/matches/types";
+import { resolveSeatMap } from "@/lib/seats/resolveSeatMap";
 import { getTicketingAdapter } from "@/lib/ticketing";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
@@ -93,6 +94,17 @@ export function MatchSelect() {
       setSeats([]);
 
       try {
+        // Prefer club-provided seats.json when present; else DEMO/mock estimate map.
+        const official = await resolveSeatMap();
+        if (cancelled) {
+          return;
+        }
+        if (official.source === "official-json") {
+          setSeats(official.seats);
+          setSeatsState(official.seats.length === 0 ? "empty" : "ready");
+          return;
+        }
+
         const adapter = getTicketingAdapter();
         const seats = await adapter.getSeatMap(matchId!);
         if (cancelled) {
