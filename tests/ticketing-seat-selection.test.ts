@@ -5,11 +5,16 @@ import {
   listRows,
   listSections,
 } from "@/lib/seats/generatePlaceholderSeats";
-import { getTicketingAdapter, mockTicketproAdapter } from "@/lib/ticketing";
+import {
+  getTicketingAdapter,
+  mockTicketproAdapter,
+  resetMockTicketproCache,
+} from "@/lib/ticketing";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 describe("mock Ticketpro + seat selection", () => {
   beforeEach(() => {
+    resetMockTicketproCache();
     useViewerStore.setState({
       matchId: null,
       seats: [],
@@ -25,6 +30,7 @@ describe("mock Ticketpro + seat selection", () => {
   it("exposes only the mock adapter", () => {
     const adapter = getTicketingAdapter();
     expect(adapter.provider).toBe("mock-ticketpro");
+    expect(adapter.isDemo).toBe(true);
     expect(adapter).toBe(mockTicketproAdapter);
   });
 
@@ -42,15 +48,11 @@ describe("mock Ticketpro + seat selection", () => {
       "mock-2026-12-10",
       [available!.id, sold!.id],
     );
-    const bySeatId =
-      availability &&
-      typeof availability === "object" &&
-      "bySeatId" in availability
-        ? availability.bySeatId
-        : availability;
 
-    expect(bySeatId[available!.id]).toBe(true);
-    expect(bySeatId[sold!.id]).toBe(false);
+    expect(availability.isDemo).toBe(true);
+    expect(availability.label).toBe("DEMO");
+    expect(availability.bySeatId[available!.id]).toBe(true);
+    expect(availability.bySeatId[sold!.id]).toBe(false);
   });
 
   it("selects available seats and ignores sold ones", () => {

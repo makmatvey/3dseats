@@ -1,9 +1,86 @@
-import { MOCK_MATCHES } from "@/lib/matches/mockMatches";
 import { generatePlaceholderSeats } from "@/lib/seats/generatePlaceholderSeats";
-import type { Seat, SeatId } from "@/lib/seats/types";
+import type { Seat, SeatId, SeatStatus } from "@/lib/seats/types";
+import {
+  getCatalogMatch,
+  listDemoMatches,
+  MOCK_CATALOG,
+  type MockCatalogMatch,
+  type PricingTier,
+} from "./catalog";
 import type { TicketingPort } from "./port";
+import {
+  DEMO_LABEL,
+  MOCK_TICKETPRO_PROVIDER,
+  type AvailabilitySnapshot,
+  type SeatPriceQuote,
+} from "./types";
 
 const seatCache = new Map<string, Seat[]>();
+
+/** Deterministic 0..1 from match + seat id (no Math.random). */
+function demoUnit(matchId: string, seatId: string): number {
+  let hash = 2166136261;
+  const key = `${matchId}:${seatId}`;
+  for (let i = 0; i < key.length; i += 1) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) / 4294967295;
+}
+
+function demandSoldBias(demand: MockCatalogMatch["demand"]): number {
+  switch (demand) {
+    case "high":
+      return 0.38;
+    case "low":
+      return 0.12;
+    default:
+      return 0.22;
+  }
+}
+
+function resolveStatus(
+  match: MockCatalogMatch,
+  seat: Seat,
+  unit: number,
+): SeatStatus {
+  // Keep a few blocked pads for accessibility / camera cutouts in DEMO maps.
+  if (seat.section === "A" && seat.row === "1" && seat.number <= 2) {
+    return "blocked";
+  }
+  if (seat.section === "D" && seat.row === "6" && seat.number >= 13) {
+    return "blocked";
+  }
+
+  const soldCut = demandSoldBias(match.demand);
+  if (unit < soldCut) {
+    return "sold";
+  }
+  if (unit < soldCut + 0.06) {
+    return "held";
+  }
+  return "available";
+}
+
+function tierForSection(section: string): PricingTier {
+  return (
+    MOCK_CATALOG.pricingTiers[section] ?? {
+      base: 28,
+      rowStep: 5,
+      label: "General",
+    }
+  );
+}
+
+function priceForSeat(match: MockCatalogMatch, seat: Seat): number {
+  const tier = tierForSection(seat.section);
+  const rowIndex = Math.max(0, Number(seat.row) - 1);
+  const upper =
+    rowIndex >= MOCK_CATALOG.upperRowFrom ? MOCK_CATALOG.upperRowDiscount : 0;
+  const raw =
+    (tier.base + rowIndex * tier.rowStep - upper) * match.priceMultiplier;
+  return Math.max(10, Math.round(raw));
+}
 
 function seatsForMatch(matchId: string): Seat[] {
   const cached = seatCache.get(matchId);
@@ -11,35 +88,99 @@ function seatsForMatch(matchId: string): Seat[] {
     return cached;
   }
 
-  const seats = generatePlaceholderSeats();
+  const match = getCatalogMatch(matchId);
+  if (!match) {
+    seatCache.set(matchId, []);
+    return [];
+  }
+
+  const seats = generatePlaceholderSeats().map((seat) => {
+    const unit = demoUnit(matchId, seat.id);
+    const status = resolveStatus(match, seat, unit);
+    return {
+      ...seat,
+      status,
+      priceByn: priceForSeat(match, seat),
+    };
+  });
+
   seatCache.set(matchId, seats);
   return seats;
 }
 
+function requireMatch(matchId: string): MockCatalogMatch {
+  const match = getCatalogMatch(matchId);
+  if (!match) {
+    throw new Error(
+      `DEMO mock Ticketpro: unknown matchId "${matchId}". ${MOCK_CATALOG.disclaimer}`,
+    );
+  }
+  return match;
+}
+
 /**
- * In-memory mock. Labels availability only — never claims a purchase completed.
+ * In-memory DEMO adapter.
+ * Labels availability and pricing only — never claims a purchase completed.
  */
 export const mockTicketproAdapter: TicketingPort = {
-  provider: "mock-ticketpro",
+  provider: MOCK_TICKETPRO_PROVIDER,
+  isDemo: true,
 
   async listMatches() {
-    return MOCK_MATCHES;
+    return listDemoMatches();
   },
 
   async getSeatMap(matchId) {
+    requireMatch(matchId);
     return seatsForMatch(matchId).map((seat) => ({ ...seat }));
   },
 
-  async getAvailability(matchId, seatIds) {
+  async getAvailability(matchId, seatIds): Promise<AvailabilitySnapshot> {
+    requireMatch(matchId);
     const seats = seatsForMatch(matchId);
     const byId = new Map(seats.map((seat) => [seat.id, seat]));
-    const result: Record<SeatId, boolean> = {};
+    const bySeatId: Record<SeatId, boolean> = {};
 
     for (const seatId of seatIds) {
       const seat = byId.get(seatId);
-      result[seatId] = seat?.status === "available";
+      bySeatId[seatId] = seat?.status === "available";
+    }
+
+    return {
+      matchId,
+      isDemo: true,
+      label: DEMO_LABEL,
+      bySeatId,
+    };
+  },
+
+  async getPricing(matchId, seatIds) {
+    const match = requireMatch(matchId);
+    const seats = seatsForMatch(matchId);
+    const byId = new Map(seats.map((seat) => [seat.id, seat]));
+    const result: Record<SeatId, SeatPriceQuote> = {};
+
+    for (const seatId of seatIds) {
+      const seat = byId.get(seatId);
+      if (!seat) {
+        continue;
+      }
+      const tier = tierForSection(seat.section);
+      result[seatId] = {
+        seatId,
+        currency: "BYN",
+        amount: seat.priceByn,
+        isDemo: true,
+        label: DEMO_LABEL,
+        tierLabel: `${DEMO_LABEL} · ${tier.label} · ${match.demand}`,
+      };
     }
 
     return result;
   },
 };
+
+/** Clears per-match seat cache — for tests only. */
+export function resetMockTicketproCache(): void {
+  seatCache.clear();
+}
