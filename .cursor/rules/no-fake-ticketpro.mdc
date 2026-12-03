@@ -1,0 +1,11 @@
+---
+description: No invented Ticketpro API — mocks and replaceable port only
+alwaysApply: true
+---
+
+# No fake Ticketpro
+
+- Ticketpro API is closed. Use clearly labeled mocks and the replaceable `TicketingPort`.
+- Never invent real Ticketpro endpoints, auth, SDKs, or claim real purchases/bookings.
+- UI must keep mock disclaimers visible where ticketing appears.
+- Real integration waits on official access; then add a new adapter behind the same port.
