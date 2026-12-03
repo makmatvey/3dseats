@@ -118,8 +118,8 @@ select {
 
 .skip-link:focus {
   position: fixed;
-  left: 0.75rem;
-  top: 0.75rem;
+  left: max(0.75rem, env(safe-area-inset-left));
+  top: max(0.75rem, env(safe-area-inset-top));
   z-index: 50;
   width: auto;
   height: auto;
@@ -132,6 +132,13 @@ select {
   background: var(--dinamo-blue);
   color: white;
   font-size: 0.875rem;
+}
+
+/* Mobile dock: keep the selection sheet from covering the whole arena. */
+@media (max-width: 1023px) {
+  [data-embed="true"][data-panel-open="true"] aside {
+    max-height: min(40dvh, 20rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
