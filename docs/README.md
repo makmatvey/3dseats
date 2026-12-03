@@ -17,7 +17,7 @@ Technical docs are **English**. Product UI strings live under `src/i18n/messages
 | [`data/README.md`](./data/README.md) | Seat, match, ticketing data shapes |
 | [`3d/README.md`](./3d/README.md) | 3D scene entry points |
 | [`development/README.md`](./development/README.md) | Local development |
-| [`deployment/README.md`](./deployment/README.md) | Deploy reality (no production yet) |
+| [`deployment/README.md`](./deployment/README.md) | Vercel preview, Node 22, env + embed notes |
 | [`integrations/`](./integrations/) | External adapters (Ticketpro stream owns this folder) |
 | [`business/`](./business/) | Commercial RU: overview, proposal, roadmap, pitch |
 | [`research/RESEARCH.md`](./research/RESEARCH.md) | Product / market research notes |
