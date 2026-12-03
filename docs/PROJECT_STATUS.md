@@ -50,17 +50,25 @@ Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO moc
 - README / CONTRIBUTING / CHANGELOG / SECURITY (honest status)
 - `docs/` index, architecture, data, 3d, development, deployment stubs
 - `docs/business/` (RU commercial), `docs/research/RESEARCH.md`
+- Embed docs + local sample: `docs/integrations/DINAMO_EMBED.md`
 - Optional `.github` PR + issue templates
+
+### Embed (local / club iframe path)
+
+- `/{locale}/embed` and `?embed=1` chrome-stripped shell (`NEXT_PUBLIC_EMBED_*` in `.env.example`)
+- **Gap:** no production HTTPS host for the club site yet
 
 ## Blockers / gaps (unchanged core)
 
 1. **Official arena GLB / surveyed seat coordinates** — estimate 3D only.
 2. **Ticketpro closed API** — DEMO mock only; no invented live endpoints.
 3. No real holds, checkout, payments, or order lifecycle.
-4. No production deployment / hcdinamo.by embed package.
+4. No production deployment / club-hosted iframe on hcdinamo.by.
 5. Play stub is decorative, not a physics sim.
 
 ## Run locally
+
+Requires **Node.js 22+** (see `docs/development/README.md`).
 
 ```bash
 npm install
@@ -68,7 +76,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000/ru
+- App: http://localhost:3000/ru
+- Embed shell: http://localhost:3000/ru/embed (or `/ru?embed=1`)
+- Env: ticketing stays `NEXT_PUBLIC_TICKETING_MODE=mock`; arena/embed knobs are documented in `.env.example`
 
 ```bash
 npm run test
@@ -80,6 +90,6 @@ npm run build
 
 - Official model pipeline + real seat coordinates
 - Ticketpro contract when access exists (keep port stable; keep DEMO mock)
-- Embed entry for Dinamo site
+- Production host + club iframe CSP for hcdinamo.by
 - Playwright critical-path tests
 - Optional GitHub Actions once the team wants automated gates
