@@ -9,6 +9,7 @@ import { ArenaGeometry } from "./ArenaGeometry";
 import { CameraController } from "./CameraController";
 import { HockeyPlayStub } from "./HockeyPlayStub";
 import { SeatInstances } from "./SeatInstances";
+import { CAMERA_FOV, detectCoarsePointer, orbitTune } from "@/lib/camera/easing";
 import { OVERVIEW_CAMERA, distanceBetween } from "@/lib/camera/presets";
 import {
   detectQuality,
@@ -33,10 +34,14 @@ export function ArenaCanvas() {
   );
   const [assetSource, setAssetSource] = useState<ArenaAssetSource>("estimate");
   const [glbUrl, setGlbUrl] = useState<string | null>(null);
+  const [coarsePointer, setCoarsePointer] = useState(false);
 
   useEffect(() => {
     setQuality(qualitySettings(detectQuality()));
+    setCoarsePointer(detectCoarsePointer());
   }, []);
+
+  const orbit = useMemo(() => orbitTune(coarsePointer), [coarsePointer]);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,7 +73,7 @@ export function ArenaCanvas() {
         dpr={quality.dpr}
         camera={{
           position: OVERVIEW_CAMERA.position,
-          fov: 42,
+          fov: CAMERA_FOV.overview,
           near: 0.1,
           far: 400,
         }}
@@ -139,22 +144,33 @@ export function ArenaCanvas() {
           enableZoom={!isTransitioning}
           enableRotate={!isTransitioning}
           enableDamping
-          dampingFactor={0.08}
-          rotateSpeed={0.75}
-          zoomSpeed={0.85}
+          dampingFactor={orbit.dampingFactor}
+          rotateSpeed={
+            cameraMode === "seat" ? orbit.rotateSpeed * 1.08 : orbit.rotateSpeed
+          }
+          zoomSpeed={orbit.zoomSpeed}
+          // Mobile: one finger = 360 look/orbit, two fingers = dolly.
           touches={{
             ONE: TOUCH.ROTATE,
             TWO: TOUCH.DOLLY_PAN,
           }}
           maxPolarAngle={
-            cameraMode === "overview" ? Math.PI * 0.48 : Math.PI * 0.72
+            cameraMode === "overview" ? Math.PI * 0.48 : Math.PI * 0.78
           }
-          minPolarAngle={cameraMode === "seat" ? 0.15 : 0.08}
+          minPolarAngle={cameraMode === "seat" ? 0.12 : 0.08}
           minDistance={
-            cameraMode === "seat" ? Math.max(6, seatOrbitDistance * 0.72) : 18
+            cameraMode === "seat"
+              ? Math.max(5.5, seatOrbitDistance * 0.7)
+              : coarsePointer
+                ? 16
+                : 18
           }
           maxDistance={
-            cameraMode === "seat" ? Math.max(16, seatOrbitDistance * 1.45) : 110
+            cameraMode === "seat"
+              ? Math.max(14, seatOrbitDistance * 1.5)
+              : coarsePointer
+                ? 95
+                : 110
           }
         />
       </Canvas>
