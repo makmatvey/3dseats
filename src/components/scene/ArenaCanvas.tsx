@@ -109,6 +109,7 @@ export function ArenaCanvas() {
           <HockeyPlayStub
             playerCount={quality.playerCount}
             castShadow={quality.stubCastShadow}
+            qualityLevel={quality.level}
           />
         ) : null}
         {seats.length > 0 ? (

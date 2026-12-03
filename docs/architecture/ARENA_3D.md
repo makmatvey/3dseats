@@ -19,7 +19,7 @@ Surveyed seat coordinates remain optional via `seats.json`. Pipeline: [`../3d/AR
 | Railings | Ellipse rails on bowl edges |
 | Scoreboards / cube | End stubs + media cube stub |
 | Seats | Sparse instanced sample (~432), not full 15,086 |
-| Play stub | Capsule skaters + puck (estimate mode only) |
+| Play stub | Looping estimate vignette: skaters, puck rushes, dual goalies + nets (`HockeyPlayStub`); quality-scaled; estimate mode only |
 
 Entry: `src/components/scene/ArenaCanvas.tsx`.
 
