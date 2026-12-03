@@ -33,8 +33,10 @@ describe("mock Ticketpro + seat selection", () => {
       [available!.id, sold!.id],
     );
 
-    expect(availability[available!.id]).toBe(true);
-    expect(availability[sold!.id]).toBe(false);
+    expect(availability.isDemo).toBe(true);
+    expect(availability.label).toBe("DEMO");
+    expect(availability.bySeatId[available!.id]).toBe(true);
+    expect(availability.bySeatId[sold!.id]).toBe(false);
   });
 
   it("selects available seats and ignores sold ones", () => {

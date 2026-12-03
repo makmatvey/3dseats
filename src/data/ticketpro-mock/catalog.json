@@ -1,0 +1,43 @@
+{
+  "provider": "mock-ticketpro",
+  "isDemo": true,
+  "disclaimer": "DEMO data only. Not Ticketpro. No bookings or payments.",
+  "currency": "BYN",
+  "matches": [
+    {
+      "id": "mock-2026-12-10",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Opponent A",
+      "startsAt": "2026-12-10T18:00:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "demand": "medium",
+      "priceMultiplier": 1
+    },
+    {
+      "id": "mock-2026-12-17",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Opponent B",
+      "startsAt": "2026-12-17T19:30:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "demand": "high",
+      "priceMultiplier": 1.25
+    },
+    {
+      "id": "mock-2026-12-28",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Opponent C",
+      "startsAt": "2026-12-28T17:00:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "demand": "low",
+      "priceMultiplier": 0.9
+    }
+  ],
+  "pricingTiers": {
+    "A": { "base": 32, "rowStep": 5, "label": "Side boards" },
+    "B": { "base": 48, "rowStep": 6, "label": "Center / club" },
+    "C": { "base": 32, "rowStep": 5, "label": "Side boards" },
+    "D": { "base": 24, "rowStep": 4, "label": "End zone" }
+  },
+  "upperRowFrom": 4,
+  "upperRowDiscount": 8
+}
