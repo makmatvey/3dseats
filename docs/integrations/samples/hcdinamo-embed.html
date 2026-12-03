@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пример встраивания 3D мест — hcdinamo.by</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #0b1220;
+        color: #e8eef7;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      p {
+        color: #a9b6c9;
+        line-height: 1.5;
+      }
+      .frame-wrap {
+        margin-top: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #040b18;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: min(80vh, 720px);
+        border: 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ХК Динамо Минск — пример iframe</h1>
+      <p>
+        Замените <code>YOUR_3DSEATS_HOST</code> на хост 3D viewer. Это не
+        Ticketpro и не страница оплаты. DEMO / mock билетов остаётся внутри
+        iframe.
+      </p>
+      <div class="frame-wrap">
+        <!-- Prod: https://YOUR_3DSEATS_HOST/ru/embed -->
+        <!-- Local: http://127.0.0.1:3000/ru/embed -->
+        <iframe
+          title="HC Dinamo Minsk — 3D seats"
+          src="http://127.0.0.1:3000/ru/embed"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="fullscreen"
+        ></iframe>
+      </div>
+    </main>
+  </body>
+</html>
