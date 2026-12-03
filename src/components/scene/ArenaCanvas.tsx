@@ -110,6 +110,7 @@ export function ArenaCanvas() {
         }}
       >
         <color attach="background" args={["#071428"]} />
+        <fog attach="fog" args={["#071428", 70, 175]} />
         <ambientLight intensity={quality.hemisphereLight ? 0.32 : 0.48} />
         <directionalLight
           castShadow={quality.shadows}

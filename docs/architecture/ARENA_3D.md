@@ -15,7 +15,7 @@ Surveyed seat coordinates remain optional via `seats.json`. Pipeline: [`../3d/AR
 | Asset switch | `probeOfficialAssets` → official GLB **or** estimate |
 | Ice + lines | 60×26 m pad, center/blue/goal lines, faceoff circles, creases |
 | Boards / glass | Kick plates, rounded corners, 4-side glass + posts |
-| Stands | Three-tier stepped bowl (deck + fascia + riser), A–D markers, aisle marks, vomitory stubs |
+| Stands | Three-tier stepped bowl (3 seat rings/tier + fascia + apron), A–D markers, aisle marks, vomitory stubs |
 | Railings | Ellipse rails on bowl edges |
 | Scoreboards / cube | End boards + center jumbotron (4 screens, no licensed art) |
 | Lighting | Ambient + key directional + house spots (medium/high) |

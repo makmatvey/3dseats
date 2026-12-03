@@ -106,13 +106,13 @@ function RailingEllipse({
   );
 }
 
-/** One bowl tier: seat deck + outer fascia + short inner riser (estimate massing). */
+/** One bowl tier: stepped seat rings + outer fascia (estimate massing). */
 function BowlTier({
   innerR,
   outerR,
   deckY,
   fasciaH,
-  riserH,
+  steps = 3,
   deck,
   fascia,
   segments,
@@ -123,24 +123,44 @@ function BowlTier({
   outerR: number;
   deckY: number;
   fasciaH: number;
-  riserH: number;
+  steps?: number;
   deck: MeshStandardMaterial;
   fascia: MeshStandardMaterial;
   segments: number;
   castShadow: boolean;
   receiveShadow: boolean;
 }) {
+  const span = outerR - innerR;
+  const stepDepth = span / steps;
+  const stepRise = 0.42;
+
   return (
     <group>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, deckY, 0]}
-        scale={[1, 1, BOWL_Z_SCALE]}
-        receiveShadow={receiveShadow}
-        material={deck}
-      >
-        <ringGeometry args={[innerR, outerR, segments]} />
-      </mesh>
+      {Array.from({ length: steps }, (_, index) => {
+        const r0 = innerR + index * stepDepth;
+        const r1 = r0 + stepDepth;
+        const y = deckY + index * stepRise;
+        return (
+          <group key={index}>
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[0, y, 0]}
+              scale={[1, 1, BOWL_Z_SCALE]}
+              receiveShadow={receiveShadow}
+              material={deck}
+            >
+              <ringGeometry args={[r0, r1, segments]} />
+            </mesh>
+            <mesh
+              position={[0, y + stepRise / 2, 0]}
+              scale={[1, 1, BOWL_Z_SCALE]}
+              material={fascia}
+            >
+              <cylinderGeometry args={[r0, r0, stepRise, segments, 1, true]} />
+            </mesh>
+          </group>
+        );
+      })}
       <mesh
         position={[0, deckY + fasciaH / 2, 0]}
         scale={[1, 1, BOWL_Z_SCALE]}
@@ -148,9 +168,6 @@ function BowlTier({
         material={fascia}
       >
         <cylinderGeometry args={[outerR, outerR, fasciaH, segments, 1, true]} />
-      </mesh>
-      <mesh position={[0, deckY + riserH / 2, 0]} scale={[1, 1, BOWL_Z_SCALE]} material={fascia}>
-        <cylinderGeometry args={[innerR, innerR, riserH, segments, 1, true]} />
       </mesh>
     </group>
   );
@@ -491,12 +508,22 @@ export function ArenaPlaceholder({
         receiveShadow={receiveShadow}
         cornerSegments={cornerSegments}
       />
+      {/* Concrete apron between boards and lower bowl */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.05, 0]}
+        scale={[1, 1, BOWL_Z_SCALE]}
+        receiveShadow={receiveShadow}
+        material={mats.aisle}
+      >
+        <ringGeometry args={[14.2, 17.4, deckSegments]} />
+      </mesh>
       <BowlTier
         innerR={17.5}
         outerR={27.5}
-        deckY={0.18}
-        fasciaH={2.05}
-        riserH={0.55}
+        deckY={0.2}
+        fasciaH={2.55}
+        steps={3}
         deck={mats.lowerDeck}
         fascia={mats.fascia}
         segments={deckSegments}
@@ -506,9 +533,9 @@ export function ArenaPlaceholder({
       <BowlTier
         innerR={27.8}
         outerR={35.5}
-        deckY={2.35}
-        fasciaH={2.15}
-        riserH={0.5}
+        deckY={2.55}
+        fasciaH={2.55}
+        steps={3}
         deck={mats.midDeck}
         fascia={mats.fascia}
         segments={deckSegments}
@@ -518,9 +545,9 @@ export function ArenaPlaceholder({
       <BowlTier
         innerR={35.8}
         outerR={43}
-        deckY={4.55}
-        fasciaH={2.35}
-        riserH={0.45}
+        deckY={4.9}
+        fasciaH={2.65}
+        steps={3}
         deck={mats.upperDeck}
         fascia={mats.fascia}
         segments={deckSegments}
@@ -529,16 +556,16 @@ export function ArenaPlaceholder({
       />
       {/* Outer arena shell — reads as a building mass from overview */}
       <mesh
-        position={[0, 3.4, 0]}
+        position={[0, 3.8, 0]}
         scale={[1, 1, BOWL_Z_SCALE]}
         castShadow={castShadow}
         material={mats.fascia}
       >
-        <cylinderGeometry args={[44.2, 44.2, 7.2, deckSegments, 1, true]} />
+        <cylinderGeometry args={[44.2, 44.2, 8.2, deckSegments, 1, true]} />
       </mesh>
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 7.05, 0]}
+        position={[0, 8.0, 0]}
         scale={[1, 1, BOWL_Z_SCALE]}
         material={mats.upperDeck}
       >
@@ -548,7 +575,7 @@ export function ArenaPlaceholder({
         <mesh
           key={angle}
           rotation={[-Math.PI / 2, 0, angle]}
-          position={[Math.cos(angle) * 30, 0.22, Math.sin(angle) * 21]}
+          position={[Math.cos(angle) * 30, 0.35, Math.sin(angle) * 21]}
           material={mats.aisle}
         >
           <planeGeometry args={[1.5, 11]} />
@@ -556,10 +583,10 @@ export function ArenaPlaceholder({
       ))}
       {(
         [
-          [0, 0.25, -22],
-          [34, 0.25, 0],
-          [0, 0.25, 22],
-          [-34, 0.25, 0],
+          [0, 0.4, -22],
+          [34, 0.4, 0],
+          [0, 0.4, 22],
+          [-34, 0.4, 0],
         ] as const
       ).map((position, index) => (
         <mesh key={index} position={position} rotation={[-Math.PI / 2, 0, 0]} material={mats.standMark}>
@@ -567,9 +594,9 @@ export function ArenaPlaceholder({
         </mesh>
       ))}
       <StandTunnels mats={mats} />
-      <RailingEllipse a={18.2} b={13.2} y={1.25} material={mats.railLight} tubularSegments={curveSegments} />
-      <RailingEllipse a={28.2} b={20.4} y={3.0} material={mats.railMid} tubularSegments={curveSegments} />
-      <RailingEllipse a={36.5} b={26.4} y={5.15} material={mats.railOuter} tubularSegments={curveSegments} />
+      <RailingEllipse a={18.2} b={13.2} y={1.55} material={mats.railLight} tubularSegments={curveSegments} />
+      <RailingEllipse a={28.2} b={20.4} y={3.9} material={mats.railMid} tubularSegments={curveSegments} />
+      <RailingEllipse a={36.5} b={26.4} y={6.25} material={mats.railOuter} tubularSegments={curveSegments} />
       <EndScoreboard
         position={[0, 9.8, iceD / 2 + 4.2]}
         body={mats.scoreboardBody}

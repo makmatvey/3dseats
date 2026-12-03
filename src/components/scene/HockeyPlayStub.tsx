@@ -26,6 +26,7 @@ type HockeyPlayStubProps = {
 type PlayerMats = {
   jersey: MeshStandardMaterial;
   trim: MeshStandardMaterial;
+  accent: MeshStandardMaterial;
   pants: MeshStandardMaterial;
   helmet: MeshStandardMaterial;
   stick: MeshStandardMaterial;
@@ -40,15 +41,40 @@ function HockeySilhouette({
   castShadow,
   lowDetail,
   goalie = false,
+  phase = 0,
+  reduceMotion = false,
 }: {
   mats: PlayerMats;
   castShadow: boolean;
   lowDetail: boolean;
   goalie?: boolean;
+  phase?: number;
+  reduceMotion?: boolean;
 }) {
+  const leftLegRef = useRef<Mesh>(null);
+  const rightLegRef = useRef<Mesh>(null);
+  const stickRef = useRef<Mesh>(null);
+
   // Slightly oversized so silhouettes read from overview distance.
-  const scale = goalie ? 1.45 : 1.35;
+  const scale = goalie ? 1.5 : 1.4;
   const radial = lowDetail ? 5 : 8;
+
+  useFrame(({ clock }) => {
+    if (reduceMotion || goalie || lowDetail) {
+      return;
+    }
+    const t = clock.getElapsedTime();
+    const swing = Math.sin(t * 9 + phase) * 0.5;
+    if (leftLegRef.current) {
+      leftLegRef.current.rotation.x = swing;
+    }
+    if (rightLegRef.current) {
+      rightLegRef.current.rotation.x = -swing;
+    }
+    if (stickRef.current) {
+      stickRef.current.rotation.z = -0.55 + Math.sin(t * 4.5 + phase) * 0.12;
+    }
+  });
 
   if (lowDetail) {
     return (
@@ -68,29 +94,37 @@ function HockeySilhouette({
 
   return (
     <group scale={scale}>
-      {/* Skates / boots */}
       <mesh position={[-0.12, 0.06, 0.02]} material={mats.pants}>
         <boxGeometry args={[0.14, 0.1, 0.28]} />
       </mesh>
       <mesh position={[0.12, 0.06, 0.02]} material={mats.pants}>
         <boxGeometry args={[0.14, 0.1, 0.28]} />
       </mesh>
-      {/* Legs */}
-      <mesh position={[-0.11, 0.32, 0]} castShadow={castShadow} material={mats.pants}>
+      <mesh
+        ref={leftLegRef}
+        position={[-0.11, 0.32, 0]}
+        castShadow={castShadow}
+        material={mats.pants}
+      >
         <capsuleGeometry args={[0.09, 0.28, 3, radial]} />
       </mesh>
-      <mesh position={[0.11, 0.32, 0]} castShadow={castShadow} material={mats.pants}>
+      <mesh
+        ref={rightLegRef}
+        position={[0.11, 0.32, 0]}
+        castShadow={castShadow}
+        material={mats.pants}
+      >
         <capsuleGeometry args={[0.09, 0.28, 3, radial]} />
       </mesh>
-      {/* Torso / jersey */}
       <mesh position={[0, 0.72, 0]} castShadow={castShadow} material={mats.jersey}>
         <capsuleGeometry args={[0.2, 0.38, 4, radial]} />
       </mesh>
-      {/* Shoulder / number stripe */}
       <mesh position={[0, 0.88, 0]} material={mats.trim}>
-        <boxGeometry args={[0.48, 0.08, 0.28]} />
+        <boxGeometry args={[0.5, 0.08, 0.3]} />
       </mesh>
-      {/* Arms */}
+      <mesh position={[0, 0.78, 0]} material={mats.accent}>
+        <boxGeometry args={[0.46, 0.05, 0.32]} />
+      </mesh>
       <mesh
         position={[-0.28, 0.7, 0.02]}
         rotation={[0.15, 0, 0.45]}
@@ -107,15 +141,14 @@ function HockeySilhouette({
       >
         <capsuleGeometry args={[0.06, 0.28, 3, radial]} />
       </mesh>
-      {/* Helmet */}
       <mesh position={[0, 1.12, 0.02]} castShadow={castShadow} material={mats.helmet}>
         <sphereGeometry args={[0.16, radial, radial]} />
       </mesh>
       <mesh position={[0, 1.08, 0.14]} material={mats.trim}>
         <boxGeometry args={[0.18, 0.06, 0.04]} />
       </mesh>
-      {/* Stick */}
       <mesh
+        ref={stickRef}
         position={[0.38, 0.42, 0.22]}
         rotation={[0.55, 0.15, -0.55]}
         castShadow={castShadow}
@@ -123,11 +156,7 @@ function HockeySilhouette({
       >
         <cylinderGeometry args={[0.025, 0.03, 1.15, 6]} />
       </mesh>
-      <mesh
-        position={[0.55, 0.05, 0.42]}
-        rotation={[0, 0.4, 0.2]}
-        material={mats.stick}
-      >
+      <mesh position={[0.55, 0.05, 0.42]} rotation={[0, 0.4, 0.2]} material={mats.stick}>
         <boxGeometry args={[0.28, 0.04, 0.08]} />
       </mesh>
       {goalie ? (
@@ -162,6 +191,11 @@ export function HockeyPlayStub({
       home: new MeshStandardMaterial(ARENA_MATERIAL.skaterHome),
       away: new MeshStandardMaterial(ARENA_MATERIAL.skaterAway),
       trim: new MeshStandardMaterial(ARENA_MATERIAL.skaterTrim),
+      accent: new MeshStandardMaterial({
+        color: ARENA_MATERIAL.kickPlate.color,
+        roughness: 0.45,
+        metalness: 0.08,
+      }),
       pants: new MeshStandardMaterial(ARENA_MATERIAL.skaterPants),
       helmet: new MeshStandardMaterial(ARENA_MATERIAL.skaterHelmet),
       stick: new MeshStandardMaterial(ARENA_MATERIAL.skaterStick),
@@ -195,6 +229,7 @@ export function HockeyPlayStub({
   const homeMats: PlayerMats = {
     jersey: materials.home,
     trim: materials.trim,
+    accent: materials.accent,
     pants: materials.pants,
     helmet: materials.helmet,
     stick: materials.stick,
@@ -202,6 +237,7 @@ export function HockeyPlayStub({
   const awayMats: PlayerMats = {
     jersey: materials.away,
     trim: materials.trim,
+    accent: materials.accent,
     pants: materials.pants,
     helmet: materials.helmet,
     stick: materials.stick,
@@ -217,13 +253,13 @@ export function HockeyPlayStub({
           return;
         }
         const pose = skaterPose(t, skater);
-        const bob = reduceMotion ? 0 : Math.sin(t * 9 + skater.phase) * 0.035;
+        const bob = reduceMotion ? 0 : Math.sin(t * 9 + skater.phase) * 0.04;
         child.position.set(pose.position[0], pose.position[1] + bob, pose.position[2]);
         child.rotation.y = pose.yaw;
         const silhouette = bobRefs.current[index];
         if (silhouette && !reduceMotion) {
-          silhouette.rotation.z = Math.sin(t * 9 + skater.phase) * 0.08;
-          silhouette.rotation.x = Math.sin(t * 4.5 + skater.phase) * 0.04;
+          silhouette.rotation.z = Math.sin(t * 9 + skater.phase) * 0.1;
+          silhouette.rotation.x = Math.sin(t * 4.5 + skater.phase) * 0.05;
         }
       });
     }
@@ -267,6 +303,9 @@ export function HockeyPlayStub({
             <mesh position={[0, 1.4, 0.55]} material={materials.post} castShadow={castShadow}>
               <boxGeometry args={[0.08, 0.08, 1.2]} />
             </mesh>
+            <mesh position={[0, 0.08, 0.55]} material={materials.post} castShadow={castShadow}>
+              <boxGeometry args={[0.08, 0.08, 1.2]} />
+            </mesh>
             {!lowDetail ? (
               <mesh position={[-0.25, 0.7, 0.55]} material={materials.net}>
                 <boxGeometry args={[0.45, 1.3, 1.15]} />
@@ -288,6 +327,8 @@ export function HockeyPlayStub({
                 mats={skater.home ? homeMats : awayMats}
                 castShadow={castShadow}
                 lowDetail={lowDetail}
+                phase={skater.phase}
+                reduceMotion={reduceMotion}
               />
             </group>
           </group>
@@ -302,6 +343,7 @@ export function HockeyPlayStub({
               castShadow={castShadow}
               lowDetail={lowDetail}
               goalie
+              reduceMotion={reduceMotion}
             />
           </group>
         ))}

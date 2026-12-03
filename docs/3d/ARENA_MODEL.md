@@ -62,7 +62,7 @@ CAD/DWG/IFC are **source** formats — convert offline (Blender / CAD pipeline) 
 | Capacity (hockey seated) | 15,086 | Verified (docs) — **not** fully instanced |
 | Ice | 60×26 m | Official target; scene labeled Estimate until surveyed |
 | Stands A–D | Filter / labels | Official names; azimuth mapping Estimate |
-| Bowl radii / risers | Procedural stepped tiers + fascia | Estimate |
+| Bowl radii / risers | Procedural stepped tiers (3 rings/tier) + fascia + apron | Estimate |
 | Ice markings / creases | Procedural IIHF-ish layout | Estimate |
 | Boards / glass / kick plate | Procedural | Estimate |
 | Vomitory tunnels | Decorative stubs at A–D | Estimate |
