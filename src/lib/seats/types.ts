@@ -5,7 +5,7 @@ export type SeatId = string;
 export type Seat = {
   id: SeatId;
   /**
-   * UI / filter key. For estimate maps this matches the stand letter (A–D).
+   * UI / filter key. Estimate maps use stand blocks (A1–A3 … D1–D3).
    * Official Ticketpro nested sector codes stay TBD until club data arrives.
    */
   section: string;
@@ -32,5 +32,6 @@ export type SeatSelection = {
   selectedAt: string;
 };
 
+/** @deprecated Prefer stand A–D + estimate blocks (A1…). Kept for stand-level helpers. */
 export const SECTION_IDS = ["A", "B", "C", "D"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];

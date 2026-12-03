@@ -1,4 +1,5 @@
 import {
+  ESTIMATE_BLOCKS_PER_STAND,
   ESTIMATE_SEAT_SAMPLE_TARGET,
   ESTIMATE_TIER_COUNT,
   ICE_LENGTH_M,
@@ -6,8 +7,8 @@ import {
   STAND_IDS,
   type StandId,
 } from "@/lib/arena/constants";
+import { PERFORMANCE_BUDGETS } from "@/lib/graphics/quality";
 import type { Seat, SeatStatus, SectionId } from "./types";
-import { SECTION_IDS } from "./types";
 
 /**
  * Quadrant arcs for stands A–D (Estimate mapping — which letter faces which
@@ -24,91 +25,131 @@ const STAND_ARC: ReadonlyArray<{
   { id: "D", startAngle: Math.PI * 0.78, endAngle: Math.PI * 1.22 },
 ];
 
-/** Rows per tier in the sparse estimate sample (not real Minsk-Arena counts). */
+/** Rows per tier in the denser estimate sample (not real Minsk-Arena counts). */
 export const PLACEHOLDER_ROWS_PER_TIER = 3;
-/** 11 × 3 tiers × 3 rows × 4 stands = 396 (under PERFORMANCE_BUDGETS.maxSeatsInstanced). */
-export const PLACEHOLDER_SEATS_PER_ROW = 11;
+/**
+ * Seats along each estimate block arc.
+ * 4 stands × 3 blocks × 3 tiers × 3 rows × 4 seats = 432 (≤ perf budget 480).
+ */
+export const PLACEHOLDER_SEATS_PER_ROW = 4;
 
-/** Total rows per stand in the estimate sample. */
+/** Total rows per stand (across all blocks share the same row labels). */
 export const PLACEHOLDER_ROWS_PER_SECTION =
   PLACEHOLDER_ROWS_PER_TIER * ESTIMATE_TIER_COUNT;
 
+/** Estimate block codes per stand, e.g. A → A1,A2,A3. Not Ticketpro sector letters. */
+export function estimateSectionId(
+  stand: StandId,
+  blockIndex: number,
+): string {
+  return `${stand}${blockIndex + 1}`;
+}
+
+export function listEstimateSectionIds(): string[] {
+  const ids: string[] = [];
+  for (const stand of STAND_IDS) {
+    for (let block = 0; block < ESTIMATE_BLOCKS_PER_STAND; block += 1) {
+      ids.push(estimateSectionId(stand, block));
+    }
+  }
+  return ids;
+}
+
 /**
- * Procedural estimate seats around a 60×26 m ice pad.
- * Sample only (~480) for performance — not the published 15,086 capacity.
+ * Procedural denser estimate seats around a 60×26 m ice pad.
+ * Stands stay A–D; each stand splits into estimate blocks for panel filters.
+ * Sample stays under PERFORMANCE_BUDGETS.maxSeatsInstanced — not 15,086 capacity.
  */
 export function generatePlaceholderSeats(): Seat[] {
   const seats: Seat[] = [];
   const iceLookAt: [number, number, number] = [0, 0.4, 0];
-  const boardClearance = 3.2;
+  const boardClearance = 3.0;
   const a0 = ICE_LENGTH_M / 2 + boardClearance;
   const b0 = ICE_WIDTH_M / 2 + boardClearance;
-  const rowGap = 1.15;
+  const rowGap = 0.95;
+  const maxSeats = Math.min(
+    ESTIMATE_SEAT_SAMPLE_TARGET,
+    PERFORMANCE_BUDGETS.maxSeatsInstanced,
+  );
 
   for (const stand of STAND_ARC) {
-    for (let tierIndex = 0; tierIndex < ESTIMATE_TIER_COUNT; tierIndex += 1) {
-      const tier = (tierIndex + 1) as 1 | 2 | 3;
-      for (let rowInTier = 0; rowInTier < PLACEHOLDER_ROWS_PER_TIER; rowInTier += 1) {
-        const globalRow = tierIndex * PLACEHOLDER_ROWS_PER_TIER + rowInTier;
-        const radiusLift = globalRow * rowGap + tierIndex * 1.4;
-        const a = a0 + radiusLift;
-        const b = b0 + radiusLift * 0.72;
-        const y = 0.7 + globalRow * 0.52 + tierIndex * 0.85;
-        const rowLabel = String(globalRow + 1);
+    const standSpan = stand.endAngle - stand.startAngle;
+    const blockSpan = standSpan / ESTIMATE_BLOCKS_PER_STAND;
 
+    for (let block = 0; block < ESTIMATE_BLOCKS_PER_STAND; block += 1) {
+      const section = estimateSectionId(stand.id, block);
+      // Small aisle gap between estimate blocks inside a stand.
+      const gap = blockSpan * 0.06;
+      const blockStart = stand.startAngle + block * blockSpan + gap;
+      const blockEnd = stand.startAngle + (block + 1) * blockSpan - gap;
+
+      for (let tierIndex = 0; tierIndex < ESTIMATE_TIER_COUNT; tierIndex += 1) {
+        const tier = (tierIndex + 1) as 1 | 2 | 3;
         for (
-          let seatIndex = 0;
-          seatIndex < PLACEHOLDER_SEATS_PER_ROW;
-          seatIndex += 1
+          let rowInTier = 0;
+          rowInTier < PLACEHOLDER_ROWS_PER_TIER;
+          rowInTier += 1
         ) {
-          const t = seatIndex / (PLACEHOLDER_SEATS_PER_ROW - 1);
-          const angle =
-            stand.startAngle + (stand.endAngle - stand.startAngle) * t;
-          const x = Math.cos(angle) * a;
-          const z = Math.sin(angle) * b;
-          const number = seatIndex + 1;
-          const id = `${stand.id}-${rowLabel}-${number}`;
-          const facingAngle = Math.atan2(-z, -x);
+          const globalRow = tierIndex * PLACEHOLDER_ROWS_PER_TIER + rowInTier;
+          const radiusLift = globalRow * rowGap + tierIndex * 1.25;
+          const a = a0 + radiusLift;
+          const b = b0 + radiusLift * 0.72;
+          const y = 0.65 + globalRow * 0.48 + tierIndex * 0.8;
+          const rowLabel = String(globalRow + 1);
 
-          const status: SeatStatus =
-            (stand.id === "C" && tier === 1 && number % 7 === 0) ||
-            (stand.id === "A" && globalRow === 0 && number < 3) ||
-            (stand.id === "D" && tier === 3 && number > 10)
-              ? "sold"
-              : "available";
+          for (
+            let seatIndex = 0;
+            seatIndex < PLACEHOLDER_SEATS_PER_ROW;
+            seatIndex += 1
+          ) {
+            const t = seatIndex / (PLACEHOLDER_SEATS_PER_ROW - 1);
+            const angle = blockStart + (blockEnd - blockStart) * t;
+            const x = Math.cos(angle) * a;
+            const z = Math.sin(angle) * b;
+            const number = seatIndex + 1;
+            const id = `${section}-${rowLabel}-${number}`;
+            const facingAngle = Math.atan2(-z, -x);
 
-          const outwardX = Math.cos(angle);
-          const outwardZ = Math.sin(angle);
+            const status: SeatStatus =
+              (stand.id === "C" && tier === 1 && number === 1 && block === 1) ||
+              (stand.id === "A" && globalRow === 0 && number === 1 && block === 0) ||
+              (stand.id === "D" && tier === 3 && number === 4 && block === 2)
+                ? "sold"
+                : "available";
 
-          seats.push({
-            id,
-            section: stand.id,
-            stand: stand.id,
-            row: rowLabel,
-            number,
-            tier,
-            position: [x, y, z],
-            eyePosition: [
-              x + outwardX * 0.2,
-              y + 1.2,
-              z + outwardZ * 0.2,
-            ],
-            lookAt: iceLookAt,
-            facingAngle,
-            priceByn:
-              (tier === 1 ? 55 : tier === 2 ? 35 : 22) +
-              rowInTier * 4 +
-              (stand.id === "B" ? 15 : 0),
-            status,
-          });
+            const outwardX = Math.cos(angle);
+            const outwardZ = Math.sin(angle);
+
+            seats.push({
+              id,
+              section,
+              stand: stand.id,
+              row: rowLabel,
+              number,
+              tier,
+              position: [x, y, z],
+              eyePosition: [
+                x + outwardX * 0.18,
+                y + 1.15,
+                z + outwardZ * 0.18,
+              ],
+              lookAt: iceLookAt,
+              facingAngle,
+              priceByn:
+                (tier === 1 ? 55 : tier === 2 ? 35 : 22) +
+                rowInTier * 4 +
+                (stand.id === "B" ? 15 : 0) +
+                (block === 1 ? 5 : 0),
+              status,
+            });
+          }
         }
       }
     }
   }
 
-  if (seats.length > ESTIMATE_SEAT_SAMPLE_TARGET * 1.25) {
-    // Guardrail: keep estimate interactive on mid-range devices.
-    return seats.slice(0, ESTIMATE_SEAT_SAMPLE_TARGET);
+  if (seats.length > maxSeats) {
+    return seats.slice(0, maxSeats);
   }
 
   return seats;
@@ -116,7 +157,7 @@ export function generatePlaceholderSeats(): Seat[] {
 
 export function listSections(seats: Seat[]): string[] {
   const set = new Set(seats.map((seat) => seat.section));
-  return SECTION_IDS.filter((id) => set.has(id));
+  return listEstimateSectionIds().filter((id) => set.has(id));
 }
 
 export function listStands(seats: Seat[]): string[] {
