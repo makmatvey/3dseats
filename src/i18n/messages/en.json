@@ -9,11 +9,23 @@
   },
   "shell": {
     "estimateBanner": "Arena geometry is an estimate placeholder, not the official model.",
-    "mockBanner": "Ticketing uses a mock Ticketpro adapter. No real bookings or payments."
+    "mockBanner": "Ticketing uses a mock Ticketpro adapter. No real bookings or payments.",
+    "showPanel": "Panel",
+    "hidePanel": "Hide",
+    "canvasHint": "Drag to explore the arena",
+    "canvasLoading": "Loading arena…"
   },
   "match": {
     "label": "Match",
-    "placeholder": "Select a match"
+    "placeholder": "Select a match",
+    "loading": "Loading matches…",
+    "empty": "No matches",
+    "emptyHint": "The match list is empty. The club schedule will appear later.",
+    "error": "Load failed",
+    "errorDetail": "Could not load data: {message}",
+    "errorUnknown": "unknown error",
+    "seatsLoading": "Loading seat map…",
+    "seatsEmpty": "No seats are mapped for this match."
   },
   "seat": {
     "title": "Seat",
@@ -29,7 +41,20 @@
     "unavailable": "Unavailable",
     "clear": "Clear",
     "viewFromSeat": "View from seat",
-    "panelHint": "Pick section, row, and seat here without using the 3D view. Clicking a seat in the scene flies the camera."
+    "panelHint": "Pick section, row, and seat here without using the 3D view. Clicking a seat in the scene flies the camera.",
+    "waitingMatch": "Select a match first.",
+    "mapLoading": "Loading seats…",
+    "availableCount": "Available: {count}"
+  },
+  "booking": {
+    "title": "Selection",
+    "idle": "Select a seat to see the price.",
+    "seatLine": "Section {section} · row {row} · seat {number}",
+    "price": "{price} BYN",
+    "matchRef": "Match {id}",
+    "ctaDisabled": "Purchase unavailable",
+    "disabledHint": "Live payment is not connected",
+    "demoNotice": "Demo only: no booking or payment runs. Ticketpro API is closed."
   },
   "camera": {
     "overview": "Overview",
