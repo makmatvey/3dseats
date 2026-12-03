@@ -5,11 +5,16 @@ import {
   listRows,
   listSections,
 } from "@/lib/seats/generatePlaceholderSeats";
-import { getTicketingAdapter, mockTicketproAdapter } from "@/lib/ticketing";
+import {
+  getTicketingAdapter,
+  mockTicketproAdapter,
+  resetMockTicketproCache,
+} from "@/lib/ticketing";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 describe("mock Ticketpro + seat selection", () => {
   beforeEach(() => {
+    resetMockTicketproCache();
     useViewerStore.setState({
       matchId: null,
       seats: [],
@@ -25,6 +30,7 @@ describe("mock Ticketpro + seat selection", () => {
   it("exposes only the mock adapter", () => {
     const adapter = getTicketingAdapter();
     expect(adapter.provider).toBe("mock-ticketpro");
+    expect(adapter.isDemo).toBe(true);
     expect(adapter).toBe(mockTicketproAdapter);
   });
 
@@ -49,7 +55,7 @@ describe("mock Ticketpro + seat selection", () => {
     expect(availability.bySeatId[sold!.id]).toBe(false);
   });
 
-  it("selects from the panel without forcing a camera fly", () => {
+  it("selects available seats and ignores sold ones", () => {
     const seats = generatePlaceholderSeats();
     const available = seats.find((seat) => seat.status === "available")!;
     const sold = seats.find((seat) => seat.status === "sold")!;
@@ -58,6 +64,18 @@ describe("mock Ticketpro + seat selection", () => {
     useViewerStore.getState().selectSeat(sold.id);
     expect(useViewerStore.getState().selectedSeatId).toBeNull();
 
+    useViewerStore.getState().selectSeat(available.id);
+    expect(useViewerStore.getState().selectedSeatId).toBe(available.id);
+
+    useViewerStore.getState().clearSelection();
+    expect(useViewerStore.getState().selectedSeatId).toBeNull();
+  });
+
+  it("selects from the panel without forcing a camera fly", () => {
+    const seats = generatePlaceholderSeats();
+    const available = seats.find((seat) => seat.status === "available")!;
+
+    useViewerStore.getState().setSeats(seats);
     useViewerStore.getState().selectSeat(available.id, { fly: false });
     expect(useViewerStore.getState().selectedSeatId).toBe(available.id);
     expect(useViewerStore.getState().cameraMode).toBe("overview");
@@ -66,9 +84,6 @@ describe("mock Ticketpro + seat selection", () => {
     useViewerStore.getState().goSeatView();
     expect(useViewerStore.getState().cameraMode).toBe("seat");
     expect(useViewerStore.getState().isTransitioning).toBe(true);
-
-    useViewerStore.getState().clearSelection();
-    expect(useViewerStore.getState().selectedSeatId).toBeNull();
   });
 
   it("flies to a seat when requested from the scene", () => {
