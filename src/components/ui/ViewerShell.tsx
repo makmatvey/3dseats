@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { SelectionSummary } from "@/components/booking/SelectionSummary";
 import { ArenaCanvasLoading } from "./ArenaCanvasLoading";
@@ -26,6 +26,7 @@ type ViewerShellProps = {
 
 export function ViewerShell({ embed = false }: ViewerShellProps) {
   const t = useTranslations();
+  const panelId = useId();
   /** Mobile starts collapsed so the 3D arena reads as the hero. */
   const [panelOpen, setPanelOpen] = useState(false);
 
@@ -37,13 +38,18 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
       ].join(" ")}
       data-embed={embed ? "true" : "false"}
     >
+      <a href="#arena-canvas" className="skip-link sr-only">
+        {t("shell.skipToArena")}
+      </a>
+
       <aside
         className={[
           "z-20 flex w-full flex-col border-b border-white/10 bg-[var(--panel)]/95 backdrop-blur-md lg:w-[360px] lg:border-b-0 lg:border-r lg:border-white/10",
           panelOpen ? "max-h-[46dvh] lg:max-h-none" : "max-h-[4.75rem] lg:max-h-none",
-          "transition-[max-height] duration-300 ease-out",
+          "transition-[max-height] duration-300 ease-out motion-safe:transition-[max-height]",
           embed ? "lg:max-h-full" : "",
         ].join(" ")}
+        aria-label={t("shell.panelLabel")}
       >
         <div className="h-0.5 w-full bg-gradient-to-r from-[var(--dinamo-blue)] via-white/80 to-[var(--accent-red)] dinamo-stripe" />
 
@@ -67,8 +73,9 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
 
           <button
             type="button"
-            className="shrink-0 border border-white/15 bg-white/[0.03] px-2.5 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition hover:border-white/35 hover:text-white lg:hidden"
+            className="shrink-0 border border-white/15 bg-white/[0.03] px-2.5 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-red)] lg:hidden"
             aria-expanded={panelOpen}
+            aria-controls={panelId}
             onClick={() => setPanelOpen((open) => !open)}
           >
             {panelOpen ? t("shell.hidePanel") : t("shell.showPanel")}
@@ -76,6 +83,7 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
         </div>
 
         <div
+          id={panelId}
           className={[
             "min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pb-5 pt-4",
             panelOpen ? "flex" : "hidden lg:flex",
@@ -104,10 +112,13 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
       </aside>
 
       <main
+        id="arena-canvas"
+        tabIndex={-1}
         className={[
-          "relative flex-1",
+          "relative flex-1 outline-none",
           embed ? "min-h-0" : "min-h-[70dvh] lg:min-h-dvh",
         ].join(" ")}
+        aria-label={t("shell.canvasLabel")}
       >
         <ArenaCanvas />
         {embed ? null : (

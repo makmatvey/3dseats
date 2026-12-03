@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { MathUtils, Vector3 } from "three";
+import { usePrefersReducedMotion } from "@/lib/a11y";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 const ARRIVE_POS = 0.08;
@@ -15,12 +16,14 @@ type CameraControllerProps = {
 
 /**
  * Smooth fly-to between poses; hands off to OrbitControls when settled.
+ * Snaps instantly when the user prefers reduced motion.
  */
 export function CameraController({ controls }: CameraControllerProps) {
   const { camera } = useThree();
   const pose = useViewerStore((state) => state.cameraPose);
   const isTransitioning = useViewerStore((state) => state.isTransitioning);
   const setTransitioning = useViewerStore((state) => state.setTransitioning);
+  const reduceMotion = usePrefersReducedMotion();
 
   const desiredPosition = useRef(new Vector3(...pose.position));
   const desiredTarget = useRef(new Vector3(...pose.target));
@@ -39,13 +42,25 @@ export function CameraController({ controls }: CameraControllerProps) {
   }, [controls, isTransitioning]);
 
   useFrame((_, delta) => {
-    const alpha = 1 - Math.exp(-5.2 * delta);
-
     if (isTransitioning) {
       if (controls) {
         controls.enabled = false;
       }
 
+      if (reduceMotion) {
+        camera.position.copy(desiredPosition.current);
+        animatedTarget.current.copy(desiredTarget.current);
+        camera.lookAt(animatedTarget.current);
+        if (controls) {
+          controls.target.copy(desiredTarget.current);
+          controls.update();
+          controls.enabled = true;
+        }
+        setTransitioning(false);
+        return;
+      }
+
+      const alpha = 1 - Math.exp(-5.2 * delta);
       camera.position.lerp(desiredPosition.current, alpha);
       animatedTarget.current.lerp(desiredTarget.current, alpha);
       camera.lookAt(animatedTarget.current);

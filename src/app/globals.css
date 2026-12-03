@@ -104,10 +104,48 @@ select {
   animation: dinamo-pulse-soft 1.8s ease-in-out infinite;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 1px solid color-mix(in srgb, white 30%, transparent);
+  background: var(--dinamo-blue);
+  color: white;
+  font-size: 0.875rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dinamo-fade-up,
   .dinamo-stripe,
   .dinamo-pulse-soft {
-    animation: none;
+    animation: none !important;
+  }
+
+  .transition-\[max-height\],
+  .transition,
+  .duration-200,
+  .duration-300,
+  .ease-out {
+    transition: none !important;
   }
 }

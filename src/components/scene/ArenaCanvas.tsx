@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { useTranslations } from "next-intl";
 import { TOUCH } from "three";
 import { ArenaGeometry } from "./ArenaGeometry";
 import { CameraController } from "./CameraController";
 import { HockeyPlayStub } from "./HockeyPlayStub";
 import { SeatInstances } from "./SeatInstances";
+import { usePrefersReducedMotion } from "@/lib/a11y";
 import { OVERVIEW_CAMERA, distanceBetween } from "@/lib/camera/presets";
 import {
   detectQuality,
@@ -22,10 +24,13 @@ import {
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 export function ArenaCanvas() {
+  const tShell = useTranslations("shell");
+  const tCamera = useTranslations("camera");
   const seats = useViewerStore((state) => state.seats);
   const cameraMode = useViewerStore((state) => state.cameraMode);
   const isTransitioning = useViewerStore((state) => state.isTransitioning);
   const selectedSeatId = useViewerStore((state) => state.selectedSeatId);
+  const reduceMotion = usePrefersReducedMotion();
 
   const [controls, setControls] = useState<OrbitControlsImpl | null>(null);
   const [quality, setQuality] = useState<QualitySettings>(() =>
@@ -62,7 +67,15 @@ export function ArenaCanvas() {
     : 36;
 
   return (
-    <div className="relative h-full w-full touch-none overflow-hidden bg-[radial-gradient(ellipse_at_center,#14305f_0%,#071428_55%,#040b18_100%)]">
+    <div
+      className="relative h-full w-full touch-none overflow-hidden bg-[radial-gradient(ellipse_at_center,#14305f_0%,#071428_55%,#040b18_100%)]"
+      role="region"
+      aria-label={tShell("canvasLabel")}
+      aria-busy={isTransitioning}
+    >
+      <span className="sr-only" aria-live="polite">
+        {isTransitioning ? tCamera("transition") : null}
+      </span>
       <Canvas
         shadows={quality.shadows}
         dpr={quality.dpr}
@@ -138,8 +151,8 @@ export function ArenaCanvas() {
           enablePan={false}
           enableZoom={!isTransitioning}
           enableRotate={!isTransitioning}
-          enableDamping
-          dampingFactor={0.08}
+          enableDamping={!reduceMotion}
+          dampingFactor={reduceMotion ? 0 : 0.08}
           rotateSpeed={0.75}
           zoomSpeed={0.85}
           touches={{

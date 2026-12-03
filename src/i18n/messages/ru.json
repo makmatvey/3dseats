@@ -15,7 +15,10 @@
     "hidePanel": "Свернуть",
     "canvasHint": "Жест — обзор арены",
     "canvasLoading": "Загрузка арены…",
-    "heroCaption": "Минск-Арена · вид с места"
+    "heroCaption": "Минск-Арена · вид с места",
+    "skipToArena": "К виду арены",
+    "panelLabel": "Панель выбора места",
+    "canvasLabel": "3D-вид арены"
   },
   "match": {
     "label": "Матч",
@@ -47,7 +50,11 @@
     "panelHint": "Сектор, ряд и место можно выбрать здесь — 3D не обязателен. Клик по месту в сцене сразу переносит камеру.",
     "waitingMatch": "Сначала выберите матч.",
     "mapLoading": "Загрузка мест…",
-    "availableCount": "Свободно: {count}"
+    "availableCount": "Свободно: {count}",
+    "available": "Свободно",
+    "seatGridLabel": "Места в выбранном ряду",
+    "seatOptionLabel": "Место {number}, {status}",
+    "actionsLabel": "Камера и действия с выбором"
   },
   "booking": {
     "title": "Выбор",

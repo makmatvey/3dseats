@@ -15,7 +15,10 @@
     "hidePanel": "Згарнуць",
     "canvasHint": "Жэст — агляд арэны",
     "canvasLoading": "Загрузка арэны…",
-    "heroCaption": "Мінск-Арэна · выгляд з месца"
+    "heroCaption": "Мінск-Арэна · выгляд з месца",
+    "skipToArena": "Да выгляду арэны",
+    "panelLabel": "Панэль выбару месца",
+    "canvasLabel": "3D-выгляд арэны"
   },
   "match": {
     "label": "Матч",
@@ -47,7 +50,11 @@
     "panelHint": "Сектар, шэраг і месца можна выбраць тут — 3D не абавязковы. Клік па месцы ў сцэне адразу пераносіць камеру.",
     "waitingMatch": "Спачатку абярыце матч.",
     "mapLoading": "Загрузка месцаў…",
-    "availableCount": "Свабодна: {count}"
+    "availableCount": "Свабодна: {count}",
+    "available": "Свабодна",
+    "seatGridLabel": "Месцы ў абраным шэрагу",
+    "seatOptionLabel": "Месца {number}, {status}",
+    "actionsLabel": "Камера і дзеянні з выбарам"
   },
   "booking": {
     "title": "Выбар",
