@@ -1,0 +1,79 @@
+"use client";
+
+import { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import type { InstancedMesh } from "three";
+import { Color, Object3D } from "three";
+import type { Seat } from "@/lib/seats/types";
+import { useViewerStore } from "@/lib/store/viewerStore";
+
+const temp = new Object3D();
+const available = new Color("#e8eef7");
+const selected = new Color("#c8102e");
+const sold = new Color("#5a6578");
+
+type SeatInstancesProps = {
+  seats: Seat[];
+};
+
+export function SeatInstances({ seats }: SeatInstancesProps) {
+  const meshRef = useRef<InstancedMesh>(null);
+  const selectedSeatId = useViewerStore((state) => state.selectedSeatId);
+  const selectSeat = useViewerStore((state) => state.selectSeat);
+
+  const colors = useMemo(() => {
+    return seats.map((seat) => {
+      if (seat.id === selectedSeatId) {
+        return selected;
+      }
+      if (seat.status !== "available") {
+        return sold;
+      }
+      return available;
+    });
+  }, [seats, selectedSeatId]);
+
+  useFrame(() => {
+    const mesh = meshRef.current;
+    if (!mesh) {
+      return;
+    }
+
+    seats.forEach((seat, index) => {
+      const [x, y, z] = seat.position;
+      temp.position.set(x, y, z);
+      temp.scale.set(0.35, 0.28, 0.35);
+      temp.updateMatrix();
+      mesh.setMatrixAt(index, temp.matrix);
+      mesh.setColorAt(index, colors[index]);
+    });
+
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) {
+      mesh.instanceColor.needsUpdate = true;
+    }
+  });
+
+  return (
+    <instancedMesh
+      ref={meshRef}
+      args={[undefined, undefined, seats.length]}
+      castShadow
+      onClick={(event) => {
+        event.stopPropagation();
+        const index = event.instanceId;
+        if (index == null) {
+          return;
+        }
+        const seat = seats[index];
+        if (!seat) {
+          return;
+        }
+        selectSeat(seat.id === selectedSeatId ? null : seat.id);
+      }}
+    >
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial roughness={0.55} metalness={0.08} />
+    </instancedMesh>
+  );
+}

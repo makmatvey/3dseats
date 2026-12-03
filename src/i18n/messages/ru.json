@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "3D места — ХК Динамо Минск",
+    "description": "Просмотр арены и выбор мест (каркас). Официальная модель и Ticketpro — в работе."
+  },
+  "brand": {
+    "name": "ХК Динамо Минск",
+    "product": "3D места"
+  },
+  "shell": {
+    "estimateBanner": "Геометрия арены — оценочный плейсхолдер, не официальная модель.",
+    "mockBanner": "Билеты: mock Ticketpro. Реальных бронирований и оплат нет."
+  },
+  "match": {
+    "label": "Матч",
+    "placeholder": "Выберите матч"
+  },
+  "seat": {
+    "title": "Место",
+    "none": "Место не выбрано",
+    "selected": "Выбрано: сектор {section}, ряд {row}, место {number}",
+    "price": "{price} BYN",
+    "unavailable": "Недоступно",
+    "clear": "Сбросить",
+    "viewFromSeat": "Вид с места"
+  },
+  "camera": {
+    "overview": "Обзор",
+    "transition": "Переход камеры (заглушка)"
+  },
+  "locale": {
+    "label": "Язык"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "3D месцы — ХК Дынама Мінск",
+    "description": "Прагляд арэны і выбар месцаў (каркас). Афіцыйная мадэль і Ticketpro — у працы."
+  },
+  "brand": {
+    "name": "ХК Дынама Мінск",
+    "product": "3D месцы"
+  },
+  "shell": {
+    "estimateBanner": "Геаметрыя арэны — ацэначны плейсхолдар, не афіцыйная мадэль.",
+    "mockBanner": "Квіткі: mock Ticketpro. Рэальных браніраванняў і аплатаў няма."
+  },
+  "match": {
+    "label": "Матч",
+    "placeholder": "Абярыце матч"
+  },
+  "seat": {
+    "title": "Месца",
+    "none": "Месца не выбрана",
+    "selected": "Выбрана: сектар {section}, шэраг {row}, месца {number}",
+    "price": "{price} BYN",
+    "unavailable": "Недаступна",
+    "clear": "Скінуць",
+    "viewFromSeat": "Выгляд з месца"
+  },
+  "camera": {
+    "overview": "Агляд",
+    "transition": "Пераход камеры (заглушка)"
+  },
+  "locale": {
+    "label": "Мова"
+  }
+}

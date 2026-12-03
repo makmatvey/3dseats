@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "3D Seats — HC Dinamo Minsk",
+    "description": "Arena view and seat selection scaffold. Official model and Ticketpro still pending."
+  },
+  "brand": {
+    "name": "HC Dinamo Minsk",
+    "product": "3D Seats"
+  },
+  "shell": {
+    "estimateBanner": "Arena geometry is an estimate placeholder, not the official model.",
+    "mockBanner": "Ticketing uses a mock Ticketpro adapter. No real bookings or payments."
+  },
+  "match": {
+    "label": "Match",
+    "placeholder": "Select a match"
+  },
+  "seat": {
+    "title": "Seat",
+    "none": "No seat selected",
+    "selected": "Selected: section {section}, row {row}, seat {number}",
+    "price": "{price} BYN",
+    "unavailable": "Unavailable",
+    "clear": "Clear",
+    "viewFromSeat": "View from seat"
+  },
+  "camera": {
+    "overview": "Overview",
+    "transition": "Camera transition (stub)"
+  },
+  "locale": {
+    "label": "Language"
+  }
+}

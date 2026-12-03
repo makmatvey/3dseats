@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040b18;
+  --foreground: #f4f7fb;
+  --dinamo-navy: #0a1f44;
+  --dinamo-deep: #071428;
+  --accent-red: #c8102e;
+  --ice: #dce9f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dinamo-navy: var(--dinamo-navy);
+  --color-dinamo-deep: var(--dinamo-deep);
+  --color-accent-red: var(--accent-red);
+  --color-ice: var(--ice);
+  --font-sans: var(--font-manrope), "Segoe UI", sans-serif;
+  --font-display: var(--font-oswald), "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+select {
+  cursor: pointer;
+}
