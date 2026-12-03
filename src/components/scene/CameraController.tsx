@@ -3,36 +3,58 @@
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { MathUtils, Vector3 } from "three";
+import { MathUtils, PerspectiveCamera, Vector3 } from "three";
 import { usePrefersReducedMotion } from "@/lib/a11y";
+import {
+  CAMERA_FOV,
+  CAMERA_LIMITS,
+  easeInOutCubic,
+  flyDurationSeconds,
+  lerp,
+} from "@/lib/camera/easing";
+import { resolvePoseFov } from "@/lib/camera/presets";
 import { useViewerStore } from "@/lib/store/viewerStore";
-
-const ARRIVE_POS = 0.08;
-const ARRIVE_TARGET = 0.08;
 
 type CameraControllerProps = {
   controls: OrbitControlsImpl | null;
 };
 
+type FlightState = {
+  active: boolean;
+  elapsed: number;
+  duration: number;
+  fromPos: Vector3;
+  toPos: Vector3;
+  fromTarget: Vector3;
+  toTarget: Vector3;
+  fromFov: number;
+  toFov: number;
+};
+
 /**
- * Smooth fly-to between poses; hands off to OrbitControls when settled.
+ * Eased fly-to between overview / seat poses with FOV blend.
  * Snaps instantly when the user prefers reduced motion.
  */
 export function CameraController({ controls }: CameraControllerProps) {
   const { camera } = useThree();
   const pose = useViewerStore((state) => state.cameraPose);
+  const cameraMode = useViewerStore((state) => state.cameraMode);
   const isTransitioning = useViewerStore((state) => state.isTransitioning);
   const setTransitioning = useViewerStore((state) => state.setTransitioning);
   const reduceMotion = usePrefersReducedMotion();
 
-  const desiredPosition = useRef(new Vector3(...pose.position));
-  const desiredTarget = useRef(new Vector3(...pose.target));
   const animatedTarget = useRef(new Vector3(...pose.target));
-
-  useEffect(() => {
-    desiredPosition.current.set(...pose.position);
-    desiredTarget.current.set(...pose.target);
-  }, [pose]);
+  const flight = useRef<FlightState>({
+    active: false,
+    elapsed: 0,
+    duration: 1,
+    fromPos: new Vector3(),
+    toPos: new Vector3(...pose.position),
+    fromTarget: new Vector3(),
+    toTarget: new Vector3(...pose.target),
+    fromFov: CAMERA_FOV.overview,
+    toFov: resolvePoseFov(pose, cameraMode),
+  });
 
   useEffect(() => {
     if (!controls) {
@@ -41,53 +63,115 @@ export function CameraController({ controls }: CameraControllerProps) {
     controls.enabled = !isTransitioning;
   }, [controls, isTransitioning]);
 
+  useEffect(() => {
+    if (!isTransitioning) {
+      flight.current.active = false;
+      return;
+    }
+
+    const perspective =
+      camera instanceof PerspectiveCamera ? camera : null;
+    const fromFov = perspective?.fov ?? resolvePoseFov(pose, cameraMode);
+    const toFov = resolvePoseFov(pose, cameraMode);
+
+    flight.current = {
+      active: true,
+      elapsed: 0,
+      duration: reduceMotion ? 0 : flyDurationSeconds(cameraMode),
+      fromPos: camera.position.clone(),
+      toPos: new Vector3(...pose.position),
+      fromTarget: animatedTarget.current.clone(),
+      toTarget: new Vector3(...pose.target),
+      fromFov,
+      toFov,
+    };
+  }, [isTransitioning, pose, cameraMode, camera, reduceMotion]);
+
   useFrame((_, delta) => {
-    if (isTransitioning) {
+    const perspective =
+      camera instanceof PerspectiveCamera ? camera : null;
+    const f = flight.current;
+
+    if (isTransitioning && f.active) {
       if (controls) {
         controls.enabled = false;
       }
 
-      if (reduceMotion) {
-        camera.position.copy(desiredPosition.current);
-        animatedTarget.current.copy(desiredTarget.current);
+      if (reduceMotion || f.duration <= 0) {
+        camera.position.copy(f.toPos);
+        animatedTarget.current.copy(f.toTarget);
         camera.lookAt(animatedTarget.current);
+        if (perspective) {
+          perspective.fov = f.toFov;
+          perspective.updateProjectionMatrix();
+        }
         if (controls) {
-          controls.target.copy(desiredTarget.current);
+          controls.target.copy(f.toTarget);
           controls.update();
           controls.enabled = true;
         }
+        f.active = false;
         setTransitioning(false);
         return;
       }
 
-      const alpha = 1 - Math.exp(-5.2 * delta);
-      camera.position.lerp(desiredPosition.current, alpha);
-      animatedTarget.current.lerp(desiredTarget.current, alpha);
+      f.elapsed += delta;
+      const raw = Math.min(1, f.elapsed / f.duration);
+      const t = easeInOutCubic(raw);
+
+      camera.position.lerpVectors(f.fromPos, f.toPos, t);
+      animatedTarget.current.lerpVectors(f.fromTarget, f.toTarget, t);
       camera.lookAt(animatedTarget.current);
+
+      if (perspective) {
+        perspective.fov = lerp(f.fromFov, f.toFov, t);
+        perspective.updateProjectionMatrix();
+      }
 
       if (controls) {
         controls.target.copy(animatedTarget.current);
         controls.update();
       }
 
-      const posDist = camera.position.distanceTo(desiredPosition.current);
-      const tgtDist = animatedTarget.current.distanceTo(desiredTarget.current);
+      const posDist = camera.position.distanceTo(f.toPos);
+      const tgtDist = animatedTarget.current.distanceTo(f.toTarget);
+      const fovDone =
+        !perspective ||
+        Math.abs(perspective.fov - f.toFov) < CAMERA_LIMITS.arriveFov;
 
-      if (posDist < ARRIVE_POS && tgtDist < ARRIVE_TARGET) {
-        camera.position.copy(desiredPosition.current);
-        animatedTarget.current.copy(desiredTarget.current);
+      if (
+        raw >= 1 ||
+        (posDist < CAMERA_LIMITS.arrivePosition &&
+          tgtDist < CAMERA_LIMITS.arriveTarget &&
+          fovDone)
+      ) {
+        camera.position.copy(f.toPos);
+        animatedTarget.current.copy(f.toTarget);
         camera.lookAt(animatedTarget.current);
+        if (perspective) {
+          perspective.fov = f.toFov;
+          perspective.updateProjectionMatrix();
+        }
         if (controls) {
-          controls.target.copy(desiredTarget.current);
+          controls.target.copy(f.toTarget);
           controls.update();
           controls.enabled = true;
         }
+        f.active = false;
         setTransitioning(false);
       }
       return;
     }
 
-    camera.position.y = MathUtils.clamp(camera.position.y, 0.9, 42);
+    const maxY =
+      cameraMode === "seat"
+        ? CAMERA_LIMITS.maxYSeat
+        : CAMERA_LIMITS.maxYOverview;
+    camera.position.y = MathUtils.clamp(
+      camera.position.y,
+      CAMERA_LIMITS.minY,
+      maxY,
+    );
   });
 
   return null;

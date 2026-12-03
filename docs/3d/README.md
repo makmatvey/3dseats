@@ -9,6 +9,7 @@ All default geometry is an **estimate** until a licensed Minsk Arena model lands
 | [`ARENA_MODEL.md`](./ARENA_MODEL.md) | Official GLB/CAD import pipeline + `public/models/` conventions |
 | [`SEAT_COORDINATES.md`](./SEAT_COORDINATES.md) | Estimate vs official seat JSON; schema |
 | [`PERFORMANCE.md`](./PERFORMANCE.md) | Quality tiers / budgets |
+| [`CAMERA_SYSTEM.md`](./CAMERA_SYSTEM.md) | Fly-to easing, FOV, 360 look, mobile orbit |
 | [`../architecture/ARENA_3D.md`](../architecture/ARENA_3D.md) | Runtime scene composition |
 | [`../research/RESEARCH.md`](../research/RESEARCH.md) | Public facts (capacity, ice 60x26, stands A-D) |
 
@@ -26,6 +27,8 @@ All default geometry is an **estimate** until a licensed Minsk Arena model lands
 | `src/lib/arena/hockeyLoop.ts` | Pure loop poses (testable, quality-scaled cast) |
 | `src/lib/arena/*` | Constants, paths, probe |
 | `src/lib/camera/presets.ts` | Overview and seat-view poses |
+| `src/lib/camera/easing.ts` | Ease curves, FOV, orbit tune |
+| `docs/3d/CAMERA_SYSTEM.md` | Camera UX reference |
 | `src/lib/graphics/quality.ts` | `low` / `medium` / `high` heuristics + budgets |
 | `src/lib/graphics/materials.ts` | Shared arena material recipes |
 | `src/lib/seats/generatePlaceholderSeats.ts` | Sparse A-D estimate sample |
