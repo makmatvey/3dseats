@@ -4,45 +4,66 @@ Updated: 2026-12-03 (Europe/Minsk).
 
 ## Current phase
 
-**Foundation + estimate 3D deepen** on Matvey’s machine. Parallel streams use dedicated git worktrees (docs: `Documents\3dseats-wt-docs` on `feat/repo-docs`).
+**Integrated local foundation** on Matvey’s machine / GitHub `main`. Parallel feature streams land via worktrees; docs stream uses `Documents\3dseats-wt-docs` (`feat/repo-docs`).
 
-## Done
+Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO mock** (closed API), no production host or embed package.
 
-### Foundation
+## What is on `main` now
 
-- Next.js App Router + TS strict + Tailwind + ESLint
-- three / R3F / Drei / Zustand / next-intl (ru/be/en)
-- Mock Ticketpro port + `.env.example` (no real bookings)
-- Apache-2.0 `LICENSE`, `AGENT_WORKFLOW.md` preserved
+### App foundation
 
-### 3D / UX (working tree tip at docs branch base)
+- Next.js 15 App Router + TypeScript strict + Tailwind CSS 4 + ESLint
+- next-intl locales: `ru` (default), `be`, `en`
+- Zustand viewer store; Apache-2.0 `LICENSE`; `AGENT_WORKFLOW.md`
 
-- Richer **estimate** arena: ice markings, boards/glass, dual-deck stands, railings, scoreboard stubs
-- Instanced seats with section/row filtering + eye-height poses
-- Camera fly-to seat, free orbit/look after arrival, return-to-seat, overview
-- Lightweight looping hockey stub; adaptive quality (`low` / `medium` / `high`)
-- Selection panel without forcing 3D navigation
+### Estimate 3D (no official GLB)
 
-### Docs (this stream)
+- R3F canvas: ice markings, boards/glass, stands, railings, scoreboard stubs
+- Procedural instanced seats + eye-height poses (`generatePlaceholderSeats`)
+- Camera: overview orbit, fly-to seat, seat look, return-to-seat
+- Decorative hockey play stub; adaptive quality `low` / `medium` / `high`
+- **Gap:** official Minsk Arena GLB / surveyed seat map still missing
 
-- README / CONTRIBUTING / CHANGELOG / SECURITY
-- `docs/` index + architecture / data / 3d / development / deployment stubs
-- Commercial RU copies under `docs/business/`
-- Optional GitHub PR + issue templates
-- No fake “CI green” claims (Actions not wired yet)
+### Seat / booking UI
 
-## Blockers / gaps
+- Match select with DEMO match states
+- Section → row → seat panel (panel pick does not force camera fly)
+- Booking / selection summary strip (`components/booking`)
+- Canvas loading chrome that does not compete with the scene
 
-1. **Official arena GLB / seat map** — still missing; everything is estimate.
-2. **Ticketpro** — closed API; mock only.
-3. Deeper seat UX (hold/checkout) blocked on real ticketing access.
-4. Play stub is decorative, not a physics sim.
-5. No production hosting / embed package yet.
+### Ticketing (DEMO only)
+
+- Replaceable `TicketingPort`: matches, seat map, availability, DEMO pricing
+- Mock adapter + `src/data/ticketpro-mock/catalog.json`; `isDemo: true` labeling
+- Only `NEXT_PUBLIC_TICKETING_MODE=mock` — see `docs/integrations/TICKETPRO_INTEGRATION.md`
+- **Gap:** real Ticketpro API closed; no hold / checkout / payment / live inventory
+
+### Tests & agent tooling
+
+- Vitest: seats availability, ticketing port/adapter, seat selection, i18n routing
+- Cursor rules/skills for language, mock discipline, authorship, arena/camera
+- **Gap:** no Playwright e2e; no GitHub Actions CI wired (do not claim CI green)
+
+### Docs
+
+- README / CONTRIBUTING / CHANGELOG / SECURITY (honest status)
+- `docs/` index, architecture, data, 3d, development, deployment stubs
+- `docs/business/` (RU commercial), `docs/research/RESEARCH.md`
+- Optional `.github` PR + issue templates
+
+## Blockers / gaps (unchanged core)
+
+1. **Official arena GLB / surveyed seat coordinates** — estimate 3D only.
+2. **Ticketpro closed API** — DEMO mock only; no invented live endpoints.
+3. No real holds, checkout, payments, or order lifecycle.
+4. No production deployment / hcdinamo.by embed package.
+5. Play stub is decorative, not a physics sim.
 
 ## Run locally
 
 ```bash
-cd C:\Users\DESKTOP\Documents\3dseats   # or a feature worktree
+npm install
+cp .env.example .env.local
 npm run dev
 ```
 
@@ -57,7 +78,7 @@ npm run build
 ## Next useful steps
 
 - Official model pipeline + real seat coordinates
-- Ticketpro contract when access exists (keep port stable)
+- Ticketpro contract when access exists (keep port stable; keep DEMO mock)
 - Embed entry for Dinamo site
 - Playwright critical-path tests
 - Optional GitHub Actions once the team wants automated gates
