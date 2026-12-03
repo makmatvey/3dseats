@@ -16,13 +16,14 @@ Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO moc
 - next-intl locales: `ru` (default), `be`, `en`
 - Zustand viewer store; Apache-2.0 `LICENSE`; `AGENT_WORKFLOW.md`
 
-### Estimate 3D (no official GLB)
+### Estimate 3D + official asset hooks
 
-- R3F canvas: ice markings, boards/glass, stands, railings, scoreboard stubs
-- Procedural instanced seats + eye-height poses (`generatePlaceholderSeats`)
+- R3F canvas: ice **60×26 m**, boards/glass, **three-tier** stands **A–D**, railings, scoreboard/cube stubs
+- Sparse procedural seats (~432) with stand/tier fields; capacity target 15,086 documented only
 - Camera: overview orbit, fly-to seat, seat look, return-to-seat
 - Decorative hockey play stub; adaptive quality `low` / `medium` / `high`
-- **Gap:** official Minsk Arena GLB / surveyed seat map still missing
+- Pipeline docs + `public/models/arena/` drop-in; runtime GLB/`seats.json` probe (`docs/3d/ARENA_MODEL.md`)
+- **Gap:** official Minsk Arena GLB / surveyed seat map still missing (hooks ready)
 
 ### Seat / booking UI
 

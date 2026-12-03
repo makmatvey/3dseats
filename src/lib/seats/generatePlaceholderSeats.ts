@@ -1,8 +1,20 @@
+import {
+  ESTIMATE_SEAT_SAMPLE_TARGET,
+  ESTIMATE_TIER_COUNT,
+  ICE_LENGTH_M,
+  ICE_WIDTH_M,
+  STAND_IDS,
+  type StandId,
+} from "@/lib/arena/constants";
 import type { Seat, SeatStatus, SectionId } from "./types";
 import { SECTION_IDS } from "./types";
 
-const SECTION_ARC: ReadonlyArray<{
-  id: SectionId;
+/**
+ * Quadrant arcs for stands A–D (Estimate mapping — which letter faces which
+ * compass direction is not verified in RESEARCH; letters match Official stand IDs only).
+ */
+const STAND_ARC: ReadonlyArray<{
+  id: StandId;
   startAngle: number;
   endAngle: number;
 }> = [
@@ -12,67 +24,91 @@ const SECTION_ARC: ReadonlyArray<{
   { id: "D", startAngle: Math.PI * 0.78, endAngle: Math.PI * 1.22 },
 ];
 
-export const PLACEHOLDER_ROWS_PER_SECTION = 6;
-export const PLACEHOLDER_SEATS_PER_ROW = 14;
+/** Rows per tier in the sparse estimate sample (not real Minsk-Arena counts). */
+export const PLACEHOLDER_ROWS_PER_TIER = 3;
+/** 11 × 3 tiers × 3 rows × 4 stands = 396 (under PERFORMANCE_BUDGETS.maxSeatsInstanced). */
+export const PLACEHOLDER_SEATS_PER_ROW = 11;
+
+/** Total rows per stand in the estimate sample. */
+export const PLACEHOLDER_ROWS_PER_SECTION =
+  PLACEHOLDER_ROWS_PER_TIER * ESTIMATE_TIER_COUNT;
 
 /**
- * Procedural estimate seats around a rink-sized ice pad.
- * Not surveyed geometry — replace with official arena data when available.
+ * Procedural estimate seats around a 60×26 m ice pad.
+ * Sample only (~480) for performance — not the published 15,086 capacity.
  */
 export function generatePlaceholderSeats(): Seat[] {
   const seats: Seat[] = [];
-  const baseRadius = 14.2;
-  const rowGap = 1.05;
-  const iceLookAt: [number, number, number] = [0, 0.35, 0];
+  const iceLookAt: [number, number, number] = [0, 0.4, 0];
+  const boardClearance = 3.2;
+  const a0 = ICE_LENGTH_M / 2 + boardClearance;
+  const b0 = ICE_WIDTH_M / 2 + boardClearance;
+  const rowGap = 1.15;
 
-  for (const section of SECTION_ARC) {
-    for (let rowIndex = 0; rowIndex < PLACEHOLDER_ROWS_PER_SECTION; rowIndex += 1) {
-      const radius = baseRadius + rowIndex * rowGap;
-      const y = 0.55 + rowIndex * 0.48;
-      const rowLabel = String(rowIndex + 1);
-      const isUpper = rowIndex >= 4;
+  for (const stand of STAND_ARC) {
+    for (let tierIndex = 0; tierIndex < ESTIMATE_TIER_COUNT; tierIndex += 1) {
+      const tier = (tierIndex + 1) as 1 | 2 | 3;
+      for (let rowInTier = 0; rowInTier < PLACEHOLDER_ROWS_PER_TIER; rowInTier += 1) {
+        const globalRow = tierIndex * PLACEHOLDER_ROWS_PER_TIER + rowInTier;
+        const radiusLift = globalRow * rowGap + tierIndex * 1.4;
+        const a = a0 + radiusLift;
+        const b = b0 + radiusLift * 0.72;
+        const y = 0.7 + globalRow * 0.52 + tierIndex * 0.85;
+        const rowLabel = String(globalRow + 1);
 
-      for (let seatIndex = 0; seatIndex < PLACEHOLDER_SEATS_PER_ROW; seatIndex += 1) {
-        const t = seatIndex / (PLACEHOLDER_SEATS_PER_ROW - 1);
-        const angle =
-          section.startAngle + (section.endAngle - section.startAngle) * t;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
-        const number = seatIndex + 1;
-        const id = `${section.id}-${rowLabel}-${number}`;
-        const facingAngle = angle + Math.PI;
+        for (
+          let seatIndex = 0;
+          seatIndex < PLACEHOLDER_SEATS_PER_ROW;
+          seatIndex += 1
+        ) {
+          const t = seatIndex / (PLACEHOLDER_SEATS_PER_ROW - 1);
+          const angle =
+            stand.startAngle + (stand.endAngle - stand.startAngle) * t;
+          const x = Math.cos(angle) * a;
+          const z = Math.sin(angle) * b;
+          const number = seatIndex + 1;
+          const id = `${stand.id}-${rowLabel}-${number}`;
+          const facingAngle = Math.atan2(-z, -x);
 
-        const status: SeatStatus =
-          (section.id === "C" && number % 7 === 0) ||
-          (section.id === "A" && rowIndex === 0 && number < 3) ||
-          (section.id === "D" && rowIndex === 5 && number > 11)
-            ? "sold"
-            : "available";
+          const status: SeatStatus =
+            (stand.id === "C" && tier === 1 && number % 7 === 0) ||
+            (stand.id === "A" && globalRow === 0 && number < 3) ||
+            (stand.id === "D" && tier === 3 && number > 10)
+              ? "sold"
+              : "available";
 
-        const outwardX = Math.cos(angle);
-        const outwardZ = Math.sin(angle);
+          const outwardX = Math.cos(angle);
+          const outwardZ = Math.sin(angle);
 
-        seats.push({
-          id,
-          section: section.id,
-          row: rowLabel,
-          number,
-          position: [x, y, z],
-          eyePosition: [
-            x + outwardX * 0.15,
-            y + 1.15,
-            z + outwardZ * 0.15,
-          ],
-          lookAt: iceLookAt,
-          facingAngle,
-          priceByn:
-            (isUpper ? 18 : 28) +
-            rowIndex * 6 +
-            (section.id === "B" ? 12 : 0),
-          status,
-        });
+          seats.push({
+            id,
+            section: stand.id,
+            stand: stand.id,
+            row: rowLabel,
+            number,
+            tier,
+            position: [x, y, z],
+            eyePosition: [
+              x + outwardX * 0.2,
+              y + 1.2,
+              z + outwardZ * 0.2,
+            ],
+            lookAt: iceLookAt,
+            facingAngle,
+            priceByn:
+              (tier === 1 ? 55 : tier === 2 ? 35 : 22) +
+              rowInTier * 4 +
+              (stand.id === "B" ? 15 : 0),
+            status,
+          });
+        }
       }
     }
+  }
+
+  if (seats.length > ESTIMATE_SEAT_SAMPLE_TARGET * 1.25) {
+    // Guardrail: keep estimate interactive on mid-range devices.
+    return seats.slice(0, ESTIMATE_SEAT_SAMPLE_TARGET);
   }
 
   return seats;
@@ -81,6 +117,11 @@ export function generatePlaceholderSeats(): Seat[] {
 export function listSections(seats: Seat[]): string[] {
   const set = new Set(seats.map((seat) => seat.section));
   return SECTION_IDS.filter((id) => set.has(id));
+}
+
+export function listStands(seats: Seat[]): string[] {
+  const set = new Set(seats.map((seat) => seat.stand));
+  return STAND_IDS.filter((id) => set.has(id));
 }
 
 export function listRows(seats: Seat[], section: string | null): string[] {
@@ -109,3 +150,5 @@ export function listSeatsInRow(
     })
     .sort((a, b) => a.number - b.number);
 }
+
+export type { SectionId };

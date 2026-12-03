@@ -4,19 +4,22 @@ Updated: 2026-12-03 (Europe/Minsk).
 
 ## Status
 
-All arena meshes are **estimate placeholders**. Official Minsk Arena GLB / surveyed seat coordinates remain the target and are not in the repo.
+Default meshes are **estimate placeholders** aligned to RESEARCH (ice **60×26 m**, stands **A–D**).  
+Runtime probes `public/models/arena/` and loads an official GLB when present (`ArenaGeometry`).  
+Surveyed seat coordinates remain optional via `seats.json`. Pipeline: [`../3d/ARENA_MODEL.md`](../3d/ARENA_MODEL.md).
 
 ## Scene composition
 
 | Piece | Implementation |
 | --- | --- |
-| Ice + lines | Flat pad, center/blue lines, faceoff ring |
+| Asset switch | `probeOfficialAssets` → official GLB **or** estimate |
+| Ice + lines | 60×26 m pad, center/blue lines, faceoff ring |
 | Boards / glass | Opaque board walls + translucent glass stubs |
-| Stands | Lower + upper ring decks, aisle marks |
-| Railings | Torus rails on bowl edges |
-| Scoreboards | Two end-board stubs (not branded artwork) |
-| Seats | Instanced boxes from `generatePlaceholderSeats` |
-| Play stub | Capsule skaters + puck loop (`HockeyPlayStub`) |
+| Stands | Three-tier elliptical decks, A–D markers, aisle marks |
+| Railings | Ellipse rails on bowl edges |
+| Scoreboards / cube | End stubs + media cube stub |
+| Seats | Sparse instanced sample (~432), not full 15,086 |
+| Play stub | Capsule skaters + puck (estimate mode only) |
 
 Entry: `src/components/scene/ArenaCanvas.tsx`.
 

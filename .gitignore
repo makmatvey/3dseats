@@ -41,3 +41,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Official arena binaries / local CAD (see docs/3d/ARENA_MODEL.md)
+/public/models/arena/**/*.glb
+/public/models/arena/**/*.gltf
+/public/models/arena/**/*.bin
+/public/models/arena/**/*.fbx
+/public/models/arena/**/*.dwg
+/public/models/arena/**/*.ifc
+/public/models/arena/minsk-arena.glb
+/public/models/arena/seats.json
+/public/models/arena/manifest.json
+/public/models/arena/source/

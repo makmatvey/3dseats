@@ -9,7 +9,7 @@
     "markHint": "Demo mark only — not the official club logo"
   },
   "shell": {
-    "estimateBanner": "Arena geometry is an estimate placeholder, not the official model.",
+    "estimateBanner": "Arena geometry is an estimate (60×26 m ice, stands A–D). Drop a licensed GLB into public/models/arena/ to switch.",
     "mockBanner": "Ticketing uses a mock Ticketpro adapter. No real bookings or payments.",
     "showPanel": "Select",
     "hidePanel": "Hide",
