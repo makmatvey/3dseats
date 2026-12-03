@@ -7,6 +7,7 @@ import {
   type MockCatalogMatch,
   type PricingTier,
 } from "./catalog";
+import { DemoTicketingError, getDemoFailMode } from "./demoFailure";
 import type { TicketingPort } from "./port";
 import {
   DEMO_LABEL,
@@ -128,10 +129,39 @@ export const mockTicketproAdapter: TicketingPort = {
   isDemo: true,
 
   async listMatches() {
+    const fail = getDemoFailMode();
+    if (fail === "network") {
+      throw new DemoTicketingError(
+        "demo_network",
+        "DEMO mock Ticketpro: simulated network failure. Not a live Ticketpro outage.",
+      );
+    }
+    if (fail === "list") {
+      throw new DemoTicketingError(
+        "demo_list_failed",
+        "DEMO mock Ticketpro: listMatches forced failure for UI state demos.",
+      );
+    }
+    if (fail === "empty") {
+      return [];
+    }
     return listDemoMatches();
   },
 
   async getSeatMap(matchId) {
+    const fail = getDemoFailMode();
+    if (fail === "network") {
+      throw new DemoTicketingError(
+        "demo_network",
+        "DEMO mock Ticketpro: simulated network failure. Not a live Ticketpro outage.",
+      );
+    }
+    if (fail === "seats") {
+      throw new DemoTicketingError(
+        "demo_seats_failed",
+        "DEMO mock Ticketpro: getSeatMap forced failure for UI state demos.",
+      );
+    }
     requireMatch(matchId);
     return seatsForMatch(matchId).map((seat) => ({ ...seat }));
   },

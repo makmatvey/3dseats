@@ -34,6 +34,13 @@
     "demoBadge": "Дэма-расклад",
     "vsLine": "{home} — {away}",
     "calendarHint": "Выдуманыя даты для дэма UI. Не афіцыйны каляндар клуба і не Ticketpro.",
+    "loadingHint": "Загружаем дэма-каталог матчаў (mock Ticketpro)…",
+    "offline": "Няма сеткі",
+    "offlineBadge": "Афлайн",
+    "offlineHint": "Няма злучэння. Спіс матчаў і схема месцаў недаступныя, пакуль сетка не аднавіцца.",
+    "offlineDemo": "Гэта сумленны DEMO-статус. Купля не выконваецца.",
+    "errorDemo": "Збой mock Ticketpro (DEMO). Рэальны Ticketpro не выклікаўся; аплата немагчымая.",
+    "retry": "Паўтарыць",
     "demand": {
       "low": "Попыт: нізкі",
       "medium": "Попыт: сярэдні",

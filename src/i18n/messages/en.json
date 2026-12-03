@@ -34,6 +34,13 @@
     "demoBadge": "Demo schedule",
     "vsLine": "{home} — {away}",
     "calendarHint": "Fictional dates for the demo UI. Not the official club calendar and not Ticketpro.",
+    "loadingHint": "Loading the DEMO match catalog (mock Ticketpro)…",
+    "offline": "Offline",
+    "offlineBadge": "Offline",
+    "offlineHint": "No connection. The match list and seat map stay unavailable until the network returns.",
+    "offlineDemo": "Honest DEMO status. No purchase runs.",
+    "errorDemo": "Mock Ticketpro failure (DEMO). Live Ticketpro was not called; checkout is impossible.",
+    "retry": "Retry",
     "demand": {
       "low": "Demand: low",
       "medium": "Demand: medium",

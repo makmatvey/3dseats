@@ -10,6 +10,15 @@ export type {
 export { DEMO_LABEL, MOCK_TICKETPRO_PROVIDER } from "./types";
 export { mockTicketproAdapter, resetMockTicketproCache } from "./mockTicketpro";
 export { MOCK_CATALOG, listDemoMatches } from "./catalog";
+export {
+  DEMO_FAIL_MODES,
+  DemoTicketingError,
+  getDemoFailMode,
+  isDemoTicketingError,
+  parseDemoFailMode,
+  type DemoFailCode,
+  type DemoFailMode,
+} from "./demoFailure";
 
 /**
  * Factory for the active ticketing adapter.

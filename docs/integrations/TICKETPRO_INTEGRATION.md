@@ -54,10 +54,14 @@ See `.env.example`:
 
 ```bash
 NEXT_PUBLIC_TICKETING_MODE=mock
+# Optional DEMO UI failure injection (not live Ticketpro):
+# NEXT_PUBLIC_TICKETING_DEMO_FAIL=off|list|seats|empty|network
 # TICKETPRO_BASE_URL=   # leave unset — do not invent
 # TICKETPRO_API_KEY=    # leave unset — do not invent
 # TICKETPRO_EVENT_ID=   # leave unset until club provides real ids
 ```
+
+`NEXT_PUBLIC_TICKETING_DEMO_FAIL` only drives honest DEMO loading/empty/error/offline UI states. It never completes a purchase.
 
 ## What the club must provide (for a future real adapter)
 
