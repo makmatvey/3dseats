@@ -2,10 +2,23 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ViewerShell } from "@/components/ui/ViewerShell";
 import { isEmbedModeEnabled } from "@/lib/embed";
+import { buildAppMetadata } from "@/lib/seo/metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: PageProps) {
+  const { locale } = await params;
+  return buildAppMetadata({
+    locale,
+    path: "/embed",
+    titleKey: "embedTitle",
+    descriptionKey: "embedDescription",
+    // Iframe entry — keep out of primary search surfaces.
+    robots: { index: false, follow: false },
+  });
+}
 
 /**
  * Dedicated iframe entry for hcdinamo.by.

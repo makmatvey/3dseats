@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Manrope, Oswald } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { buildAppMetadata } from "@/lib/seo/metadata";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -32,14 +32,9 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
-
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
+  return buildAppMetadata({ locale, path: "" });
 }
 
 export default async function LocaleLayout({

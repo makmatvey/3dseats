@@ -48,6 +48,10 @@ describe("i18n routing + message catalogs", () => {
   it("covers core shell and seat panel keys", () => {
     const required = [
       "meta.title",
+      "meta.description",
+      "meta.siteName",
+      "meta.embedTitle",
+      "meta.embedDescription",
       "brand.name",
       "shell.estimateBanner",
       "shell.mockBanner",
