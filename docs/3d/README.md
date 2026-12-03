@@ -2,7 +2,7 @@
 
 Updated: 2026-12-03 (Europe/Minsk).
 
-All geometry is an **estimate** until an official Minsk Arena model lands. Deeper notes: [`../architecture/ARENA_3D.md`](../architecture/ARENA_3D.md).
+All geometry is an **estimate** until an official Minsk Arena model lands. Deeper notes: [`../architecture/ARENA_3D.md`](../architecture/ARENA_3D.md). Performance budgets: [`PERFORMANCE.md`](./PERFORMANCE.md).
 
 ## Entry points
 
@@ -14,7 +14,8 @@ All geometry is an **estimate** until an official Minsk Arena model lands. Deepe
 | `src/components/scene/CameraController.tsx` | Overview / fly-to / seat look |
 | `src/components/scene/HockeyPlayStub.tsx` | Decorative skaters + puck |
 | `src/lib/camera/presets.ts` | Overview and seat-view poses |
-| `src/lib/graphics/quality.ts` | `low` / `medium` / `high` heuristics |
+| `src/lib/graphics/quality.ts` | `low` / `medium` / `high` heuristics + budgets |
+| `src/lib/graphics/materials.ts` | Shared arena material recipes |
 | `src/lib/seats/generatePlaceholderSeats.ts` | Procedural seat positions / eye poses |
 
 ## Constraints

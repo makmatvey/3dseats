@@ -1,33 +1,55 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Group, Mesh } from "three";
+import { MeshStandardMaterial, type Group, type Mesh } from "three";
+import { ARENA_MATERIAL } from "@/lib/graphics/materials";
 
 type HockeyPlayStubProps = {
   playerCount?: number;
+  castShadow?: boolean;
 };
 
 type Skater = {
   phase: number;
   lane: number;
-  color: string;
+  home: boolean;
   speed: number;
 };
 
 /**
  * Lightweight looping skaters + puck. Decorative only — not a simulation.
  */
-export function HockeyPlayStub({ playerCount = 6 }: HockeyPlayStubProps) {
+export function HockeyPlayStub({
+  playerCount = 6,
+  castShadow = false,
+}: HockeyPlayStubProps) {
   const groupRef = useRef<Group>(null);
   const puckRef = useRef<Mesh>(null);
+
+  const materials = useMemo(
+    () => ({
+      home: new MeshStandardMaterial(ARENA_MATERIAL.skaterHome),
+      away: new MeshStandardMaterial(ARENA_MATERIAL.skaterAway),
+      puck: new MeshStandardMaterial(ARENA_MATERIAL.puck),
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      materials.home.dispose();
+      materials.away.dispose();
+      materials.puck.dispose();
+    };
+  }, [materials]);
 
   const skaters = useMemo<Skater[]>(() => {
     const count = Math.max(2, Math.min(playerCount, 10));
     return Array.from({ length: count }, (_, index) => ({
       phase: (index / count) * Math.PI * 2,
       lane: index % 2 === 0 ? 1 : -1,
-      color: index < count / 2 ? "#0b2a5c" : "#c8102e",
+      home: index < count / 2,
       speed: 0.55 + (index % 3) * 0.08,
     }));
   }, [playerCount]);
@@ -64,15 +86,17 @@ export function HockeyPlayStub({ playerCount = 6 }: HockeyPlayStubProps) {
     <group>
       <group ref={groupRef}>
         {skaters.map((skater, index) => (
-          <mesh key={index} castShadow>
+          <mesh
+            key={index}
+            castShadow={castShadow}
+            material={skater.home ? materials.home : materials.away}
+          >
             <capsuleGeometry args={[0.22, 0.55, 4, 8]} />
-            <meshStandardMaterial color={skater.color} roughness={0.65} />
           </mesh>
         ))}
       </group>
-      <mesh ref={puckRef} castShadow>
+      <mesh ref={puckRef} castShadow={castShadow} material={materials.puck}>
         <cylinderGeometry args={[0.14, 0.14, 0.08, 12]} />
-        <meshStandardMaterial color="#111827" roughness={0.45} metalness={0.2} />
       </mesh>
     </group>
   );

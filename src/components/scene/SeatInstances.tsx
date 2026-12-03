@@ -3,11 +3,12 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { InstancedMesh } from "three";
 import { Color, Object3D } from "three";
+import { ARENA_MATERIAL } from "@/lib/graphics/materials";
 import type { Seat } from "@/lib/seats/types";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 const temp = new Object3D();
-const available = new Color("#e8eef7");
+const available = new Color(ARENA_MATERIAL.seatPad.color);
 const selected = new Color("#c8102e");
 const sold = new Color("#5a6578");
 const dimmed = new Color("#9aa7bb");
@@ -15,9 +16,13 @@ const sectionGlow = new Color("#f0c9cf");
 
 type SeatInstancesProps = {
   seats: Seat[];
+  castShadow?: boolean;
 };
 
-export function SeatInstances({ seats }: SeatInstancesProps) {
+export function SeatInstances({
+  seats,
+  castShadow = false,
+}: SeatInstancesProps) {
   const meshRef = useRef<InstancedMesh>(null);
   const selectedSeatId = useViewerStore((state) => state.selectedSeatId);
   const filterSection = useViewerStore((state) => state.filterSection);
@@ -71,7 +76,8 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
     <instancedMesh
       ref={meshRef}
       args={[undefined, undefined, seats.length]}
-      castShadow
+      castShadow={castShadow}
+      frustumCulled
       onClick={(event) => {
         event.stopPropagation();
         const index = event.instanceId;
@@ -94,7 +100,11 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
       }}
     >
       <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial roughness={0.55} metalness={0.08} />
+      <meshStandardMaterial
+        color={ARENA_MATERIAL.seatPad.color}
+        roughness={ARENA_MATERIAL.seatPad.roughness}
+        metalness={ARENA_MATERIAL.seatPad.metalness}
+      />
     </instancedMesh>
   );
 }

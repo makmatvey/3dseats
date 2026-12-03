@@ -62,18 +62,34 @@ export function ArenaCanvas() {
         }}
       >
         <color attach="background" args={["#071428"]} />
-        <ambientLight intensity={0.42} />
+        <ambientLight intensity={quality.hemisphereLight ? 0.42 : 0.55} />
         <directionalLight
           castShadow={quality.shadows}
           intensity={1.15}
           position={[12, 22, 10]}
           shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
+          shadow-camera-far={80}
+          shadow-camera-left={-35}
+          shadow-camera-right={35}
+          shadow-camera-top={35}
+          shadow-camera-bottom={-35}
         />
-        <hemisphereLight args={["#9eb6d8", "#0a1528", 0.35]} />
+        {quality.hemisphereLight ? (
+          <hemisphereLight args={["#9eb6d8", "#0a1528", 0.35]} />
+        ) : null}
 
-        <ArenaPlaceholder />
-        <HockeyPlayStub playerCount={quality.playerCount} />
-        {seats.length > 0 ? <SeatInstances seats={seats} /> : null}
+        <ArenaPlaceholder
+          curveSegments={quality.curveSegments}
+          castShadow={quality.shadows}
+          receiveShadow={quality.shadows}
+        />
+        <HockeyPlayStub
+          playerCount={quality.playerCount}
+          castShadow={quality.stubCastShadow}
+        />
+        {seats.length > 0 ? (
+          <SeatInstances seats={seats} castShadow={quality.seatCastShadow} />
+        ) : null}
 
         {quality.contactShadows ? (
           <ContactShadows
