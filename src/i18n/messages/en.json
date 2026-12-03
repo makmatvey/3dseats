@@ -18,7 +18,7 @@
     "heroCaption": "Minsk Arena · view from seat"
   },
   "match": {
-    "label": "Match",
+    "label": "Match calendar",
     "placeholder": "Select a match",
     "loading": "Loading matches…",
     "empty": "No matches",
@@ -28,7 +28,14 @@
     "errorUnknown": "unknown error",
     "seatsLoading": "Loading seat map…",
     "seatsEmpty": "No seats are mapped for this match.",
-    "demoBadge": "Demo schedule"
+    "demoBadge": "Demo schedule",
+    "vsLine": "{home} — {away}",
+    "calendarHint": "Fictional dates for the demo UI. Not the official club calendar and not Ticketpro.",
+    "demand": {
+      "low": "Demand: low",
+      "medium": "Demand: medium",
+      "high": "Demand: high"
+    }
   },
   "seat": {
     "title": "Seat",

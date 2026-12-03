@@ -1,35 +1,88 @@
 {
   "provider": "mock-ticketpro",
   "isDemo": true,
-  "disclaimer": "DEMO data only. Not Ticketpro. No bookings or payments.",
+  "disclaimer": "DEMO data only. Not Ticketpro. Fictional schedule for UI demos — not an official HC Dinamo Minsk calendar. No bookings or payments.",
   "currency": "BYN",
   "matches": [
     {
       "id": "mock-2026-12-10",
       "homeTeam": "HC Dinamo Minsk",
-      "awayTeam": "[DEMO] Opponent A",
-      "startsAt": "2026-12-10T18:00:00+03:00",
+      "awayTeam": "[DEMO] SKA Saint Petersburg",
+      "startsAt": "2026-12-10T19:00:00+03:00",
       "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
       "demand": "medium",
       "priceMultiplier": 1
     },
     {
       "id": "mock-2026-12-17",
       "homeTeam": "HC Dinamo Minsk",
-      "awayTeam": "[DEMO] Opponent B",
+      "awayTeam": "[DEMO] CSKA Moscow",
       "startsAt": "2026-12-17T19:30:00+03:00",
       "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
       "demand": "high",
       "priceMultiplier": 1.25
     },
     {
       "id": "mock-2026-12-28",
       "homeTeam": "HC Dinamo Minsk",
-      "awayTeam": "[DEMO] Opponent C",
+      "awayTeam": "[DEMO] Lokomotiv Yaroslavl",
       "startsAt": "2026-12-28T17:00:00+03:00",
       "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
       "demand": "low",
       "priceMultiplier": 0.9
+    },
+    {
+      "id": "mock-2027-01-08",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Ak Bars Kazan",
+      "startsAt": "2027-01-08T19:00:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
+      "demand": "medium",
+      "priceMultiplier": 1.05
+    },
+    {
+      "id": "mock-2027-01-15",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Avangard Omsk",
+      "startsAt": "2027-01-15T19:30:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
+      "demand": "high",
+      "priceMultiplier": 1.2
+    },
+    {
+      "id": "mock-2027-01-22",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Dynamo Moscow",
+      "startsAt": "2027-01-22T19:00:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
+      "demand": "medium",
+      "priceMultiplier": 1.1
+    },
+    {
+      "id": "mock-2027-02-05",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Severstal Cherepovets",
+      "startsAt": "2027-02-05T18:30:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
+      "demand": "low",
+      "priceMultiplier": 0.95
+    },
+    {
+      "id": "mock-2027-02-14",
+      "homeTeam": "HC Dinamo Minsk",
+      "awayTeam": "[DEMO] Torpedo Nizhny Novgorod",
+      "startsAt": "2027-02-14T17:00:00+03:00",
+      "venue": "Minsk Arena (estimate layout) · DEMO ticketing",
+      "competition": "KHL · DEMO",
+      "demand": "high",
+      "priceMultiplier": 1.3
     }
   ],
   "pricingTiers": {

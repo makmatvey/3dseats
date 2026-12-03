@@ -11,6 +11,8 @@ export type DemoMatchSummary = MatchSummary & {
   /** Always true for the mock catalog. */
   isDemo: true;
   demand: "low" | "medium" | "high";
+  /** DEMO competition label from the mock catalog. */
+  competition: string;
 };
 
 export type SeatPriceQuote = {

@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import type { MatchSummary } from "@/lib/matches/types";
-import { resolveSeatMap } from "@/lib/seats/resolveSeatMap";
 import { getTicketingAdapter } from "@/lib/ticketing";
+import type { DemoMatchSummary } from "@/lib/ticketing/types";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
 type LoadState = "idle" | "loading" | "ready" | "empty" | "error";
@@ -27,10 +26,16 @@ function formatMatchWhen(startsAt: string, locale: string): string {
   }).format(date);
 }
 
+function formatOptionLabel(match: DemoMatchSummary, locale: string): string {
+  const when = formatMatchWhen(match.startsAt, locale);
+  const opponent = match.awayTeam.replace(/^\[DEMO\]\s*/i, "");
+  return `${when} · ${opponent}`;
+}
+
 export function MatchSelect() {
   const t = useTranslations("match");
   const locale = useLocale();
-  const [matches, setMatches] = useState<MatchSummary[]>([]);
+  const [matches, setMatches] = useState<DemoMatchSummary[]>([]);
   const [listState, setListState] = useState<LoadState>("loading");
   const [seatsState, setSeatsState] = useState<LoadState>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -94,17 +99,6 @@ export function MatchSelect() {
       setSeats([]);
 
       try {
-        // Prefer club-provided seats.json when present; else DEMO/mock estimate map.
-        const official = await resolveSeatMap();
-        if (cancelled) {
-          return;
-        }
-        if (official.source === "official-json") {
-          setSeats(official.seats);
-          setSeatsState(official.seats.length === 0 ? "empty" : "ready");
-          return;
-        }
-
         const adapter = getTicketingAdapter();
         const seats = await adapter.getSeatMap(matchId!);
         if (cancelled) {
@@ -160,14 +154,17 @@ export function MatchSelect() {
           ) : null}
           {matches.map((match) => (
             <option key={match.id} value={match.id}>
-              {match.homeTeam} — {match.awayTeam}
+              {formatOptionLabel(match, locale)}
             </option>
           ))}
         </select>
       </label>
 
       {listState === "error" || seatsState === "error" ? (
-        <p className="text-xs leading-relaxed text-[var(--accent-red)]" role="alert">
+        <p
+          className="text-xs leading-relaxed text-[var(--accent-red)]"
+          role="alert"
+        >
           {t("errorDetail", { message: errorMessage ?? t("errorUnknown") })}
         </p>
       ) : null}
@@ -187,13 +184,28 @@ export function MatchSelect() {
       ) : null}
 
       {selected && listState === "ready" ? (
-        <div className="space-y-1 border-l-2 border-[var(--accent-red)] bg-white/[0.03] py-2 pl-3 pr-2 text-xs leading-relaxed text-white/65">
-          <p className="font-medium text-white/85">
-            {formatMatchWhen(selected.startsAt, locale)}
+        <div className="space-y-1.5 border-l-2 border-[var(--accent-red)] bg-white/[0.03] py-2.5 pl-3 pr-2 text-xs leading-relaxed text-white/65">
+          <p className="font-medium text-white/90">
+            {t("vsLine", {
+              home: selected.homeTeam,
+              away: selected.awayTeam.replace(/^\[DEMO\]\s*/i, ""),
+            })}
           </p>
+          <p className="text-white/85">{formatMatchWhen(selected.startsAt, locale)}</p>
           <p>{selected.venue}</p>
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--ice-muted)]">
-            {t("demoBadge")}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="border border-white/15 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white/55">
+              {selected.competition}
+            </span>
+            <span className="border border-[var(--accent-red)]/40 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--accent-red)]">
+              {t(`demand.${selected.demand}`)}
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.14em] text-[var(--ice-muted)]">
+              {t("demoBadge")}
+            </span>
+          </div>
+          <p className="text-[10px] leading-relaxed text-white/40">
+            {t("calendarHint")}
           </p>
         </div>
       ) : null}

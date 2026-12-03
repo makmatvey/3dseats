@@ -13,6 +13,8 @@ export type MockCatalogMatch = {
   awayTeam: string;
   startsAt: string;
   venue: string;
+  /** Competition label for DEMO UI (not a live Ticketpro field). */
+  competition: string;
   demand: "low" | "medium" | "high";
   priceMultiplier: number;
 };
@@ -37,6 +39,7 @@ export function listDemoMatches(): DemoMatchSummary[] {
     awayTeam: match.awayTeam,
     startsAt: match.startsAt,
     venue: match.venue,
+    competition: match.competition,
     isDemo: true,
     demand: match.demand,
   }));

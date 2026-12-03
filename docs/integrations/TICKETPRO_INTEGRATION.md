@@ -46,6 +46,8 @@ Factory: `getTicketingAdapter()` — throws if `NEXT_PUBLIC_TICKETING_MODE` is a
 
 Catalog source of truth: `src/data/ticketpro-mock/catalog.json`.
 
+The match list is a **fictional DEMO calendar** (KHL-style opponents, Minsk Arena kickoffs) for UI demos only — not an official HC Dinamo Minsk schedule and not live Ticketpro events. Every away team is prefixed with `[DEMO]`; venues and `competition` stay DEMO-labeled.
+
 ## Env (ticketing only)
 
 See `.env.example`:

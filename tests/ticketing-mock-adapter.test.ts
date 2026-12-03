@@ -24,12 +24,19 @@ describe("mock Ticketpro adapter (DEMO)", () => {
   it("lists DEMO matches with demand metadata", async () => {
     const matches = await mockTicketproAdapter.listMatches();
     expect(matches.length).toBe(MOCK_CATALOG.matches.length);
+    expect(matches.length).toBeGreaterThanOrEqual(6);
     for (const match of matches) {
       expect(match.isDemo).toBe(true);
       expect(match.awayTeam).toContain("[DEMO]");
       expect(match.venue).toContain("DEMO");
+      expect(match.competition.toLowerCase()).toContain("demo");
       expect(["low", "medium", "high"]).toContain(match.demand);
+      expect(Number.isNaN(Date.parse(match.startsAt))).toBe(false);
     }
+    const ids = matches.map((match) => match.id);
+    expect(ids).toContain("mock-2026-12-10");
+    expect(ids).toContain("mock-2027-02-14");
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("varies availability by match demand without inventing purchase", async () => {
