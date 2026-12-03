@@ -9,6 +9,7 @@ Versioning follows [SemVer](https://semver.org/) once a public release exists. C
 
 ### Added
 
+- GitHub Actions CI (`.github/workflows/ci.yml`): install, lint, TypeScript `--noEmit`, Vitest, Next.js build on push/PR to `main` (no secrets).
 - Repository documentation pack: README status map, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/` index and architecture / data / 3d / development / deployment stubs, optional GitHub PR and issue templates.
 - Commercial RU pack under `docs/business/` (product overview, business proposal, implementation roadmap, pitch deck) — copied from verified Project store materials without rewriting content.
 - Research notes at `docs/research/RESEARCH.md` (copied from Project store).
@@ -23,7 +24,7 @@ Versioning follows [SemVer](https://semver.org/) once a public release exists. C
 
 - No official Minsk Arena GLB / surveyed seat coordinates.
 - No real Ticketpro integration, holds, checkout, or payments.
-- No Playwright e2e and no GitHub Actions CI wired in-repo yet.
+- No Playwright e2e yet (unit/CI gates only).
 - No production hosting / embed package for hcdinamo.by.
 
 ## [0.1.0] - 2026-12-03

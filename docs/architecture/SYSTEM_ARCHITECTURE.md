@@ -63,4 +63,4 @@ Default locale `ru`, also `be` and `en`, always-prefixed via middleware. Future 
 - Unit / logic: Vitest (`npm run test`)
 - Lint: ESLint (`npm run lint`)
 - Production compile: `npm run build`
-- No in-repo GitHub Actions workflow yet — do not claim automated CI green
+- GitHub Actions: `.github/workflows/ci.yml` (lint, `tsc --noEmit`, test, build) — claim green only when the run passes

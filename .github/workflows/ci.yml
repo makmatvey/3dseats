@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint · typecheck · test · build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        # No dedicated npm script yet; TypeScript is a devDependency.
+        run: npx tsc --noEmit
+
+      - name: Test
+        # Leave NEXT_PUBLIC_* unset so unit tests exercise defaults
+        # (setting job-level env would pollute parseEmbedAllowedOrigins / forceEstimateArena).
+        run: npm run test
+
+      - name: Build
+        # Public mock/embed defaults only — no repository secrets.
+        env:
+          NEXT_PUBLIC_TICKETING_MODE: mock
+          NEXT_PUBLIC_FORCE_ESTIMATE_ARENA: "true"
+          NEXT_PUBLIC_EMBED_ENABLED: "true"
+          NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS: "https://hcdinamo.by,https://www.hcdinamo.by"
+          NEXT_PUBLIC_EMBED_DEFAULT_LOCALE: ru
+        run: npm run build

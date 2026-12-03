@@ -2,7 +2,7 @@
 
 Local-first foundation for a production-oriented 3D seat viewer aimed at HC Dinamo Minsk / Minsk Arena.
 
-**Status:** early product scaffold on Matvey’s machine. Working local shell with **estimate** arena geometry, mock Ticketpro, seat panel + camera fly-to-seat, and RU/BE/EN. Not a finished product. No official arena GLB, no real bookings/payments, no embed package, no CI claim of green builds.
+**Status:** early product scaffold on Matvey’s machine. Working local shell with **estimate** arena geometry, mock Ticketpro, seat panel + camera fly-to-seat, and RU/BE/EN. Not a finished product. No official arena GLB, no real bookings/payments. CI workflow exists on `main` — only claim green when Actions passes.
 
 ## What works now
 
@@ -23,7 +23,7 @@ Local-first foundation for a production-oriented 3D seat viewer aimed at HC Dina
 - Checkout, holds, payments, or “purchase completed” flows
 - Embed package for hcdinamo.by
 - Playwright e2e
-- Hosted production deploy / GitHub Actions (not wired in this repo yet)
+- Hosted production deploy for the club site (CI lint/typecheck/test/build is wired; no prod host yet)
 
 ## Stack
 

@@ -43,7 +43,8 @@ Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO moc
 
 - Vitest: seats availability, ticketing port/adapter, seat selection, i18n routing
 - Cursor rules/skills for language, mock discipline, authorship, arena/camera
-- **Gap:** no Playwright e2e; no GitHub Actions CI wired (do not claim CI green)
+- GitHub Actions CI (`.github/workflows/ci.yml`): `npm ci` → lint → `tsc --noEmit` → test → build on push/PR to `main` (no secrets)
+- **Gap:** no Playwright e2e; do not claim a run is green until Actions reports success
 
 ### Docs
 
@@ -92,4 +93,4 @@ npm run build
 - Ticketpro contract when access exists (keep port stable; keep DEMO mock)
 - Production host + club iframe CSP for hcdinamo.by
 - Playwright critical-path tests
-- Optional GitHub Actions once the team wants automated gates
+- Watch CI on `main` and keep the workflow honest (no secret-dependent steps)

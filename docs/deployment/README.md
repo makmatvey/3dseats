@@ -26,7 +26,11 @@ npm run start
 
 ## CI
 
-GitHub Actions are **not** configured in this repository at the time of writing. Local gates: `npm run test`, `npm run lint`, `npm run build`.
+GitHub Actions workflow: `.github/workflows/ci.yml` (push/PR to `main`).
+
+Runs Node 22 with `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run test`, `npm run build`. Uses public mock env defaults only — **no repository secrets**.
+
+Do not claim CI is green until the workflow run on GitHub succeeds.
 
 ## Future embed
 
