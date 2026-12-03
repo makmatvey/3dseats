@@ -3,102 +3,178 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { MeshStandardMaterial, type Group, type Mesh } from "three";
+import {
+  buildSkaterSpecs,
+  goaliePose,
+  netAnchor,
+  puckPose,
+  skaterPose,
+} from "@/lib/arena/hockeyLoop";
 import { ARENA_MATERIAL } from "@/lib/graphics/materials";
+import type { QualityLevel } from "@/lib/graphics/quality";
 
 type HockeyPlayStubProps = {
   playerCount?: number;
   castShadow?: boolean;
-};
-
-type Skater = {
-  phase: number;
-  lane: number;
-  home: boolean;
-  speed: number;
+  /** Drives mesh density — estimate decorative play only. */
+  qualityLevel?: QualityLevel;
 };
 
 /**
- * Lightweight looping skaters + puck. Decorative only — not a simulation.
+ * Lightweight looping hockey vignette (estimate).
+ * Not a simulation — skaters, puck rushes, and crease goalies for atmosphere.
  */
 export function HockeyPlayStub({
   playerCount = 6,
   castShadow = false,
+  qualityLevel = "medium",
 }: HockeyPlayStubProps) {
-  const groupRef = useRef<Group>(null);
+  const skaterGroupRef = useRef<Group>(null);
+  const goalieGroupRef = useRef<Group>(null);
   const puckRef = useRef<Mesh>(null);
+
+  const lowDetail = qualityLevel === "low";
+  const radial = lowDetail ? 5 : 8;
+  const tube = lowDetail ? 4 : 6;
 
   const materials = useMemo(
     () => ({
       home: new MeshStandardMaterial(ARENA_MATERIAL.skaterHome),
       away: new MeshStandardMaterial(ARENA_MATERIAL.skaterAway),
       puck: new MeshStandardMaterial(ARENA_MATERIAL.puck),
+      net: new MeshStandardMaterial({
+        color: "#d7dee8",
+        roughness: 0.55,
+        metalness: 0.15,
+        transparent: true,
+        opacity: 0.55,
+      }),
+      post: new MeshStandardMaterial({
+        color: "#e8eef7",
+        roughness: 0.4,
+        metalness: 0.2,
+      }),
     }),
     [],
   );
 
   useEffect(() => {
     return () => {
-      materials.home.dispose();
-      materials.away.dispose();
-      materials.puck.dispose();
+      for (const material of Object.values(materials)) {
+        material.dispose();
+      }
     };
   }, [materials]);
 
-  const skaters = useMemo<Skater[]>(() => {
-    const count = Math.max(2, Math.min(playerCount, 10));
-    return Array.from({ length: count }, (_, index) => ({
-      phase: (index / count) * Math.PI * 2,
-      lane: index % 2 === 0 ? 1 : -1,
-      home: index < count / 2,
-      speed: 0.55 + (index % 3) * 0.08,
-    }));
-  }, [playerCount]);
+  const skaters = useMemo(
+    () => buildSkaterSpecs(playerCount),
+    [playerCount],
+  );
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
-    const group = groupRef.current;
-    if (!group) {
-      return;
+    const skaterGroup = skaterGroupRef.current;
+    if (skaterGroup) {
+      skaters.forEach((skater, index) => {
+        const child = skaterGroup.children[index] as Group | undefined;
+        if (!child) {
+          return;
+        }
+        const pose = skaterPose(t, skater);
+        child.position.set(...pose.position);
+        child.rotation.y = pose.yaw;
+      });
     }
 
-    skaters.forEach((skater, index) => {
-      const child = group.children[index] as Mesh | undefined;
-      if (!child) {
-        return;
-      }
-      const angle = t * skater.speed + skater.phase;
-      const rx = 22;
-      const rz = 8.5 + skater.lane * 1.4;
-      const x = Math.cos(angle) * rx;
-      const z = Math.sin(angle) * rz;
-      child.position.set(x, 0.55, z);
-      child.rotation.y = -angle + Math.PI / 2;
-    });
+    const goalieGroup = goalieGroupRef.current;
+    if (goalieGroup) {
+      ([1, -1] as const).forEach((side, index) => {
+        const child = goalieGroup.children[index] as Group | undefined;
+        if (!child) {
+          return;
+        }
+        const pose = goaliePose(t, side);
+        child.position.set(...pose.position);
+        child.rotation.y = pose.yaw;
+      });
+    }
 
     if (puckRef.current) {
-      const px = Math.cos(t * 1.15) * 18;
-      const pz = Math.sin(t * 1.55) * 7;
-      puckRef.current.position.set(px, 0.12, pz);
+      const pose = puckPose(t);
+      puckRef.current.position.set(...pose);
+      puckRef.current.rotation.y = t * 4.5;
     }
   });
 
   return (
-    <group>
-      <group ref={groupRef}>
+    <group name="estimate-hockey-loop">
+      {/* Nets — static estimate frames at both ends */}
+      {([1, -1] as const).map((side) => {
+        const [nx, , nz] = netAnchor(side);
+        return (
+          <group key={side} position={[nx, 0, nz]} rotation={[0, side === 1 ? -Math.PI / 2 : Math.PI / 2, 0]}>
+            <mesh position={[0, 0.7, 0]} material={materials.post} castShadow={castShadow}>
+              <boxGeometry args={[0.08, 1.4, 0.08]} />
+            </mesh>
+            <mesh position={[0, 0.7, 1.1]} material={materials.post} castShadow={castShadow}>
+              <boxGeometry args={[0.08, 1.4, 0.08]} />
+            </mesh>
+            <mesh position={[0, 1.4, 0.55]} material={materials.post} castShadow={castShadow}>
+              <boxGeometry args={[0.08, 0.08, 1.2]} />
+            </mesh>
+            {!lowDetail ? (
+              <mesh position={[-0.25, 0.7, 0.55]} material={materials.net}>
+                <boxGeometry args={[0.45, 1.3, 1.15]} />
+              </mesh>
+            ) : null}
+          </group>
+        );
+      })}
+
+      <group ref={skaterGroupRef}>
         {skaters.map((skater, index) => (
-          <mesh
-            key={index}
-            castShadow={castShadow}
-            material={skater.home ? materials.home : materials.away}
-          >
-            <capsuleGeometry args={[0.22, 0.55, 4, 8]} />
-          </mesh>
+          <group key={index}>
+            {lowDetail ? (
+              <mesh
+                castShadow={castShadow}
+                material={skater.home ? materials.home : materials.away}
+                position={[0, 0, 0]}
+              >
+                <boxGeometry args={[0.4, 1.0, 0.35]} />
+              </mesh>
+            ) : (
+              <mesh
+                castShadow={castShadow}
+                material={skater.home ? materials.home : materials.away}
+              >
+                <capsuleGeometry args={[0.22, 0.55, 4, radial]} />
+              </mesh>
+            )}
+          </group>
         ))}
       </group>
+
+      <group ref={goalieGroupRef}>
+        {([1, -1] as const).map((side) => (
+          <group key={side}>
+            <mesh
+              castShadow={castShadow}
+              material={side === 1 ? materials.home : materials.away}
+              scale={[1.15, 1.05, 1.25]}
+            >
+              {lowDetail ? (
+                <boxGeometry args={[0.45, 1.05, 0.4]} />
+              ) : (
+                <capsuleGeometry args={[0.26, 0.5, 4, radial]} />
+              )}
+            </mesh>
+          </group>
+        ))}
+      </group>
+
       <mesh ref={puckRef} castShadow={castShadow} material={materials.puck}>
-        <cylinderGeometry args={[0.14, 0.14, 0.08, 12]} />
+        <cylinderGeometry args={[0.14, 0.14, 0.08, tube * 2]} />
       </mesh>
     </group>
   );
 }
-

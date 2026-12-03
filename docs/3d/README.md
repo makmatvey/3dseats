@@ -22,7 +22,8 @@ All default geometry is an **estimate** until a licensed Minsk Arena model lands
 | `src/components/scene/ArenaPlaceholder.tsx` | Estimate ice/boards/stands (60x26, A-D) |
 | `src/components/scene/SeatInstances.tsx` | Instanced seats + pick |
 | `src/components/scene/CameraController.tsx` | Overview / fly-to / seat look |
-| `src/components/scene/HockeyPlayStub.tsx` | Decorative skaters + puck |
+| `src/components/scene/HockeyPlayStub.tsx` | Estimate hockey loop (skaters, puck, goalies) |
+| `src/lib/arena/hockeyLoop.ts` | Pure loop poses (testable, quality-scaled cast) |
 | `src/lib/arena/*` | Constants, paths, probe |
 | `src/lib/camera/presets.ts` | Overview and seat-view poses |
 | `src/lib/graphics/quality.ts` | `low` / `medium` / `high` heuristics + budgets |
