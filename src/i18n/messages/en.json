@@ -15,7 +15,10 @@
     "hidePanel": "Hide",
     "canvasHint": "Drag to explore the arena",
     "canvasLoading": "Loading arena…",
-    "heroCaption": "Minsk Arena · view from seat"
+    "heroCaption": "Minsk Arena · view from seat",
+    "skipToArena": "Skip to arena view",
+    "panelLabel": "Seat selection panel",
+    "canvasLabel": "3D arena view"
   },
   "match": {
     "label": "Match calendar",
@@ -54,7 +57,11 @@
     "panelHint": "Pick section, row, and seat here without using the 3D view. Clicking a seat in the scene flies the camera.",
     "waitingMatch": "Select a match first.",
     "mapLoading": "Loading seats…",
-    "availableCount": "Available: {count}"
+    "availableCount": "Available: {count}",
+    "available": "Available",
+    "seatGridLabel": "Seats in selected row",
+    "seatOptionLabel": "Seat {number}, {status}",
+    "actionsLabel": "Camera and selection actions"
   },
   "booking": {
     "title": "Selection",
