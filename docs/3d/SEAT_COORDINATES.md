@@ -14,10 +14,12 @@ Companion to [`ARENA_MODEL.md`](./ARENA_MODEL.md). Research: [`../research/RESEA
 | Property | Value | Notes |
 | --- | --- | --- |
 | Generator | `src/lib/seats/generatePlaceholderSeats.ts` | Procedural |
-| Sample size | ~432 seats | Performance budget; capacity target 15,086 is documented only |
+| Sample size | ~432 seats | ≤480 instanced budget (`PERFORMANCE.md`); capacity 15,086 documented only |
+| Layout | 4 stands × 3 estimate blocks × 3 tiers × 3 rows × 4 seats | Denser Wave-5 sample; still not full inventory |
 | Ice reference | 60 × 26 m | Elliptical bowl around Official ice size |
 | Stands | A, B, C, D | Official letters; which compass side is which = **Estimate** |
-| `section` field | Same as stand (A–D) | Nested Ticketpro sector letters (A–M / A–N) are **Unverified** — not invented |
+| `section` field | Estimate blocks `A1`–`D3` | Filter keys only — **not** Ticketpro sector letters (A–M / A–N remain Unverified) |
+| `stand` field | A–D | Always the Official stand letter for pricing / DEMO rules |
 | Tiers | 1–3 | Secondary “three-tier” description → Estimate |
 | Units | meters, Y-up | Same as arena GLB convention |
 

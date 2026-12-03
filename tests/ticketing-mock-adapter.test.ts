@@ -73,10 +73,10 @@ describe("mock Ticketpro adapter (DEMO)", () => {
     );
 
     const center = baseMatchSeats.find(
-      (s) => s.section === "B" && s.row === "1" && s.number === 1,
+      (s) => s.stand === "B" && s.row === "1" && s.number === 1,
     )!;
     const endZone = baseMatchSeats.find(
-      (s) => s.section === "D" && s.row === "1" && s.number === 1,
+      (s) => s.stand === "D" && s.row === "1" && s.number === 1,
     )!;
     expect(center.priceByn).toBeGreaterThan(endZone.priceByn);
 

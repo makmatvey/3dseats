@@ -19,7 +19,7 @@ Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO moc
 ### Estimate 3D + official asset hooks
 
 - R3F canvas: ice **60×26 m**, boards/glass, **three-tier** stands **A–D**, railings, scoreboard/cube stubs
-- Sparse procedural seats (~432) with stand/tier fields; capacity target 15,086 documented only
+- Denser procedural seats (~432, sections A1–D3, stands A–D) within ≤480 instanced budget; capacity 15,086 documented only
 - Camera: overview orbit, fly-to seat, seat look, return-to-seat
 - Decorative hockey play stub; adaptive quality `low` / `medium` / `high`
 - Pipeline docs + `public/models/arena/` drop-in; runtime GLB/`seats.json` probe (`docs/3d/ARENA_MODEL.md`)

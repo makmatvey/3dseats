@@ -45,10 +45,10 @@ function resolveStatus(
   unit: number,
 ): SeatStatus {
   // Keep a few blocked pads for accessibility / camera cutouts in DEMO maps.
-  if (seat.section === "A" && seat.row === "1" && seat.number <= 2) {
+  if (seat.stand === "A" && seat.row === "1" && seat.number <= 2) {
     return "blocked";
   }
-  if (seat.section === "D" && seat.row === "6" && seat.number >= 13) {
+  if (seat.stand === "D" && seat.row === "9" && seat.number >= 3) {
     return "blocked";
   }
 
@@ -73,7 +73,8 @@ function tierForSection(section: string): PricingTier {
 }
 
 function priceForSeat(match: MockCatalogMatch, seat: Seat): number {
-  const tier = tierForSection(seat.section);
+  // Pricing bands keyed by stand A–D in the DEMO catalog (not estimate block ids).
+  const tier = tierForSection(seat.stand);
   const rowIndex = Math.max(0, Number(seat.row) - 1);
   const upper =
     rowIndex >= MOCK_CATALOG.upperRowFrom ? MOCK_CATALOG.upperRowDiscount : 0;
@@ -165,7 +166,7 @@ export const mockTicketproAdapter: TicketingPort = {
       if (!seat) {
         continue;
       }
-      const tier = tierForSection(seat.section);
+      const tier = tierForSection(seat.stand);
       result[seatId] = {
         seatId,
         currency: "BYN",

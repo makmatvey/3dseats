@@ -25,10 +25,16 @@ export const STAND_IDS = ["A", "B", "C", "D"] as const;
 export type StandId = (typeof STAND_IDS)[number];
 
 /**
- * Estimate sample size for procedural seats.
+ * Estimate sample size for procedural seats (aligned with PERFORMANCE_BUDGETS.maxSeatsInstanced).
  * Full capacity is ~15,086 — never instance that many until official coords + LOD exist.
  */
-export const ESTIMATE_SEAT_SAMPLE_TARGET = 400;
+export const ESTIMATE_SEAT_SAMPLE_TARGET = 480;
 
 /** Three bowl tiers described in secondary sources (Unverified → treat as Estimate). */
 export const ESTIMATE_TIER_COUNT = 3;
+
+/**
+ * Estimate blocks per stand (left / center / right along the arc).
+ * Panel “sections” become A1–A3 … D1–D3 — not Official Ticketpro sector letters.
+ */
+export const ESTIMATE_BLOCKS_PER_STAND = 3;

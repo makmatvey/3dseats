@@ -30,7 +30,10 @@ describe("arena pipeline constants + estimate seats", () => {
     expect(seats.length).toBeGreaterThan(100);
     expect(seats.length).toBeLessThanOrEqual(ESTIMATE_SEAT_SAMPLE_TARGET);
     expect(listStands(seats)).toEqual(["A", "B", "C", "D"]);
-    expect(seats.every((seat) => seat.stand === seat.section)).toBe(true);
+    expect(
+      seats.every((seat) => seat.section.startsWith(seat.stand)),
+    ).toBe(true);
+    expect(new Set(seats.map((seat) => seat.section)).size).toBeGreaterThan(4);
     expect(seats.some((seat) => seat.tier === 3)).toBe(true);
   });
 

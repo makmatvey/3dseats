@@ -28,7 +28,8 @@ export type QualitySettings = {
  * only drop lighting fidelity and draw cost.
  */
 export const PERFORMANCE_BUDGETS = {
-  maxSeatsInstanced: 400,
+  /** Single InstancedMesh; denser estimate map targets ≤ this (currently ~432). */
+  maxSeatsInstanced: 480,
   maxDirectionalLightsWithShadows: 1,
   maxShadowMapSize: 1024,
   maxDprHigh: 1.75,

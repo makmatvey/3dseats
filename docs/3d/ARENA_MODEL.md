@@ -68,6 +68,6 @@ CAD/DWG/IFC are **source** formats — convert offline (Blender / CAD pipeline) 
 
 ## Performance notes
 
-- Estimate seats are a **sparse sample** (~432), not 15,086 instances.
+- Estimate seats are a **denser sample** (~432 across A1–D3 blocks, ≤480 budget), not 15,086 instances.
 - Official GLB should avoid dense per-seat meshes; prefer bowl shell + instanced or data-driven seats.
 - Adaptive quality still gates shadows / HDR / skater count (`src/lib/graphics/quality.ts`).

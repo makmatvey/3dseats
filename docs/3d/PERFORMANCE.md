@@ -21,7 +21,7 @@ shadow casters scale with `detectQuality()`.
 
 | Budget | Value | Notes |
 | --- | --- | --- |
-| Instanced seats | ≤ 400 | Current placeholder bowl is ~336; keep one draw call |
+| Instanced seats | ≤ 480 | Denser estimate map is ~432 (A–D × 3 blocks); keep one draw call |
 | Shadow-casting directionals | 1 | No extra spot/point shadow lights |
 | Shadow map | ≤ 1024 | Medium uses 512 |
 | DPR high | ≤ 1.75 | Never unbounded `devicePixelRatio` |

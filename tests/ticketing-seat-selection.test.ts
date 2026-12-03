@@ -101,7 +101,20 @@ describe("mock Ticketpro + seat selection", () => {
 
   it("lists sections and rows for panel filters", () => {
     const seats = generatePlaceholderSeats();
-    expect(listSections(seats)).toEqual(["A", "B", "C", "D"]);
-    expect(listRows(seats, "A").length).toBeGreaterThan(3);
+    expect(listSections(seats)).toEqual([
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3",
+      "D1",
+      "D2",
+      "D3",
+    ]);
+    expect(listRows(seats, "A1").length).toBeGreaterThan(3);
   });
 });
