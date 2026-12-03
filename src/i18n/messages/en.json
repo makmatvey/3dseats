@@ -17,16 +17,24 @@
   },
   "seat": {
     "title": "Seat",
+    "section": "Section",
+    "sectionAll": "All sections",
+    "row": "Row",
+    "rowAll": "All rows",
+    "seatNumber": "Seat",
+    "seatPick": "Pick a seat",
     "none": "No seat selected",
     "selected": "Selected: section {section}, row {row}, seat {number}",
     "price": "{price} BYN",
     "unavailable": "Unavailable",
     "clear": "Clear",
-    "viewFromSeat": "View from seat"
+    "viewFromSeat": "View from seat",
+    "panelHint": "Pick section, row, and seat here without using the 3D view. Clicking a seat in the scene flies the camera."
   },
   "camera": {
     "overview": "Overview",
-    "transition": "Camera transition (stub)"
+    "returnToSeat": "Return to seat",
+    "transition": "Camera transition"
   },
   "locale": {
     "label": "Language"

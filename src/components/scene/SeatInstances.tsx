@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import type { InstancedMesh } from "three";
 import { Color, Object3D } from "three";
 import type { Seat } from "@/lib/seats/types";
@@ -11,6 +10,8 @@ const temp = new Object3D();
 const available = new Color("#e8eef7");
 const selected = new Color("#c8102e");
 const sold = new Color("#5a6578");
+const dimmed = new Color("#9aa7bb");
+const sectionGlow = new Color("#f0c9cf");
 
 type SeatInstancesProps = {
   seats: Seat[];
@@ -19,6 +20,8 @@ type SeatInstancesProps = {
 export function SeatInstances({ seats }: SeatInstancesProps) {
   const meshRef = useRef<InstancedMesh>(null);
   const selectedSeatId = useViewerStore((state) => state.selectedSeatId);
+  const filterSection = useViewerStore((state) => state.filterSection);
+  const filterRow = useViewerStore((state) => state.filterRow);
   const selectSeat = useViewerStore((state) => state.selectSeat);
 
   const colors = useMemo(() => {
@@ -29,11 +32,20 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
       if (seat.status !== "available") {
         return sold;
       }
+      if (filterSection && seat.section !== filterSection) {
+        return dimmed;
+      }
+      if (filterRow && seat.row !== filterRow) {
+        return sectionGlow;
+      }
+      if (filterSection && seat.section === filterSection) {
+        return available;
+      }
       return available;
     });
-  }, [seats, selectedSeatId]);
+  }, [seats, selectedSeatId, filterSection, filterRow]);
 
-  useFrame(() => {
+  useLayoutEffect(() => {
     const mesh = meshRef.current;
     if (!mesh) {
       return;
@@ -42,7 +54,8 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
     seats.forEach((seat, index) => {
       const [x, y, z] = seat.position;
       temp.position.set(x, y, z);
-      temp.scale.set(0.35, 0.28, 0.35);
+      temp.rotation.set(0, -seat.facingAngle + Math.PI / 2, 0);
+      temp.scale.set(0.38, 0.3, 0.42);
       temp.updateMatrix();
       mesh.setMatrixAt(index, temp.matrix);
       mesh.setColorAt(index, colors[index]);
@@ -52,7 +65,7 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
     if (mesh.instanceColor) {
       mesh.instanceColor.needsUpdate = true;
     }
-  });
+  }, [seats, colors]);
 
   return (
     <instancedMesh
@@ -66,10 +79,18 @@ export function SeatInstances({ seats }: SeatInstancesProps) {
           return;
         }
         const seat = seats[index];
-        if (!seat) {
+        if (!seat || seat.status !== "available") {
           return;
         }
-        selectSeat(seat.id === selectedSeatId ? null : seat.id);
+        const same = seat.id === selectedSeatId;
+        selectSeat(same ? null : seat.id, { fly: !same });
+      }}
+      onPointerOver={(event) => {
+        event.stopPropagation();
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = "auto";
       }}
     >
       <boxGeometry args={[1, 1, 1]} />

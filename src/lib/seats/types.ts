@@ -7,10 +7,14 @@ export type Seat = {
   section: string;
   row: string;
   number: number;
-  /** World-space position for the placeholder arena. */
+  /** World-space seat pad position (estimate). */
   position: [number, number, number];
-  /** Approximate look-at for view-from-seat camera stub. */
+  /** Eye-height camera position for view-from-seat. */
+  eyePosition: [number, number, number];
+  /** Look-at for view-from-seat (typically ice center). */
   lookAt: [number, number, number];
+  /** Horizontal facing toward ice (radians). */
+  facingAngle: number;
   priceByn: number;
   status: SeatStatus;
 };
@@ -19,3 +23,6 @@ export type SeatSelection = {
   seatId: SeatId;
   selectedAt: string;
 };
+
+export const SECTION_IDS = ["A", "B", "C", "D"] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
