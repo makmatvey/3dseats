@@ -1,0 +1,13 @@
+---
+description: UI chrome must not compete with or block the 3D arena canvas
+alwaysApply: true
+---
+
+# UI must not compete with 3D
+
+- The arena canvas is the primary surface; UI is supporting chrome.
+- Prefer transparent / edge panels, compact controls, and low visual noise over cards, overlays, and badge stacks on the WebGL view.
+- Do not place detached promo stickers, floating chips, or dense HUD clutter on top of the scene.
+- Preserve pointer/touch paths to OrbitControls: avoid full-screen invisible hit layers; use `pointer-events` deliberately.
+- Keep seat/camera actions discoverable without covering the ice or the selected seat view.
+- Mobile: panels should collapse or dock so the canvas remains usable for orbit and seat look.

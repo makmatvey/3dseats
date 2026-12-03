@@ -1,0 +1,12 @@
+---
+description: Local-first workflow; push only when approved; no force-push
+alwaysApply: true
+---
+
+# Local-first + push when approved
+
+- Develop on Matvey’s machine first (`Documents\3dseats`). Local work is the source of truth.
+- Do not treat “clone remote first” as the default workflow.
+- Push to GitHub only with approval. Standing approval exists for normal project pushes; still ask before force-push, history rewrite, or destructive remote ops.
+- Never force-push unless Matvey explicitly requests it.
+- Commits must be authored as Matvey Makushenko (`matvey.myown@gmail.com`) only.

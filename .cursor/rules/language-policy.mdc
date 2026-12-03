@@ -1,0 +1,12 @@
+---
+description: Language policy — chat RU, code EN, UI RU/BE/EN
+alwaysApply: true
+---
+
+# Language policy
+
+- **Chat with Matvey:** Russian only.
+- **Code, comments, technical docs, agent notes:** English.
+- **Product UI:** Russian (default), Belarusian, English via next-intl.
+- **Commercial materials for HC Dinamo Minsk:** Russian.
+- Do not mix languages in a single user-facing string; keep message keys synced across `ru` / `be` / `en`.
