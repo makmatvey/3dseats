@@ -1,21 +1,22 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Chromium smoke: landing CTA → dedicated /select →
+ * Chromium smoke: overview CTA → dedicated /seats →
  * match → section/row/seat → view from seat.
  * Asserts panel UI only (not WebGL pixels).
  */
 test.describe("seat selection smoke", () => {
-  test("landing → select → seat → view from seat", async ({ page }) => {
+  test("overview → seats → seat → view from seat", async ({ page }) => {
     await page.goto("/en");
 
-    await expect(page.getByTestId("landing-shell")).toBeVisible({
+    await expect(page.getByTestId("start-seat-select")).toBeVisible({
       timeout: 30_000,
     });
     await page.getByTestId("start-seat-select").click();
     await expect(page.getByTestId("seat-selection-shell")).toBeVisible({
       timeout: 30_000,
     });
+    await expect(page).toHaveURL(/\/en\/seats/);
 
     const matchSelect = page.getByTestId("match-select");
     await expect(matchSelect).toBeEnabled({ timeout: 30_000 });

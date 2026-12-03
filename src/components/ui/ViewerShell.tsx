@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { SelectionSummary } from "@/components/booking/SelectionSummary";
 import { ArenaCanvasLoading } from "./ArenaCanvasLoading";
 import { BrandMark } from "./BrandMark";
@@ -145,15 +146,33 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
               <LocaleSwitcher />
             </div>
           )}
-          <div className="dinamo-fade-up dinamo-fade-up-delay-1">
-            <MatchSelect />
-          </div>
-          <div className="dinamo-fade-up dinamo-fade-up-delay-2">
-            <SeatPanel />
-          </div>
-          <div className="dinamo-fade-up dinamo-fade-up-delay-3">
-            <SelectionSummary />
-          </div>
+
+          {embed ? (
+            <>
+              <div className="dinamo-fade-up dinamo-fade-up-delay-1">
+                <MatchSelect />
+              </div>
+              <div className="dinamo-fade-up dinamo-fade-up-delay-2">
+                <SeatPanel />
+              </div>
+              <div className="dinamo-fade-up dinamo-fade-up-delay-3">
+                <SelectionSummary />
+              </div>
+            </>
+          ) : (
+            <div className="dinamo-fade-up dinamo-fade-up-delay-2 space-y-3">
+              <p className="text-sm leading-relaxed text-white/70">
+                {t("landing.lead")}
+              </p>
+              <Link
+                href="/seats"
+                className="inline-flex min-h-11 items-center justify-center border border-[var(--accent-red)] bg-[var(--accent-red-soft)] px-4 text-xs uppercase tracking-[0.14em] text-white transition hover:bg-[var(--accent-red)]/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                data-testid="start-seat-select"
+              >
+                {t("landing.ctaSelect")}
+              </Link>
+            </div>
+          )}
 
           <div className="mt-auto space-y-2 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-white/45 sm:pt-4">
             <p>{t("shell.estimateBanner")}</p>

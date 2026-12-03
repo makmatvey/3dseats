@@ -31,7 +31,7 @@
     "overview": "Arena overview",
     "seats": "Seat pick",
     "seatsHero": "Pick your seat",
-    "seatsLead": "Match, section, row, and seat without forcing 3D. Open view-from-seat from the arena overview.",
+    "seatsLead": "Match, section, row, and seat without forcing 3D. Use View from seat on this page when you want the fly.",
     "toOverview": "Arena overview",
     "skipToSeats": "Skip to seat selection"
   },
@@ -142,5 +142,9 @@
       "row": "Row",
       "seat": "Seat"
     }
+  },
+  "landing": {
+    "lead": "Arena overview first. Seat picking is a separate step on Seat pick and never auto-flies the camera.",
+    "ctaSelect": "Select a seat"
   }
 }
