@@ -100,10 +100,10 @@ export function ArenaCanvas() {
         }}
       >
         <color attach="background" args={["#071428"]} />
-        <ambientLight intensity={quality.hemisphereLight ? 0.42 : 0.55} />
+        <ambientLight intensity={quality.hemisphereLight ? 0.32 : 0.48} />
         <directionalLight
           castShadow={quality.shadows}
-          intensity={1.15}
+          intensity={1.05}
           position={[18, 36, 16]}
           shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
           shadow-camera-far={80}
@@ -113,7 +113,37 @@ export function ArenaCanvas() {
           shadow-camera-bottom={-35}
         />
         {quality.hemisphereLight ? (
-          <hemisphereLight args={["#9eb6d8", "#0a1528", 0.35]} />
+          <hemisphereLight args={["#a8c0e0", "#071428", 0.42]} />
+        ) : null}
+        {/* Arena house lights — atmosphere over ice (no extra shadow maps). */}
+        {quality.level !== "low" ? (
+          <>
+            <spotLight
+              position={[0, 30, 0]}
+              angle={0.58}
+              penumbra={0.5}
+              intensity={1.55}
+              color="#eaf2ff"
+              castShadow={false}
+            />
+            <spotLight
+              position={[16, 22, 10]}
+              angle={0.38}
+              penumbra={0.55}
+              intensity={0.55}
+              color="#c8102e"
+              castShadow={false}
+            />
+            <spotLight
+              position={[-16, 22, -10]}
+              angle={0.38}
+              penumbra={0.55}
+              intensity={0.5}
+              color="#3d7ec9"
+              castShadow={false}
+            />
+            <pointLight position={[0, 12, 0]} intensity={0.35} color="#9ec0e8" distance={55} />
+          </>
         ) : null}
 
         <ArenaGeometry
@@ -128,6 +158,7 @@ export function ArenaCanvas() {
             playerCount={quality.playerCount}
             castShadow={quality.stubCastShadow}
             qualityLevel={quality.level}
+            reduceMotion={reduceMotion}
           />
         ) : null}
         {seats.length > 0 ? (

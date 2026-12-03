@@ -58,7 +58,8 @@ export function skaterPose(
   const tx = -Math.sin(angle) * rx;
   const tz = Math.cos(angle) * rz;
   const yaw = Math.atan2(tx, tz);
-  return { position: [x, 0.55, z], yaw };
+  // Root sits on ice; silhouette meshes carry body height.
+  return { position: [x, 0, z], yaw };
 }
 
 /**
@@ -102,7 +103,7 @@ export function goaliePose(
   const { halfL, halfW } = icePlayBounds(length, width);
   const slide = Math.sin(t * 1.35 + (side === 1 ? 0 : 1.1)) * halfW * 0.28;
   return {
-    position: [side * (halfL - 0.35), 0.5, slide],
+    position: [side * (halfL - 0.35), 0, slide],
     yaw: side === 1 ? -Math.PI / 2 : Math.PI / 2,
   };
 }

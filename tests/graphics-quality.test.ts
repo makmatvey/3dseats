@@ -72,5 +72,10 @@ describe("graphics quality budgets", () => {
   it("exposes shared arena material recipes used by the scene", () => {
     expect(ARENA_MATERIAL.ice.color).toBeTruthy();
     expect(ARENA_MATERIAL.board.color).toBeTruthy();
+    expect(ARENA_MATERIAL.kickPlate.color).toBeTruthy();
+    expect(ARENA_MATERIAL.jumbotronScreen.emissive).toBeTruthy();
+    expect(ARENA_MATERIAL.skaterHome.color).toBeTruthy();
+    expect(ARENA_MATERIAL.skaterHelmet.color).toBeTruthy();
   });
 });
+
