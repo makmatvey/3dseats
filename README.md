@@ -23,7 +23,7 @@ Local-first foundation for a production-oriented 3D seat viewer aimed at HC Dina
 - Checkout, holds, payments, or “purchase completed” flows
 - Embed package for hcdinamo.by
 - Playwright e2e
-- Hosted production deploy for the club site (CI lint/typecheck/test/build is wired; no prod host yet)
+- Club production host / hcdinamo.by cutover (CI + Vercel preview docs exist; no prod cutover yet)
 
 ## Stack
 

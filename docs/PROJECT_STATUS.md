@@ -64,7 +64,7 @@ Not a finished product: arena remains **estimate**, Ticketpro remains **DEMO moc
 1. **Official arena GLB / surveyed seat coordinates** — estimate 3D only.
 2. **Ticketpro closed API** — DEMO mock only; no invented live endpoints.
 3. No real holds, checkout, payments, or order lifecycle.
-4. No production deployment / club-hosted iframe on hcdinamo.by.
+4. No club production host yet — Vercel preview path documented in `docs/deployment/` (still not hcdinamo.by cutover).
 5. Play stub is decorative, not a physics sim.
 
 ## Run locally
