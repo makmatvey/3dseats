@@ -314,13 +314,19 @@ export function SeatPanel() {
         </button>
         <button
           type="button"
+          data-testid="return-to-seat"
           className={buttonClass}
           disabled={!seat || cameraMode !== "seat"}
           onClick={returnToSeat}
         >
           {tCamera("returnToSeat")}
         </button>
-        <button type="button" className={buttonClass} onClick={goOverview}>
+        <button
+          type="button"
+          data-testid="camera-overview"
+          className={buttonClass}
+          onClick={goOverview}
+        >
           {tCamera("overview")}
         </button>
         <button

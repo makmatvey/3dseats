@@ -87,7 +87,7 @@
     "unavailable": "Unavailable",
     "clear": "Clear",
     "viewFromSeat": "View from seat",
-    "panelHint": "Pick section, row, and seat here without using the 3D view. Clicking a seat in the scene flies the camera.",
+    "panelHint": "Pick section, row, and seat here — the camera stays put. Use View from seat for an optional fly. A click in the 3D scene may still fly.",
     "waitingMatch": "Select a match first.",
     "mapLoading": "Loading seats…",
     "availableCount": "Available: {count}",
@@ -115,5 +115,32 @@
   },
   "locale": {
     "label": "Language"
+  },
+  "seatFlow": {
+    "title": "Seat selection",
+    "panelLabel": "Seat selection panel",
+    "stepsLabel": "Seat selection steps",
+    "skipToPick": "Skip to seat pick",
+    "backOverview": "Back to overview",
+    "previewLabel": "3D arena preview",
+    "previewCaption": "Preview · optional",
+    "previewHint": "Panel picks do not fly the camera — use View from seat explicitly.",
+    "showPreview": "3D",
+    "hidePreview": "Hide 3D",
+    "mapTitle": "Section map",
+    "mapEstimate": "Estimate",
+    "mapWaiting": "The map appears after the match seat map loads.",
+    "mapLabel": "Two-dimensional section map",
+    "mapHint": "Tap a section on the map or use the list below. DEMO layout — not an official Minsk Arena plan.",
+    "iceLabel": "ICE",
+    "sectorOption": "Section {section}, {available} of {total} available",
+    "sectorAvail": "{count} free",
+    "fromPrice": "from {price} BYN",
+    "step": {
+      "match": "Match",
+      "section": "Section",
+      "row": "Row",
+      "seat": "Seat"
+    }
   }
 }

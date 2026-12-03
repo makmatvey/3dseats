@@ -1,12 +1,21 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Chromium smoke: match → section/row/seat → view from seat.
+ * Chromium smoke: landing CTA → dedicated /select →
+ * match → section/row/seat → view from seat.
  * Asserts panel UI only (not WebGL pixels).
  */
 test.describe("seat selection smoke", () => {
-  test("match → seat → view from seat", async ({ page }) => {
+  test("landing → select → seat → view from seat", async ({ page }) => {
     await page.goto("/en");
+
+    await expect(page.getByTestId("landing-shell")).toBeVisible({
+      timeout: 30_000,
+    });
+    await page.getByTestId("start-seat-select").click();
+    await expect(page.getByTestId("seat-selection-shell")).toBeVisible({
+      timeout: 30_000,
+    });
 
     const matchSelect = page.getByTestId("match-select");
     await expect(matchSelect).toBeEnabled({ timeout: 30_000 });
@@ -20,6 +29,8 @@ test.describe("seat selection smoke", () => {
       }
     }
 
+    await expect(page.getByTestId("sector-map-2d")).toBeVisible();
+
     const section = page.getByTestId("seat-section");
     await expect(section).toBeEnabled({ timeout: 30_000 });
 
@@ -31,7 +42,13 @@ test.describe("seat selection smoke", () => {
 
     let picked = false;
     for (const sectionId of sectionValues) {
-      await section.selectOption(sectionId);
+      const sectorButton = page.getByTestId(`sector-${sectionId}`);
+      if ((await sectorButton.count()) > 0 && (await sectorButton.isEnabled())) {
+        await sectorButton.click();
+      } else {
+        await section.selectOption(sectionId);
+      }
+
       const row = page.getByTestId("seat-row");
       await expect(row).toBeEnabled();
       const rowValues = await row.locator("option").evaluateAll((nodes) =>
@@ -79,9 +96,9 @@ test.describe("seat selection smoke", () => {
     await expect(viewFromSeat).toBeEnabled();
     await viewFromSeat.click();
 
-    await expect(
-      page.getByRole("button", { name: /Return to seat/i }),
-    ).toBeEnabled({ timeout: 20_000 });
-    await expect(page.getByTestId("arena-canvas")).toBeVisible();
+    await expect(page.getByTestId("return-to-seat")).toBeEnabled({
+      timeout: 20_000,
+    });
+    await expect(page.getByTestId("seat-selection-preview")).toBeVisible();
   });
 });

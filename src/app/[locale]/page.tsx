@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { LandingShell } from "@/components/ui/LandingShell";
 import { ViewerShell } from "@/components/ui/ViewerShell";
 import { isEmbedModeEnabled, isEmbedQueryValue } from "@/lib/embed";
 
@@ -15,5 +16,10 @@ export default async function HomePage({ params, searchParams }: PageProps) {
   const embed =
     isEmbedModeEnabled() && isEmbedQueryValue(query.embed);
 
-  return <ViewerShell embed={embed} />;
+  // Embed keeps the combined viewer; landing is overview-only (seat pick on /select).
+  if (embed) {
+    return <ViewerShell embed />;
+  }
+
+  return <LandingShell />;
 }
