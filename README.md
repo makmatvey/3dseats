@@ -2,31 +2,32 @@
 
 Local-first foundation for a production-oriented 3D seat viewer aimed at HC Dinamo Minsk / Minsk Arena.
 
-**Status:** local foundation + deepened estimate 3D viewer. Not a finished product; no official arena model or live Ticketpro.
+**Status:** early product scaffold on Matvey’s machine. Working local shell with **estimate** arena geometry, mock Ticketpro, seat panel + camera fly-to-seat, and RU/BE/EN. Not a finished product. No official arena GLB, no real bookings/payments, no embed package, no CI claim of green builds.
 
 ## What works now
 
-- Next.js App Router + TypeScript (strict) + Tailwind CSS
-- Estimate arena: ice markings, boards/glass, stands, railings, scoreboard stubs
-- Instanced seats; section/row/seat panel (no forced 3D navigation)
-- Camera fly-to seat, free orbit/look, return-to-seat, overview
-- Lightweight looping hockey stub; adaptive quality (low/medium/high)
-- Match select via **mock** Ticketpro adapter (no real bookings/payments)
+- Next.js 15 App Router + TypeScript (strict) + Tailwind CSS 4
+- Three.js / React Three Fiber / Drei canvas with labeled **estimate** ice, boards, stands, scoreboard stubs
+- Instanced procedural seats, section/row filters, Zustand selection
+- Camera: overview orbit, fly-to seat eye height, seat look, return-to-seat
+- Decorative hockey play stub + adaptive quality hints (`low` / `medium` / `high`)
+- Match select fed by a **mock** Ticketpro adapter only
 - Locale switcher: Russian (default), Belarusian, English (`next-intl`)
-- Vitest smoke tests; Apache-2.0 `LICENSE`
-
+- Vitest smoke tests for mock availability + seat selection
+- Apache-2.0 `LICENSE`
 
 ## What is intentionally not done
 
 - Official Minsk Arena GLB / surveyed seat map
-- Real Ticketpro API (closed — adapter port only)
+- Real Ticketpro API (closed — adapter port only; do not invent endpoints)
 - Checkout, holds, payments, or “purchase completed” flows
 - Embed package for hcdinamo.by
 - Playwright e2e
+- Hosted production deploy / GitHub Actions (not wired in this repo yet)
 
 ## Stack
 
-See `docs/architecture/SYSTEM_ARCHITECTURE.md` and project stack decision notes.
+See [`docs/architecture/SYSTEM_ARCHITECTURE.md`](docs/architecture/SYSTEM_ARCHITECTURE.md).
 
 | Layer | Choice |
 | --- | --- |
@@ -34,9 +35,29 @@ See `docs/architecture/SYSTEM_ARCHITECTURE.md` and project stack decision notes.
 | UI | React 19, Tailwind CSS 4 |
 | 3D | three, @react-three/fiber, @react-three/drei |
 | State | Zustand |
-| i18n | next-intl (ru / be / en) |
+| i18n | next-intl (`ru` / `be` / `en`) |
 | Tickets | Port + mock Ticketpro only |
 | Tests | Vitest |
+
+## Docs map
+
+Start at [`docs/README.md`](docs/README.md).
+
+| Doc | Topic |
+| --- | --- |
+| [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | Honest current status |
+| [`docs/architecture/`](docs/architecture/) | Runtime shape + arena 3D notes |
+| [`docs/data/`](docs/data/) | Seat / match / ticketing shapes |
+| [`docs/3d/`](docs/3d/) | Scene, camera, quality pointers |
+| [`docs/development/`](docs/development/) | Local setup and checks |
+| [`docs/deployment/`](docs/deployment/) | Deploy reality (none production yet) |
+| [`docs/integrations/`](docs/integrations/) | Ticketpro / external adapters (ticketing stream) |
+| [`docs/business/`](docs/business/) | Commercial RU materials (overview, proposal, roadmap, pitch) |
+| [`docs/research/RESEARCH.md`](docs/research/RESEARCH.md) | Research notes |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
+| [`SECURITY.md`](SECURITY.md) | Vulnerability reporting |
+| [`AGENT_WORKFLOW.md`](AGENT_WORKFLOW.md) | Agent roles / validation checklist |
 
 ## Setup
 
@@ -52,8 +73,11 @@ Open [http://localhost:3000/ru](http://localhost:3000/ru) (middleware redirects 
 
 ```bash
 npm run test
+npm run lint
 npm run build
 ```
+
+Only `NEXT_PUBLIC_TICKETING_MODE=mock` is supported. See `.env.example`.
 
 ## Brand / assets
 
@@ -61,4 +85,4 @@ UI uses text brand treatment inspired by Dinamo deep blue / white / red. No copy
 
 ## License
 
-Apache-2.0. See `LICENSE`.
+Apache-2.0. See [`LICENSE`](LICENSE).
