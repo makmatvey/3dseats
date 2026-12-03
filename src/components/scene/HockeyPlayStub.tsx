@@ -46,7 +46,8 @@ function HockeySilhouette({
   lowDetail: boolean;
   goalie?: boolean;
 }) {
-  const scale = goalie ? 1.12 : 1;
+  // Slightly oversized so silhouettes read from overview distance.
+  const scale = goalie ? 1.45 : 1.35;
   const radial = lowDetail ? 5 : 8;
 
   if (lowDetail) {

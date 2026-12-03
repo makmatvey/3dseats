@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo } from "react";
-import { MeshStandardMaterial } from "three";
+import { DoubleSide, MeshStandardMaterial } from "three";
 import { ICE_LENGTH_M, ICE_WIDTH_M } from "@/lib/arena/constants";
 import { ARENA_MATERIAL } from "@/lib/graphics/materials";
 
@@ -30,7 +30,14 @@ function useSharedMaterials() {
       lowerDeck: new MeshStandardMaterial(ARENA_MATERIAL.lowerDeck),
       midDeck: new MeshStandardMaterial(ARENA_MATERIAL.midDeck),
       upperDeck: new MeshStandardMaterial(ARENA_MATERIAL.upperDeck),
-      fascia: new MeshStandardMaterial(ARENA_MATERIAL.fascia),
+      fascia: new MeshStandardMaterial({
+        ...ARENA_MATERIAL.fascia,
+        side: DoubleSide,
+      }),
+      boardShell: new MeshStandardMaterial({
+        ...ARENA_MATERIAL.board,
+        side: DoubleSide,
+      }),
       aisle: new MeshStandardMaterial(ARENA_MATERIAL.aisle),
       tunnel: new MeshStandardMaterial(ARENA_MATERIAL.tunnel),
       railLight: new MeshStandardMaterial(ARENA_MATERIAL.railLight),
@@ -378,7 +385,7 @@ function RinkBoards({
           position={[x, boardH / 2, z]}
           rotation={[0, rot, 0]}
           castShadow={castShadow}
-          material={mats.board}
+          material={mats.boardShell}
         >
           <cylinderGeometry
             args={[
@@ -520,6 +527,23 @@ export function ArenaPlaceholder({
         castShadow={castShadow}
         receiveShadow={receiveShadow}
       />
+      {/* Outer arena shell — reads as a building mass from overview */}
+      <mesh
+        position={[0, 3.4, 0]}
+        scale={[1, 1, BOWL_Z_SCALE]}
+        castShadow={castShadow}
+        material={mats.fascia}
+      >
+        <cylinderGeometry args={[44.2, 44.2, 7.2, deckSegments, 1, true]} />
+      </mesh>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 7.05, 0]}
+        scale={[1, 1, BOWL_Z_SCALE]}
+        material={mats.upperDeck}
+      >
+        <ringGeometry args={[43, 45.5, deckSegments]} />
+      </mesh>
       {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((angle) => (
         <mesh
           key={angle}
