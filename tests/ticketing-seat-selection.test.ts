@@ -42,12 +42,18 @@ describe("mock Ticketpro + seat selection", () => {
       "mock-2026-12-10",
       [available!.id, sold!.id],
     );
+    const bySeatId =
+      availability &&
+      typeof availability === "object" &&
+      "bySeatId" in availability
+        ? availability.bySeatId
+        : availability;
 
-    expect(availability[available!.id]).toBe(true);
-    expect(availability[sold!.id]).toBe(false);
+    expect(bySeatId[available!.id]).toBe(true);
+    expect(bySeatId[sold!.id]).toBe(false);
   });
 
-  it("selects from the panel without forcing a camera fly", () => {
+  it("selects available seats and ignores sold ones", () => {
     const seats = generatePlaceholderSeats();
     const available = seats.find((seat) => seat.status === "available")!;
     const sold = seats.find((seat) => seat.status === "sold")!;
@@ -56,6 +62,18 @@ describe("mock Ticketpro + seat selection", () => {
     useViewerStore.getState().selectSeat(sold.id);
     expect(useViewerStore.getState().selectedSeatId).toBeNull();
 
+    useViewerStore.getState().selectSeat(available.id);
+    expect(useViewerStore.getState().selectedSeatId).toBe(available.id);
+
+    useViewerStore.getState().clearSelection();
+    expect(useViewerStore.getState().selectedSeatId).toBeNull();
+  });
+
+  it("selects from the panel without forcing a camera fly", () => {
+    const seats = generatePlaceholderSeats();
+    const available = seats.find((seat) => seat.status === "available")!;
+
+    useViewerStore.getState().setSeats(seats);
     useViewerStore.getState().selectSeat(available.id, { fly: false });
     expect(useViewerStore.getState().selectedSeatId).toBe(available.id);
     expect(useViewerStore.getState().cameraMode).toBe("overview");
@@ -64,9 +82,6 @@ describe("mock Ticketpro + seat selection", () => {
     useViewerStore.getState().goSeatView();
     expect(useViewerStore.getState().cameraMode).toBe("seat");
     expect(useViewerStore.getState().isTransitioning).toBe(true);
-
-    useViewerStore.getState().clearSelection();
-    expect(useViewerStore.getState().selectedSeatId).toBeNull();
   });
 
   it("flies to a seat when requested from the scene", () => {
