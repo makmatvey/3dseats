@@ -113,6 +113,7 @@ export function ViewerShell({ embed = false }: ViewerShellProps) {
 
       <main
         id="arena-canvas"
+        data-testid="arena-canvas"
         tabIndex={-1}
         className={[
           "relative flex-1 outline-none",

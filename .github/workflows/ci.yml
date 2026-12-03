@@ -50,3 +50,39 @@ jobs:
           NEXT_PUBLIC_EMBED_ALLOWED_ORIGINS: "https://hcdinamo.by,https://www.hcdinamo.by"
           NEXT_PUBLIC_EMBED_DEFAULT_LOCALE: ru
         run: npm run build
+
+  e2e:
+    name: playwright chromium smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_TICKETING_MODE: mock
+          NEXT_PUBLIC_FORCE_ESTIMATE_ARENA: "true"
+          NEXT_PUBLIC_EMBED_ENABLED: "true"
+        run: npm run build
+
+      - name: Smoke (match → seat → view)
+        env:
+          CI: "true"
+          NEXT_PUBLIC_TICKETING_MODE: mock
+          NEXT_PUBLIC_FORCE_ESTIMATE_ARENA: "true"
+          NEXT_PUBLIC_EMBED_ENABLED: "true"
+        run: npm run test:e2e

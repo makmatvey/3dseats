@@ -134,6 +134,7 @@ export function MatchSelect() {
           {t("label")}
         </span>
         <select
+          data-testid="match-select"
           className={fieldClass}
           value={matchId ?? ""}
           disabled={listState !== "ready"}

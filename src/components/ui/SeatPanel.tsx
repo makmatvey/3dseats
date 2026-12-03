@@ -114,6 +114,7 @@ export function SeatPanel() {
               {t("section")}
             </span>
             <select
+              data-testid="seat-section"
               className={fieldClass}
               value={filterSection ?? ""}
               aria-label={t("section")}
@@ -145,6 +146,7 @@ export function SeatPanel() {
               {t("row")}
             </span>
             <select
+              data-testid="seat-row"
               className={fieldClass}
               value={filterRow ?? ""}
               disabled={!filterSection}
@@ -177,6 +179,7 @@ export function SeatPanel() {
               {t("seatNumber")}
             </span>
             <select
+              data-testid="seat-number"
               className={fieldClass}
               value={selectedSeatId ?? ""}
               disabled={!filterSection || !filterRow}
@@ -278,6 +281,7 @@ export function SeatPanel() {
 
       {seat ? (
         <div
+          data-testid="seat-selected"
           className="space-y-1 border border-[var(--line)] border-l-[3px] border-l-[var(--accent-red)] bg-white/[0.03] px-3 py-2.5"
           aria-live="polite"
         >
@@ -301,6 +305,7 @@ export function SeatPanel() {
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("actionsLabel")}>
         <button
           type="button"
+          data-testid="view-from-seat"
           className={buttonClass}
           disabled={!seat}
           onClick={goSeatView}
