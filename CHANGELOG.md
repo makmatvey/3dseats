@@ -9,6 +9,7 @@ Versioning follows [SemVer](https://semver.org/) once a public release exists. C
 
 ### Added
 
+- README / `docs/PROJECT_STATUS.md` refresh for current `main` (e2e, a11y, denser seats, SEO, DEMO error states, Context `media/demo` screenshots) with honest limitations.
 - Deployment docs for Vercel preview (Node 22, `.env.example` map, embed/CSP notes) plus optional `vercel.json` / `engines.node` pin — no secrets.
 - GitHub Actions CI (`.github/workflows/ci.yml`): install, lint, TypeScript `--noEmit`, Vitest, Next.js build on push/PR to `main` (no secrets).
 - Repository documentation pack: README status map, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/` index and architecture / data / 3d / development / deployment stubs, optional GitHub PR and issue templates.

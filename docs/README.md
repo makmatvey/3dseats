@@ -6,7 +6,7 @@ Technical docs are **English**. Product UI strings live under `src/i18n/messages
 
 | Doc | Purpose |
 | --- | --- |
-| [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) | Honest phase, done / blocked, how to run |
+| [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) | Honest phase, demo screenshots (Context), gaps |
 
 ## Architecture & product surfaces
 
