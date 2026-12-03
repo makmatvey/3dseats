@@ -2,17 +2,19 @@
 
 Local-first foundation for a production-oriented 3D seat viewer aimed at HC Dinamo Minsk / Minsk Arena.
 
-**Status:** scaffold. Working local shell with estimate arena geometry, mock Ticketpro, and RU/BE/EN. Not a finished product.
+**Status:** local foundation + deepened estimate 3D viewer. Not a finished product; no official arena model or live Ticketpro.
 
 ## What works now
 
 - Next.js App Router + TypeScript (strict) + Tailwind CSS
-- Three.js / React Three Fiber / Drei canvas with **estimate** ice + stands placeholder
-- Procedural seat instances, selection via Zustand, camera lerp stub
-- Match select stub fed by a **mock** Ticketpro adapter (no real bookings/payments)
+- Estimate arena: ice markings, boards/glass, stands, railings, scoreboard stubs
+- Instanced seats; section/row/seat panel (no forced 3D navigation)
+- Camera fly-to seat, free orbit/look, return-to-seat, overview
+- Lightweight looping hockey stub; adaptive quality (low/medium/high)
+- Match select via **mock** Ticketpro adapter (no real bookings/payments)
 - Locale switcher: Russian (default), Belarusian, English (`next-intl`)
-- Vitest smoke tests for mock availability + seat selection
-- Apache-2.0 `LICENSE`
+- Vitest smoke tests; Apache-2.0 `LICENSE`
+
 
 ## What is intentionally not done
 

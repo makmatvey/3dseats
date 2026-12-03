@@ -4,31 +4,50 @@ Updated: 2026-12-03 (Europe/Minsk).
 
 ## Current phase
 
-**Scaffold / foundation** on Matvey’s machine (`C:\Users\DESKTOP\Documents\3dseats`). Local git initialized; **no push** until approved.
+**3D arena + camera deepen** on Matvey’s machine (`C:\Users\DESKTOP\Documents\3dseats`). Local git only; **no push** until approved.
 
-## Done in this scaffold
+## Done
 
+### Foundation
 - Next.js App Router + TS strict + Tailwind + ESLint
-- Dependencies: three, R3F, Drei, Zustand, next-intl, Vitest
-- Folder split: UI, scene, seats, camera, matches, ticketing port, i18n
-- Mock Ticketpro adapter + `.env.example`
-- Minimal UI: match select, 3D canvas (estimate), seat pick, camera stub, RU/BE/EN
-- Docs: README, this status file, system architecture brief
-- Vitest smoke for availability + selection
-- Apache-2.0 `LICENSE` restored from remote blob
-- `AGENT_WORKFLOW.md` preserved
+- three / R3F / Drei / Zustand / next-intl (ru/be/en)
+- Mock Ticketpro port + `.env.example` (no real bookings)
+- Apache-2.0 `LICENSE`, `AGENT_WORKFLOW.md` preserved
+
+### 3D experience (this round)
+- Richer **estimate** arena: ice markings, boards/glass, dual-deck stands, railings, scoreboard stubs
+- Instanced seats with section/row filtering + eye-height poses
+- Camera fly-to seat, free orbit/look after arrival, return-to-seat, overview
+- Lightweight looping hockey stub (skaters + puck), quality-scaled
+- Adaptive quality hints (`low` / `medium` / `high`)
+- Selection panel: section → row → seat without forcing 3D navigation
+- Docs: `docs/architecture/ARENA_3D.md`
 
 ## Blockers / gaps
 
-1. **Official arena GLB / seat map** — not available; estimate placeholder only.
-2. **Ticketpro** — closed API; mock only. No invented endpoints.
-3. **GitHub sync** — remote `origin` configured locally; push deferred by policy.
-4. Confirm CI Node version matches local (≥22; local was Node 24.22.3 at scaffold time).
+1. **Official arena GLB / seat map** — still missing; everything is estimate.
+2. **Ticketpro** — closed API; mock only.
+3. **GitHub push** — deferred by policy.
+4. Deeper seat UX (hold/checkout) blocked on real ticketing access.
+5. Play stub is decorative, not a physics sim.
+
+## Run locally
+
+```bash
+cd C:\Users\DESKTOP\Documents\3dseats
+npm run dev
+```
+
+Open http://localhost:3000/ru
+
+```bash
+npm run test
+npm run build
+```
 
 ## Next useful steps
 
-- Replace estimate mesh with official model pipeline
-- Agree Ticketpro contract when access exists; keep port stable
-- Camera path polish + mobile orbit UX
+- Official model pipeline + real seat coordinates
+- Ticketpro contract when access exists
 - Embed entry for Dinamo site
 - Playwright critical-path tests

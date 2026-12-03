@@ -1,64 +1,131 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { TOUCH } from "three";
 import { ArenaPlaceholder } from "./ArenaPlaceholder";
 import { CameraController } from "./CameraController";
+import { HockeyPlayStub } from "./HockeyPlayStub";
 import { SeatInstances } from "./SeatInstances";
+import { OVERVIEW_CAMERA, distanceBetween } from "@/lib/camera/presets";
+import {
+  detectQuality,
+  qualitySettings,
+  type QualitySettings,
+} from "@/lib/graphics/quality";
 import { useViewerStore } from "@/lib/store/viewerStore";
-import { OVERVIEW_CAMERA } from "@/lib/camera/presets";
 
 export function ArenaCanvas() {
   const seats = useViewerStore((state) => state.seats);
   const cameraMode = useViewerStore((state) => state.cameraMode);
+  const isTransitioning = useViewerStore((state) => state.isTransitioning);
+  const selectedSeatId = useViewerStore((state) => state.selectedSeatId);
+
+  const [controls, setControls] = useState<OrbitControlsImpl | null>(null);
+  const [quality, setQuality] = useState<QualitySettings>(() =>
+    qualitySettings("medium"),
+  );
+
+  useEffect(() => {
+    setQuality(qualitySettings(detectQuality()));
+  }, []);
+
+  const selectedSeat = useMemo(
+    () => seats.find((seat) => seat.id === selectedSeatId) ?? null,
+    [seats, selectedSeatId],
+  );
+
+  const seatOrbitDistance = selectedSeat
+    ? distanceBetween(selectedSeat.eyePosition, selectedSeat.lookAt)
+    : 18;
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,#14305f_0%,#071428_55%,#040b18_100%)]">
+    <div className="relative h-full w-full touch-none overflow-hidden bg-[radial-gradient(ellipse_at_center,#14305f_0%,#071428_55%,#040b18_100%)]">
       <Canvas
-        shadows
-        dpr={[1, 1.75]}
+        shadows={quality.shadows}
+        dpr={quality.dpr}
         camera={{
           position: OVERVIEW_CAMERA.position,
           fov: 42,
           near: 0.1,
-          far: 200,
+          far: 220,
         }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{
+          antialias: quality.antialias,
+          alpha: false,
+          powerPreference: "high-performance",
+        }}
+        onCreated={({ gl }) => {
+          gl.setClearColor("#071428");
+        }}
       >
         <color attach="background" args={["#071428"]} />
-        <ambientLight intensity={0.45} />
+        <ambientLight intensity={0.42} />
         <directionalLight
-          castShadow
+          castShadow={quality.shadows}
           intensity={1.15}
           position={[12, 22, 10]}
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
         />
+        <hemisphereLight args={["#9eb6d8", "#0a1528", 0.35]} />
+
         <ArenaPlaceholder />
+        <HockeyPlayStub playerCount={quality.playerCount} />
         {seats.length > 0 ? <SeatInstances seats={seats} /> : null}
-        <ContactShadows
-          opacity={0.35}
-          scale={50}
-          blur={2.4}
-          far={20}
-          resolution={512}
-          color="#02060f"
-        />
-        <Environment preset="city" environmentIntensity={0.35} />
-        <CameraController />
+
+        {quality.contactShadows ? (
+          <ContactShadows
+            opacity={0.32}
+            scale={54}
+            blur={2.2}
+            far={22}
+            resolution={256}
+            color="#02060f"
+          />
+        ) : null}
+
+        {quality.environment ? (
+          <Environment preset="city" environmentIntensity={0.28} />
+        ) : null}
+
+        <CameraController controls={controls} />
         <OrbitControls
+          ref={(value) => setControls(value)}
+          makeDefault
           enablePan={false}
-          enableZoom={cameraMode === "overview"}
-          enableRotate={cameraMode === "overview"}
-          maxPolarAngle={Math.PI * 0.48}
-          minDistance={12}
-          maxDistance={48}
-          target={[0, 0, 0]}
+          enableZoom={!isTransitioning}
+          enableRotate={!isTransitioning}
+          enableDamping
+          dampingFactor={0.08}
+          rotateSpeed={0.75}
+          zoomSpeed={0.85}
+          touches={{
+            ONE: TOUCH.ROTATE,
+            TWO: TOUCH.DOLLY_PAN,
+          }}
+          maxPolarAngle={
+            cameraMode === "overview" ? Math.PI * 0.48 : Math.PI * 0.72
+          }
+          minPolarAngle={cameraMode === "seat" ? 0.15 : 0.08}
+          minDistance={
+            cameraMode === "seat" ? Math.max(4, seatOrbitDistance * 0.72) : 10
+          }
+          maxDistance={
+            cameraMode === "seat" ? Math.max(10, seatOrbitDistance * 1.45) : 52
+          }
         />
       </Canvas>
 
-      <p className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/45 px-2 py-1 text-[11px] tracking-wide text-white/80">
-        ESTIMATE GEOMETRY
-      </p>
+      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-1">
+        <p className="bg-black/45 px-2 py-1 text-[11px] tracking-wide text-white/80">
+          ESTIMATE GEOMETRY
+        </p>
+        <p className="bg-black/35 px-2 py-1 text-[10px] uppercase tracking-wide text-white/55">
+          Quality {quality.level}
+        </p>
+      </div>
     </div>
   );
 }

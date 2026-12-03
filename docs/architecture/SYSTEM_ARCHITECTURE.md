@@ -23,7 +23,8 @@ Browser
 | Path | Responsibility |
 | --- | --- |
 | `src/components/ui` | Product chrome, locale, match/seat panels |
-| `src/components/scene` | WebGL canvas, placeholder arena, seats, camera |
+| `src/components/scene` | WebGL canvas, estimate arena, seats, camera, play stub |
+| `src/lib/graphics` | Adaptive quality hints |
 | `src/lib/seats` | Seat types + procedural estimate generator |
 | `src/lib/camera` | Overview / seat-view poses |
 | `src/lib/matches` | Match summary types + mock fixtures |

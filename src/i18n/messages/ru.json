@@ -17,16 +17,24 @@
   },
   "seat": {
     "title": "Место",
+    "section": "Сектор",
+    "sectionAll": "Все секторы",
+    "row": "Ряд",
+    "rowAll": "Все ряды",
+    "seatNumber": "Место",
+    "seatPick": "Выберите место",
     "none": "Место не выбрано",
     "selected": "Выбрано: сектор {section}, ряд {row}, место {number}",
     "price": "{price} BYN",
     "unavailable": "Недоступно",
     "clear": "Сбросить",
-    "viewFromSeat": "Вид с места"
+    "viewFromSeat": "Вид с места",
+    "panelHint": "Сектор, ряд и место можно выбрать здесь — 3D не обязателен. Клик по месту в сцене сразу переносит камеру."
   },
   "camera": {
     "overview": "Обзор",
-    "transition": "Переход камеры (заглушка)"
+    "returnToSeat": "К месту",
+    "transition": "Переход камеры"
   },
   "locale": {
     "label": "Язык"

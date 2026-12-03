@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { generatePlaceholderSeats } from "@/lib/seats/generatePlaceholderSeats";
+import { OVERVIEW_CAMERA } from "@/lib/camera/presets";
+import {
+  generatePlaceholderSeats,
+  listRows,
+  listSections,
+} from "@/lib/seats/generatePlaceholderSeats";
 import { getTicketingAdapter, mockTicketproAdapter } from "@/lib/ticketing";
 import { useViewerStore } from "@/lib/store/viewerStore";
 
@@ -9,7 +14,11 @@ describe("mock Ticketpro + seat selection", () => {
       matchId: null,
       seats: [],
       selectedSeatId: null,
+      filterSection: null,
+      filterRow: null,
       cameraMode: "overview",
+      cameraPose: OVERVIEW_CAMERA,
+      isTransitioning: false,
     });
   });
 
@@ -22,6 +31,7 @@ describe("mock Ticketpro + seat selection", () => {
   it("returns availability without inventing a purchase", async () => {
     const seats = await mockTicketproAdapter.getSeatMap("mock-2026-12-10");
     expect(seats.length).toBeGreaterThan(10);
+    expect(seats[0]?.eyePosition).toBeDefined();
 
     const available = seats.find((seat) => seat.status === "available");
     const sold = seats.find((seat) => seat.status === "sold");
@@ -37,7 +47,7 @@ describe("mock Ticketpro + seat selection", () => {
     expect(availability[sold!.id]).toBe(false);
   });
 
-  it("selects available seats and ignores sold ones", () => {
+  it("selects from the panel without forcing a camera fly", () => {
     const seats = generatePlaceholderSeats();
     const available = seats.find((seat) => seat.status === "available")!;
     const sold = seats.find((seat) => seat.status === "sold")!;
@@ -46,12 +56,35 @@ describe("mock Ticketpro + seat selection", () => {
     useViewerStore.getState().selectSeat(sold.id);
     expect(useViewerStore.getState().selectedSeatId).toBeNull();
 
-    useViewerStore.getState().selectSeat(available.id);
+    useViewerStore.getState().selectSeat(available.id, { fly: false });
     expect(useViewerStore.getState().selectedSeatId).toBe(available.id);
+    expect(useViewerStore.getState().cameraMode).toBe("overview");
+    expect(useViewerStore.getState().filterSection).toBe(available.section);
+
+    useViewerStore.getState().goSeatView();
     expect(useViewerStore.getState().cameraMode).toBe("seat");
+    expect(useViewerStore.getState().isTransitioning).toBe(true);
 
     useViewerStore.getState().clearSelection();
     expect(useViewerStore.getState().selectedSeatId).toBeNull();
-    expect(useViewerStore.getState().cameraMode).toBe("overview");
+  });
+
+  it("flies to a seat when requested from the scene", () => {
+    const seats = generatePlaceholderSeats();
+    const available = seats.find((seat) => seat.status === "available")!;
+    useViewerStore.getState().setSeats(seats);
+    useViewerStore.getState().selectSeat(available.id, { fly: true });
+
+    expect(useViewerStore.getState().cameraMode).toBe("seat");
+    expect(useViewerStore.getState().isTransitioning).toBe(true);
+    expect(useViewerStore.getState().cameraPose.position).toEqual(
+      available.eyePosition,
+    );
+  });
+
+  it("lists sections and rows for panel filters", () => {
+    const seats = generatePlaceholderSeats();
+    expect(listSections(seats)).toEqual(["A", "B", "C", "D"]);
+    expect(listRows(seats, "A").length).toBeGreaterThan(3);
   });
 });

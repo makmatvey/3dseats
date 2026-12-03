@@ -17,16 +17,24 @@
   },
   "seat": {
     "title": "Месца",
+    "section": "Сектар",
+    "sectionAll": "Усе сектары",
+    "row": "Шэраг",
+    "rowAll": "Усе шэрагі",
+    "seatNumber": "Месца",
+    "seatPick": "Абярыце месца",
     "none": "Месца не выбрана",
     "selected": "Выбрана: сектар {section}, шэраг {row}, месца {number}",
     "price": "{price} BYN",
     "unavailable": "Недаступна",
     "clear": "Скінуць",
-    "viewFromSeat": "Выгляд з месца"
+    "viewFromSeat": "Выгляд з месца",
+    "panelHint": "Сектар, шэраг і месца можна выбраць тут — 3D не абавязковы. Клік па месцы ў сцэне адразу пераносіць камеру."
   },
   "camera": {
     "overview": "Агляд",
-    "transition": "Пераход камеры (заглушка)"
+    "returnToSeat": "Да месца",
+    "transition": "Пераход камеры"
   },
   "locale": {
     "label": "Мова"
