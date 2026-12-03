@@ -40,6 +40,7 @@ Configure these in Vercel → Project → Settings → Environment Variables. Pr
 
 | Variable | Preview suggestion | Notes |
 | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://<deployment>` | Canonical / Open Graph origin (no path). Falls back to `VERCEL_URL`, then localhost. |
 | `NEXT_PUBLIC_TICKETING_MODE` | `mock` | **Required.** Only `mock` is implemented; other values throw at runtime. |
 | `NEXT_PUBLIC_FORCE_ESTIMATE_ARENA` | `true` on Preview | Keeps estimate mesh even if a GLB is later dropped under `public/models/arena/`. Use `false` only when intentionally probing the official file path. |
 | `NEXT_PUBLIC_ARENA_MODEL_URL` | leave unset | Optional override; default probe is `/models/arena/minsk-arena.glb`. |

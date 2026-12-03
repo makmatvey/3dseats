@@ -1,7 +1,10 @@
 {
   "meta": {
     "title": "3D Seats — HC Dinamo Minsk",
-    "description": "Arena view and seat selection scaffold. Official model and Ticketpro still pending."
+    "description": "Arena view and seat selection scaffold. Official model and Ticketpro still pending.",
+    "siteName": "3D Seats — HC Dinamo Minsk",
+    "embedTitle": "3D Seats embed — HC Dinamo Minsk",
+    "embedDescription": "Chrome-stripped iframe viewer for the club site. DEMO ticketing and estimate arena only."
   },
   "brand": {
     "name": "HC Dinamo Minsk",
